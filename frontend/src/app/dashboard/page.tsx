@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { Droplets, Compass, HeartPulse, FlaskConical, ScanLine, Sprout, ArrowUpRight, Globe, Sun, Heart, Sparkles, Plane, BookOpen } from 'lucide-react';
 import WeatherCard from '@/components/WeatherCard';
-import type { WeatherLocation } from '@/lib/hooks/useWeather';
+import { useWeather } from '@/lib/hooks/useWeather';
+import { getWeatherSnapshot } from '@/lib/weatherStore';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import Loader from '@/components/Loader';
 import PlantSetupWizard, { PlantSetupValues, SetupPlant } from '@/components/PlantSetupWizard';
@@ -40,7 +41,7 @@ export default function Home() {
   const [setupDraft, setSetupDraft] = useState<SetupPlant | null>(null);
   const [setupError, setSetupError] = useState('');
   const [welcomePlant, setWelcomePlant] = useState<{ id: number; name: string } | null>(null);
-  const [weatherLocation, setWeatherLocation] = useState<WeatherLocation | null>(null);
+  useWeather();
   
   // Camera state
   const [isCapturing, setIsCapturing] = useState(false);
@@ -170,7 +171,7 @@ export default function Home() {
     try {
       const res = await authFetch('add_plant.php', {
         method: 'POST',
-        body: JSON.stringify({ ...newPlant, name, setup, user_id: user.id, weather_location: weatherLocation })
+        body: JSON.stringify({ ...newPlant, name, setup, user_id: user.id, weather_location: getWeatherSnapshot().selectedLocation })
       });
       const data = await res.json();
       if (data.status === 'success') {
@@ -724,7 +725,7 @@ export default function Home() {
         })}
       </section>
 
-      <WeatherCard onLocationChange={setWeatherLocation} />
+      <WeatherCard />
 
       <div className={styles.shortcuts} aria-label={language === 'hi' ? 'और विकल्प' : 'More ways to care'}>
         <Link href="/space"><span className={styles.shortcutGreen}><Compass size={25} strokeWidth={1.6} /></span><strong>{language === 'hi' ? 'नर्सरी और बालकनी' : <>Nursery &<br />Balcony</>}</strong></Link>

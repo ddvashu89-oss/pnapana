@@ -5,6 +5,7 @@ header("Content-Type: application/json");
 
 require_once '../db.php';
 require_once 'auth.php';
+require_once __DIR__ . '/../plant_care_plan_helper.php';
 
 $user = authenticate($conn);
 
@@ -25,6 +26,8 @@ if ($plant_id > 0) {
     if ($plant) {
         $plant['last_watered'] = $plant['last_watered_logged'] ?: $plant['last_watered'];
         unset($plant['last_watered_logged']);
+        $savedPlan = json_decode((string)($plant['care_plan'] ?? ''), true);
+        $plant['care_plan_complete'] = pnapana_valid_care_plan($savedPlan);
         echo json_encode(["status" => "success", "plant" => $plant]);
     } else {
         echo json_encode(["status" => "error", "message" => "Plant not found."]);

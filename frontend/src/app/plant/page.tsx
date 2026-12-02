@@ -49,6 +49,8 @@ function PlantDetailsInner() {
   const [editSetupOpen, setEditSetupOpen] = useState(false);
   const [setupBusy, setSetupBusy] = useState(false);
   const [setupError, setSetupError] = useState('');
+  const [generatingCare, setGeneratingCare] = useState(false);
+  const [carePlanMessage, setCarePlanMessage] = useState('');
   
   // AI Scanner States
   const [scans, setScans] = useState<any[]>([]);
@@ -251,6 +253,21 @@ function PlantDetailsInner() {
   if (!hasUser || isLoading) return <Loader fullScreen label={t('common.loading')} />;
   if (plantError) return <main className={styles.container}><section className={styles.loadError} role="alert"><h1>Plant unavailable</h1><p>{plantError}</p><div><button type="button" onClick={() => setRetryLoad(value => value + 1)}>Try again</button><Link href="/dashboard#garden">Back to garden</Link></div></section></main>;
 
+  const refreshCarePlan = async () => {
+    setGeneratingCare(true); setCarePlanMessage('');
+    try {
+      const response = await authFetch('regenerate_care_plan.php', { method: 'POST', body: JSON.stringify({ plant_id: plant.id }) });
+      const data = await response.json();
+      if (!response.ok || data.status !== 'success') throw new Error(data.message || 'Could not update the care plan.');
+      const cp = data.care_plan;
+      setPlant((previous: any) => ({ ...previous, care_plan: JSON.stringify(cp), care_plan_complete: true, light_requirement: cp.light.detail, water_requirement: cp.water.instructions, humidity: cp.humidity.level }));
+      setCarePlanMessage('Care plan updated using this species and saved growing setup.');
+      setActiveTab('Care');
+      window.dispatchEvent(new Event('pnapana:plants-changed'));
+    } catch (cause) { setCarePlanMessage(cause instanceof Error ? cause.message : 'Could not update care plan.'); }
+    finally { setGeneratingCare(false); }
+  };
+
   const savedSetup = (() => {
     try { return typeof plant.setup_data === 'string' ? JSON.parse(plant.setup_data) : plant.setup_data; }
     catch { return null; }
@@ -322,6 +339,13 @@ function PlantDetailsInner() {
           <button onClick={() => { setActiveTab('AI Scan'); requestAnimationFrame(() => { document.getElementById('plant-care')?.scrollIntoView({ behavior: 'smooth' }); startCamera(); }); }}><HeartPulse size={20} />Plant SOS</button>
         </div>
         {waterMessage && <p className={styles.waterMessage} role="status"><Check size={16} />{waterMessage}</p>}
+        <section className={styles.careItem} aria-label="Species care plan status">
+          <h2>Care plan for {plant.species}</h2>
+          <p>{plant.care_plan_complete === false ? 'This saved care plan is incomplete. Generate a complete plan for the identified species.' : 'Species requirements are shown in the Care section below. Today’s actions also consider soil checks and local weather.'}</p>
+          <button type="button" className={styles.editCareButton} disabled={generatingCare} onClick={refreshCarePlan}>{generatingCare ? 'Preparing care plan…' : plant.care_plan_complete === false ? 'Generate complete care plan' : 'Update care plan for current setup'}</button>
+          <button type="button" className={styles.editCareButton} onClick={() => { setActiveTab('Care'); requestAnimationFrame(() => document.getElementById('plant-care')?.scrollIntoView({behavior:'smooth'})); }}>Read full care plan</button>
+          {carePlanMessage && <p role="status">{carePlanMessage}</p>}
+        </section>
         <h2 className={styles.sectionTitle}>Adjusted for today’s weather</h2>
         <WeatherCard plant={plant} />
         <div className={styles.sectionTitleRow}>
@@ -436,10 +460,13 @@ function PlantDetailsInner() {
               water: { ...(savedPlan.water || {}), frequency_days: savedPlan.water?.frequency_days || plant.water_freq, instructions: savedPlan.water?.instructions || plant.water_requirement },
               common_issues: Array.isArray(savedPlan.common_issues) ? savedPlan.common_issues : [],
             };
-            const hasCarePlan = [cp.native_region, cp.light.detail, cp.water.instructions, cp.humidity?.detail, cp.soil, cp.temperature, cp.fertilizing, cp.pruning].some(Boolean);
+            const hasCarePlan = [cp.light.detail, cp.water.instructions, cp.humidity?.detail, cp.soil, cp.temperature, cp.fertilizing, cp.pruning].every(value => typeof value === 'string' && value.trim());
             return (
               <>
-              {!hasCarePlan && <p>{t('plant.noCarePlan')}</p>}
+              {!hasCarePlan && <p role="status">Some species care details are missing. Use ‘Generate complete care plan’ above to repair this plant’s plan.</p>}
+              {savedPlan.metadata && <p>Plan for {savedPlan.metadata.species} · {savedPlan.metadata.source === 'species-catalog' ? 'Species catalog baseline' : 'AI-generated guidance — review against your plant’s response'}. Daily weather actions are shown separately.</p>}
+              {Array.isArray(cp.references) && <p>Care references: {cp.references.filter((url: unknown) => typeof url === 'string' && /^https:\/\//.test(url)).map((url: string, index: number) => <a key={url} href={url} target="_blank" rel="noopener noreferrer">Source {index + 1} </a>)}</p>}
+              {typeof cp.placement_advice === 'string' && <section className={styles.careItem}><strong>Suggested placement</strong><p>{cp.placement_advice}</p><small>This is a recommendation, not confirmation that the plant has been moved.</small></section>}
               <motion.div
                 className={styles.carePlanList}
                 variants={staggerContainer}
@@ -513,7 +540,7 @@ function PlantDetailsInner() {
               </section>
               <section className={styles.journalSection} aria-labelledby="care-history-title">
                 <h3 id="care-history-title">Care history</h3>
-                {careEvents.length === 0 ? <p>No watering or fertilizer history yet.</p> : <ul className={styles.careHistoryList}>{careEvents.map(item => <li key={item.id}><span className={styles.historyIcon}>{item.event_type === 'water' ? <Droplets size={17} /> : <FlaskConical size={17} />}</span><div><strong>{item.event_type === 'water' ? 'Watered' : 'Fertilized'}</strong>{item.details && <p>{item.details}</p>}</div><time>{new Date(String(item.created_at).replace(' ', 'T')).toLocaleString()}</time></li>)}</ul>}
+                {careEvents.length === 0 ? <p>No watering or fertilizer history yet.</p> : <ul className={styles.careHistoryList}>{careEvents.map(item => <li key={item.id}><span className={styles.historyIcon}>{item.event_type === 'water' ? <Droplets size={17} /> : <FlaskConical size={17} />}</span><div><strong>{item.event_type === 'water' ? 'Watered' : item.event_type === 'soil_check' ? 'Soil checked' : 'Fertilized'}</strong>{item.details && <p>{item.details}</p>}</div><time>{new Date(String(item.created_at).replace(' ', 'T')).toLocaleString()}</time></li>)}</ul>}
               </section>
               </>
             );

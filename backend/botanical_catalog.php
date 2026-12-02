@@ -111,19 +111,22 @@ function get_botanical_catalog($lang = 'en') {
                 ],
                 'water' => [
                     'frequency_days' => 8,
-                    'instructions' => $isHi ? 'मिट्टी का ऊपरी आधा भाग सूखने पर पानी दें।' : 'Water when the top 50% of the potting medium feels dry.'
+                    'instructions' => $isHi ? 'ऊपरी 2.5–5 सेमी मिट्टी सूखने पर पानी दें और अतिरिक्त पानी निकलने दें। तय तारीख देखकर पानी न दें।' : 'Check the top 2.5–5 cm of soil. When that layer has dried, water thoroughly and let excess drain away. Empty the saucer; do not water on a fixed calendar. Recheck less often when growth and drying slow.'
                 ],
                 'humidity' => [
                     'level' => 'High',
-                    'detail' => $isHi ? 'मध्यम से अधिक नमी (60%+)।' : 'Moderate to high humidity (60%+). Appreciates occasional leaf wiping.'
+                    'detail' => $isHi ? 'मध्यम से अधिक नमी (60%+)।' : 'Prefers humidity above 50%. Measure humidity near the plant before making changes; outdoor humidity may differ indoors.'
                 ],
                 'soil' => 'Chunky, well-draining aroid mix with orchid bark and perlite.',
-                'temperature' => '18-30°C',
+                'temperature' => 'Keep in a warm, sheltered room. Protect from cold below about 13°C and avoid frost and drafts.',
+                'temperature_min_c' => 13,
+                'placement_advice' => 'Choose bright, filtered light near a window, protected from harsh direct sun. Confirm the light at the actual pot before moving it.',
+                'references' => ['https://extension.psu.edu/monstera-as-a-houseplant', 'https://www.rhs.org.uk/plants/11192/monstera-deliciosa-f/details', 'https://libguides.nybg.org/monstera'],
                 'fertilizing' => 'Monthly balanced houseplant fertilizer in spring and summer.',
-                'pruning' => 'Remove old yellowing lower fronds; support aerial roots with moss pole.',
+                'pruning' => 'Remove damaged leaves with clean tools and provide a sturdy climbing support.',
                 'toxicity' => [
                     'pet_friendly' => false,
-                    'detail' => 'Mildly toxic to pets due to calcium oxalate crystals.'
+                    'detail' => 'Contains irritating calcium oxalate crystals. Keep away from children and pets; do not ingest.'
                 ],
                 'common_issues' => [
                     [

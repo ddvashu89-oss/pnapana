@@ -7,7 +7,8 @@ import { ArrowUpRight, Bot, CalendarClock, Droplets, House, Leaf, LoaderCircle, 
 import { authFetch } from '@/lib/api';
 import Loader from '@/components/Loader';
 import WeatherCard from '@/components/WeatherCard';
-import type { WeatherLocation } from '@/lib/hooks/useWeather';
+import { useWeather } from '@/lib/hooks/useWeather';
+import { getWeatherSnapshot } from '@/lib/weatherStore';
 import styles from './Manager.module.css';
 
 type Plant = {
@@ -28,7 +29,7 @@ export default function GardenManager() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [asking, setAsking] = useState(false);
-  const [weatherLocation, setWeatherLocation] = useState<WeatherLocation | null>(null);
+  const { selectedLocation: weatherLocation } = useWeather();
 
   useEffect(() => {
     if (!localStorage.getItem('user')) { router.push('/login'); return; }
@@ -38,16 +39,20 @@ export default function GardenManager() {
     }).catch(() => setError('Could not load your garden overview.')).finally(() => setLoading(false));
   }, [router]);
 
+  useEffect(() => { setAnswer(''); }, [weatherLocation]);
+
   const askManager = async (event: FormEvent) => {
     event.preventDefault();
     if (!question.trim()) return;
+    const requestLocation = getWeatherSnapshot();
     setAsking(true); setError(''); setAnswer('');
     try {
-      const response = await authFetch('garden_manager.php', { method: 'POST', body: JSON.stringify({ question: question.trim(), weather_location: weatherLocation ? { lat: weatherLocation.lat, lon: weatherLocation.lon } : null }) });
+      const response = await authFetch('garden_manager.php', { method: 'POST', body: JSON.stringify({ question: question.trim(), weather_location: requestLocation.selectedLocation }) });
       const data = await response.json();
+      if (getWeatherSnapshot().revision !== requestLocation.revision) return;
       if (data.status === 'success') setAnswer(data.answer);
       else setError(data.message || 'Your manager could not answer right now.');
-    } catch { setError('Your manager could not answer right now.'); }
+    } catch { if (getWeatherSnapshot().revision === requestLocation.revision) setError('Your manager could not answer right now.'); }
     finally { setAsking(false); }
   };
 
@@ -68,7 +73,7 @@ export default function GardenManager() {
       <article><span><CalendarClock size={18} /> Watering logs</span><strong>{summary.waterings_logged_30d}</strong><small>recorded in the last 30 days</small></article>
     </section>}
 
-    <WeatherCard onLocationChange={setWeatherLocation} />
+    <WeatherCard />
 
     <section className={styles.askCard}>
       <div className={styles.askHeading}><span className={styles.botIcon}><Bot size={21} /></span><div><h2>Ask about your garden</h2><p>Questions use your saved plant history and, when a GPS or chosen city is available, verified local weather.</p></div></div>

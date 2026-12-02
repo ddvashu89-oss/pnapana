@@ -13,7 +13,7 @@
 .city svg { flex-shrink: 0; }
 .humidity { display: flex; gap: 4px; align-items: center; background: #e5f0f6; color: #24718e; padding: 6px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; white-space: nowrap; }
 .weatherBased { color: #1e5973; font-size: 11px; white-space: nowrap; }
-.refresh { width: 25px; height: 34px; display: grid; place-items: center; color: #3788ac; flex-shrink: 0; }
+
 .fallbackLocation { display: block; font-size: 9px; color: #728d96; margin: 5px 0 -3px 40px; }
 .locationMeta { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; margin: 6px 0 0 40px; color: #71827a; font-size: 10px; line-height: 1.4; }
 .locationMeta strong { color: #2d6844; font-size: 9px; font-weight: 700; text-transform: uppercase; letter-spacing: .35px; }
@@ -110,11 +110,11 @@
  .weatherIcon { width: 28px; font-size: 28px; }
  .temperature { grid-column: 2 / -1; }
  .humidity, .weatherBased { grid-column: 2; grid-row: 2; justify-self: start; }
- .refresh { grid-column: 3; grid-row: 2; justify-self: end; }
+
  .temperatureLine { column-gap: 4px; }
  .temperature small { font-size: 10px; }
  .humidity { padding: 6px 8px; font-size: 11px; }
- .refresh { width: 23px; }
+
  .dailyCard .tip { font-size: 13px; line-height: 1.65; }
  .locationMeta { margin-left: 36px; font-size: 9px; }
  .locationPicker { padding: 12px; }
@@ -135,3 +135,10 @@
  .verdictLine { flex-wrap: wrap; gap: 7px; }
  .verdictLine p { font-size: 13px; }
 }
+
+.weatherActions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.weatherActions button { display: inline-flex; justify-content: center; align-items: center; gap: 7px; min-height: 44px; padding: 10px 12px; border: 1px solid #afcbbb; border-radius: 10px; color: #245338; background: #eef7f0; font-size: 12px; font-weight: 600; }
+.weatherActions button:last-child { background: white; }
+.weatherActions button:disabled { opacity: .6; cursor: wait; }
+.weatherActions button:focus-visible { outline: 2px solid #245338; outline-offset: 3px; }
+@media (max-width: 600px) { .weatherActions button { flex: 1 1 160px; } }

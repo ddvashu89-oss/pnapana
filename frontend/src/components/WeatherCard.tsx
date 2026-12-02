@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, useId, type FormEvent } from 'react';
 import { authFetch } from '@/lib/api';
 import { Check, Droplets, MapPin, Navigation, RefreshCw, Search, Sprout, Sun, X, Bell, BellOff } from 'lucide-react';
 import { useWeather, describeWeather, type WeatherLocation } from '@/lib/hooks/useWeather';
@@ -12,9 +12,10 @@ type CarePlant = { status?: string; status_color?: string; placement?: string; s
 type LocationResult = { id: number; name: string; latitude: number; longitude: number; admin1?: string; country?: string };
 
 export default function WeatherCard({ plant, onLocationChange }: { plant?: CarePlant; onLocationChange?: (location: WeatherLocation | null) => void }) {
-  const { weather, loading, error, locationMode, refresh, refreshDeviceLocation, chooseLocation, switchToDeviceLocation, clearSavedLocation } = useWeather();
+  const { weather, loading, error, selectedLocation, locationMode, refresh, refreshDeviceLocation, chooseLocation, clearSavedLocation } = useWeather();
   const { language } = useLanguage();
   const hi = language === 'hi';
+  const cityInputId = useId();
   const [now, setNow] = useState(() => Date.now());
   const [locationOpen, setLocationOpen] = useState(false);
   const [locationQuery, setLocationQuery] = useState('');
@@ -32,11 +33,8 @@ export default function WeatherCard({ plant, onLocationChange }: { plant?: CareP
     return () => window.clearInterval(timer);
   }, []);
   useEffect(() => {
-    const tooBroadForLocalAdvice = locationMode === 'device' && weather?.locationAccuracyM !== null && weather?.locationAccuracyM !== undefined && weather.locationAccuracyM > 5000;
-    onLocationChange?.(!tooBroadForLocalAdvice && weather?.latitude !== undefined && weather?.longitude !== undefined
-      ? { lat: weather.latitude, lon: weather.longitude, city: weather.city || 'Your area', region: weather.region || null, country: weather.country || null }
-      : null);
-  }, [weather, error, locationMode, onLocationChange]);
+    onLocationChange?.(selectedLocation);
+  }, [selectedLocation, onLocationChange]);
   useEffect(() => {
     if (!localStorage.getItem('user')) return;
     setSignedIn(true);
@@ -51,19 +49,14 @@ export default function WeatherCard({ plant, onLocationChange }: { plant?: CareP
   const lastCheckTime = Number.isFinite(soilCheckTime) && soilCheckTime <= now ? Math.max(Number.isFinite(baselineTime) ? baselineTime : 0, soilCheckTime) : baselineTime;
   const elapsed = Number.isFinite(lastCheckTime) ? Math.max(0, Math.floor((now - lastCheckTime) / 86400000)) : null;
   const remaining = elapsed === null ? null : Math.max(0, frequency - elapsed);
-  // A few kilometres is still a meaningful weather-grid location. Require a
-  // city confirmation only when GPS is broad enough to plausibly be another
-  // town, rather than rejecting a usable indoor/mobile reading.
-  const approximateLocation = locationMode === 'device' && weather?.locationAccuracyM !== null && weather?.locationAccuracyM !== undefined && weather.locationAccuracyM > 5000;
-  const localWeather = approximateLocation ? null : weather;
-  const locationNeedsAttention = (!weather || approximateLocation) && !loading;
-  const condition = approximateLocation ? 'Select your city for accurate weather' : localWeather ? describeWeather(localWeather.condition) : error || 'Checking the weather…';
-  const city = approximateLocation || locationNeedsAttention ? 'Confirm your city' : weather?.city || (weather ? 'Your location' : 'Locating…');
-  const cityRegion = !approximateLocation && weather?.region && weather.region.toLocaleLowerCase() !== city.toLocaleLowerCase()
-    ? `${city}, ${weather.region}`
-    : city;
+  const localWeather = weather;
+  const locationNeedsAttention = !selectedLocation && !loading;
+  const condition = localWeather ? describeWeather(localWeather.condition) : loading ? 'Checking the weather…' : 'Weather unavailable';
+  const city = selectedLocation?.city || 'Choose your city';
+  const cityRegion = selectedLocation?.region && selectedLocation.region.toLocaleLowerCase() !== city.toLocaleLowerCase()
+    ? `${city}, ${selectedLocation.region}` : city;
   const icon = localWeather?.icon || '';
-  const weatherEmoji = !localWeather ? approximateLocation || error ? '📍' : '🌤️' : icon.includes('thunder') ? '⛈️' : icon.includes('snow') ? '🌨️' : icon.includes('rain') || icon.includes('showers') ? '🌦️' : icon.includes('fog') || icon.includes('haze') ? '🌫️' : (icon.includes('clear') || icon.includes('sun')) && !localWeather.isDay ? '🌙' : icon.includes('clear') || icon.includes('sun') ? '☀️' : icon.includes('partly-cloudy') ? localWeather.isDay ? '🌤️' : '☁️🌙' : icon.includes('cloudy') ? '☁️' : localWeather.isDay ? '🌤️' : '🌙';
+  const weatherEmoji = !localWeather ? error ? '📍' : '🌤️' : icon.includes('thunder') ? '⛈️' : icon.includes('snow') ? '🌨️' : icon.includes('rain') || icon.includes('showers') ? '🌦️' : icon.includes('fog') || icon.includes('haze') ? '🌫️' : (icon.includes('clear') || icon.includes('sun')) && !localWeather.isDay ? '🌙' : icon.includes('clear') || icon.includes('sun') ? '☀️' : icon.includes('partly-cloudy') ? localWeather.isDay ? '🌤️' : '☁️🌙' : icon.includes('cloudy') ? '☁️' : localWeather.isDay ? '🌤️' : '🌙';
   const humidityText = localWeather?.humidity === null || !localWeather ? '—' : `${localWeather.humidity}%`;
   const lightIndex = localWeather?.solarPeak === null || !localWeather
     ? null
@@ -101,12 +94,12 @@ export default function WeatherCard({ plant, onLocationChange }: { plant?: CareP
   const growing = localWeather && minTemp !== null && maxTemp !== null ? localWeather.temp >= minTemp && localWeather.temp <= maxTemp : null;
   const plantLabel = plant?.name || plant?.species || 'this plant';
   const temperaturePosition = localWeather ? Math.max(2, Math.min(96, localWeather.temp / 50 * 100)) : null;
-  const tip = !localWeather ? approximateLocation ? 'choose your city above before using weather-based care advice.' : 'check the soil before watering and follow each plant’s care plan.' : !localWeather.isDay ? 'a calm evening. Keep to the usual care routine and water only if the soil is dry.' : localWeather.temp >= 33 ? 'a warm day. Check soil moisture and protect tender leaves from harsh afternoon sun.' : localWeather.temp < 15 ? 'a cool day. Keep tender plants sheltered and check the soil before watering.' : 'a mild day. Check each plant’s soil before watering and follow its light needs.';
+  const tip = !localWeather ? 'check the soil before watering and follow each plant’s care plan.' : !localWeather.isDay ? 'a calm evening. Keep to the usual care routine and water only if the soil is dry.' : localWeather.temp >= 33 ? 'a warm day. Check soil moisture and protect tender leaves from harsh afternoon sun.' : localWeather.temp < 15 ? 'a cool day. Keep tender plants sheltered and check the soil before watering.' : 'a mild day. Check each plant’s soil before watering and follow its light needs.';
   const dateKey = new Date(now).toLocaleDateString('en-CA');
   const effectivePlant = plant ? { ...plant, setup_data: soilOverride || plant.setup_data } : undefined;
   const dailyInsights = plantWeatherInsights(localWeather, effectivePlant, now);
-  const primary = dailyInsights.find(item => item.kind === 'water') || dailyInsights[0];
-  const dailyAdvice = { kind: 'water', title: `Today’s care for ${plantLabel}`, body: primary.text, meta: 'Based on the latest soil check and care history' };
+  const primary = dailyInsights.find(item => ['frost','heat','cold','heavy-rain','wind'].includes(item.kind)) || dailyInsights.find(item => item.kind === 'water') || dailyInsights[0];
+  const dailyAdvice = { kind: 'water', title: `Today’s care for ${plantLabel}`, body: primary.text, meta: localWeather ? 'Based on local forecast, species needs and saved setup' : 'Weather unavailable; using soil checks and saved care history' };
   async function recordSoil(moisture: string) {
     if (!plant?.id) return;
     setSavingSoil(true);
@@ -124,8 +117,8 @@ export default function WeatherCard({ plant, onLocationChange }: { plant?: CareP
     // A website cannot obtain precise GPS without browser permission. Never
     // leave the card on “Locating…” after that request fails or times out:
     // reveal the city search immediately, while still offering a one-tap GPS retry.
-    if (approximateLocation || locationNeedsAttention) setLocationOpen(true);
-  }, [approximateLocation, locationNeedsAttention]);
+    if (locationNeedsAttention) setLocationOpen(true);
+  }, [locationNeedsAttention]);
 
   const weatherAlerts = useMemo(() => localWeather ? buildWeatherAlerts(localWeather) : [], [localWeather]);
   useEffect(() => {
@@ -196,17 +189,21 @@ export default function WeatherCard({ plant, onLocationChange }: { plant?: CareP
         <div className={styles.temperature}>
           <div className={styles.temperatureLine}><strong>{localWeather ? `${localWeather.temp}°C` : '—°C'}</strong>{!plant && localWeather?.feelsLike !== null && localWeather?.feelsLike !== undefined && <small>(Feels {localWeather.feelsLike}°C)</small>}</div>
           <button type="button" className={styles.city} onClick={() => setLocationOpen(open => !open)} aria-expanded={locationOpen} aria-label={`Weather location: ${cityRegion}. Change location.`}><MapPin size={13} aria-hidden="true" /><span className={styles.cityName}>{cityRegion}</span><span className={styles.change}>Change</span></button>
+          <small>{selectedLocation ? locationMode === 'manual' ? 'Saved city' : 'Device location · last selected' : 'No location selected'}</small>
           <span>{condition}{plant && localWeather ? ` · ${humidityText} Humidity` : ''}</span>
         </div>
         {plant ? <span className={styles.weatherBased}>{localWeather ? 'Weather-based' : 'Location needed'}</span> : <span className={styles.humidity}><Droplets size={14} /> {localWeather?.humidity == null ? '—' : `${localWeather.humidity}%`} {hi ? 'नमी' : 'Humidity'}</span>}
-        <button className={styles.refresh} onClick={refreshDeviceLocation} disabled={loading} aria-label="Refresh current location and weather" title="Refresh current location and weather"><Navigation size={17} className={loading ? styles.spinning : ''} /></button>
-        <button className={styles.refresh} onClick={refresh} disabled={loading} aria-label={hi ? 'मौसम रिफ्रेश करें' : 'Refresh weather'} title={weather?.location || 'Refresh weather'}><RefreshCw size={18} className={loading ? styles.spinning : ''} /></button>
       </div>
+      <div className={styles.weatherActions} aria-label="Weather actions">
+        <button type="button" onClick={refreshDeviceLocation} disabled={loading} title="Switch the selected city to your fresh device location"><Navigation size={17} /> Use Current Location</button>
+        <button type="button" onClick={refresh} disabled={loading || !selectedLocation}><RefreshCw size={17} className={loading ? styles.spinning : ''} /> Refresh Weather</button>
+      </div>
+      {loading && <p role="status">Updating location or weather…</p>}
       {locationOpen && <div className={styles.locationPicker} aria-label="Choose weather location">
-        <div className={styles.locationPickerHeader}><div><strong>{approximateLocation || locationNeedsAttention ? 'Confirm your city for local care' : 'Set weather location'}</strong><span>{approximateLocation ? 'GPS accuracy is too broad for local plant advice. Enter the city where your plants are.' : locationNeedsAttention ? 'Allow location access or enter the city where your plants are.' : 'Use GPS or enter the city where your plants are.'}</span></div><button type="button" onClick={() => setLocationOpen(false)} aria-label="Close location picker"><X size={17} /></button></div>
+        <div className={styles.locationPickerHeader}><div><strong>{locationNeedsAttention ? 'Confirm your city for local care' : 'Set weather location'}</strong><span>{locationNeedsAttention ? 'Allow location access or enter the city where your plants are.' : 'Use GPS or enter the city where your plants are.'}</span></div><button type="button" onClick={() => setLocationOpen(false)} aria-label="Close location picker"><X size={17} /></button></div>
         <form className={styles.locationSearch} onSubmit={searchLocation}>
-          <label htmlFor="weather-city">City or postal code</label>
-          <div><input id="weather-city" value={locationQuery} onChange={event => setLocationQuery(event.target.value)} placeholder="e.g. Karnal, Haryana" autoComplete="off" /><button type="submit" disabled={locationSearching}><Search size={16} />{locationSearching ? 'Searching…' : 'Search'}</button></div>
+          <label htmlFor={cityInputId}>City or postal code</label>
+          <div><input id={cityInputId} value={locationQuery} onChange={event => setLocationQuery(event.target.value)} placeholder="e.g. Karnal, Haryana" autoComplete="off" /><button type="submit" disabled={locationSearching}><Search size={16} />{locationSearching ? 'Searching…' : 'Search'}</button></div>
         </form>
         {locationError && <p className={styles.locationError}>{locationError}</p>}
         {locationResults.length > 0 && <ul className={styles.locationResults}>
@@ -216,17 +213,15 @@ export default function WeatherCard({ plant, onLocationChange }: { plant?: CareP
             setLocationResults([]);
           }}><MapPin size={15} /><span><strong>{result.name}</strong><small>{[result.admin1, result.country].filter(Boolean).join(', ')}</small></span></button></li>)}
         </ul>}
-        <button type="button" className={styles.deviceLocation} onClick={async () => { await switchToDeviceLocation(); }} disabled={loading}><Navigation size={16} /> Use my current location{locationMode === 'device' && !locationNeedsAttention && !approximateLocation ? ' (current)' : ''}</button>
         {locationMode === 'manual' && <button type="button" className={styles.deviceLocation} onClick={() => { clearSavedLocation(); setLocationQuery(''); setLocationResults([]); }}>Clear selected city</button>}
       </div>}
       {weather && <div className={styles.locationMeta}>
-        <strong>{approximateLocation ? 'Location not confirmed' : weather.source === 'station-observation' ? 'Nearby observation' : 'Local forecast'}</strong>
-        <span>{approximateLocation ? 'Choose your city for local conditions' : weather.country || weather.location}</span>
+        <strong>{weather.source === 'station-observation' ? 'Nearby observation' : 'Local forecast'}</strong>
+        <span>{weather.country || weather.location}</span>
         {weather.stationDistanceKm !== null && <span>{weather.stationDistanceKm} km away</span>}
-        {approximateLocation && <span>Approximate GPS area</span>}
         {weather.updatedAt && <time dateTime={weather.updatedAt}>Updated {formatUpdatedAt(weather.updatedAt)}</time>}
       </div>}
-      {error && <p className={styles.locationError} role="status">{error}</p>}
+      {error && <p className={styles.locationError} role="alert">{error} <button type="button" onClick={() => setLocationOpen(true)}>Choose a city manually</button></p>}
       {localWeather && <section className={styles.forecast} aria-label="Weather forecast">
         <div className={styles.forecastHeading}><div><strong>Local forecast</strong><small>Open-Meteo forecast data · updated {formatUpdatedAt(localWeather.updatedAt || '')}</small></div><button type="button" onClick={toggleAlerts}>{alertsEnabled ? <BellOff size={16} /> : <Bell size={16} />}{alertsEnabled ? 'Turn alerts off' : 'Enable browser alerts'}</button></div>
         {alertsEnabled && <small className={styles.alertScope}>Browser alerts appear while Pnapana is open. Weather stays on this device and is not saved to your account.</small>}
@@ -236,7 +231,7 @@ export default function WeatherCard({ plant, onLocationChange }: { plant?: CareP
         <div className={styles.forecastTitle}>Next 24 hours</div><div className={styles.hourly}>{localWeather.hourlyForecast?.slice(0, 24).map((hour, index) => <div key={`${hour.time}-${index}`}><span>{hour.time ? new Date(hour.time).toLocaleTimeString(undefined,{hour:'numeric'}) : '—'}</span><strong>{hour.temperature === null ? '—' : `${Math.round(hour.temperature)}°`}</strong><small>{hour.rain_probability == null ? '—' : `${hour.rain_probability}% rain`}</small></div>)}</div>
         <div className={styles.forecastTitle}>7 day outlook</div><div className={styles.daily}>{localWeather.dailyForecast?.map((day, index) => <div key={`${day.date}-${index}`}><strong>{day.date ? new Date(`${day.date}T12:00:00`).toLocaleDateString(undefined,{weekday:'short'}) : '—'}</strong><span>{day.min_c == null ? '—' : Math.round(day.min_c)}° / {day.max_c == null ? '—' : Math.round(day.max_c)}°</span><small>{day.rain_probability == null ? '—' : `${day.rain_probability}% rain`} · UV {day.uv_index ?? '—'}</small></div>)}</div>
       </section>}
-      {plant && <section className={styles.insights} aria-label="Daily plant actions"><strong>Today’s actions and reasons</strong>{dailyInsights.map(item => <p key={item.kind}>{item.text}</p>)}{plant.id && <div><p>Check the soil now:</p>{['dry','moist','wet'].map(level => <button type="button" key={level} disabled={savingSoil} onClick={() => void recordSoil(level)} style={{marginRight:8,padding:10,border:'1px solid #bfd5c4',borderRadius:8}}>Soil {level}</button>)}</div>}{notice && <p role="status">{notice}</p>}</section>}
+      {plant && <section className={styles.insights} aria-label="Daily plant actions"><strong>Today’s weather-aware care</strong>{dailyInsights.map(item => <p key={item.kind}>{item.text}</p>)}{plant.id && <div><p>Check the soil now:</p>{['dry','moist','wet'].map(level => <button type="button" key={level} disabled={savingSoil} onClick={() => void recordSoil(level)} style={{marginRight:8,padding:10,border:'1px solid #bfd5c4',borderRadius:8}}>Soil {level}</button>)}</div>}{notice && <p role="status">{notice}</p>}</section>}
       {!plant ? (
         <div className={styles.tip}><span aria-hidden="true">🌱</span><p><strong>{hi ? 'आज की देखभाल: ' : "Today's Weather Care Tip: "}</strong>{localWeather && <>{localWeather.temp} °C, {humidityText} humidity — </>}{tip}</p></div>
       ) : (
