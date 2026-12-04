@@ -31,13 +31,13 @@ $images = [];
 $imageHashes = [];
 foreach ($rawImages as $image) {
     $value = is_array($image) ? ($image['image_base64'] ?? null) : $image;
-    if (!is_string($value) || kindwise_image_payload($value) === null) {
+    $payload = kindwise_image_payload($value);
+    if ($payload === null) {
         http_response_code(400);
         echo json_encode(['status' => 'error', 'message' => 'Each photo must be a valid image under 9 MB.']);
         exit;
     }
     $images[] = $value;
-    $payload = kindwise_image_payload($value);
     $imageHashes[] = hash('sha256', $payload ?: '');
 }
 if (count(array_unique($imageHashes)) < 3) {

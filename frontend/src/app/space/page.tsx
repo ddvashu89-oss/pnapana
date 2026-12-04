@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { ChangeEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -69,6 +69,13 @@ export default function SpaceFinder() {
   const [checking, setChecking] = useState(false);
   const [advisorError, setAdvisorError] = useState('');
   const hi = language === 'hi';
+  const adviceRequest = useRef(0);
+  useEffect(() => {
+    adviceRequest.current += 1;
+    setAssessment(null);
+    setAdvisorError('');
+    setChecking(false);
+  }, [space, light, sunHours, balconyExposure, petSafeOnly, plantName, photo, language]);
 
   useEffect(() => {
     if (!localStorage.getItem('user')) {
@@ -100,22 +107,39 @@ export default function SpaceFinder() {
     if (!file) return;
     if (file.size > 5 * 1024 * 1024) { setAdvisorError(hi ? 'Photo 5 MB se chhoti honi chahiye.' : 'Choose a photo smaller than 5 MB.'); return; }
     const reader = new FileReader();
-    reader.onload = () => { setPhoto(String(reader.result || '')); setPhotoName(file.name); setAssessment(null); setAdvisorError(''); };
+    reader.onerror = () => setAdvisorError('Could not read this photo. Please retry.');
+    reader.onload = () => {
+      const image = new Image();
+      image.onerror = () => setAdvisorError('Use a valid JPG, PNG, or WebP photo.');
+      image.onload = () => {
+        const scale = Math.min(1, 1600 / Math.max(image.naturalWidth, image.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+        canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+        const context = canvas.getContext('2d');
+        if (!context) { setAdvisorError('Could not prepare this photo.'); return; }
+        context.drawImage(image, 0, 0, canvas.width, canvas.height);
+        setPhoto(canvas.toDataURL('image/jpeg', 0.86));
+        setPhotoName(file.name); setAssessment(null); setAdvisorError('');
+      };
+      image.src = String(reader.result || '');
+    };
     reader.readAsDataURL(file);
   };
 
   const checkPurchase = async () => {
+    const requestId = ++adviceRequest.current;
     setChecking(true); setAssessment(null); setAdvisorError('');
     try {
       const response = await authFetch('check_plant_purchase.php', { method: 'POST', body: JSON.stringify({
-        plant_name: plantName.trim(), image_base64: photo, target_space: space, light, sun_hours: sunHours,
-        balcony_exposure: balconyExposure, pet_safe_only: petSafeOnly, language: hi ? 'hi' : 'en'
+        plant_name: plantName.trim(), image_base64: photo, target_space: space, light, sun_hours: space === 'balcony' ? sunHours : null,
+        balcony_exposure: space === 'balcony' ? balconyExposure : null, pet_safe_only: petSafeOnly, language: hi ? 'hi' : 'en'
       }) });
       const data = await response.json();
       if (!response.ok || data.status !== 'success') throw new Error(data.message || (hi ? 'Abhi check nahi ho paya. Dobara koshish karein.' : 'Could not check this plant. Please try again.'));
-      setAssessment(data.assessment);
-    } catch (error) { setAdvisorError(error instanceof Error ? error.message : (hi ? 'Kuch galat hua. Dobara koshish karein.' : 'Something went wrong. Please try again.')); }
-    finally { setChecking(false); }
+      if (requestId === adviceRequest.current) setAssessment(data.assessment);
+    } catch (error) { if (requestId === adviceRequest.current) setAdvisorError(error instanceof Error ? error.message : (hi ? 'Kuch galat hua. Dobara koshish karein.' : 'Something went wrong. Please try again.')); }
+    finally { if (requestId === adviceRequest.current) setChecking(false); }
   };
 
   if (!ready) return <Loader fullScreen label={t('common.loading')} />;

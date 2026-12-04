@@ -11,6 +11,7 @@ require_once '../care_weather_helper.php';
 require_once '../activity_logger.php';
 require_once '../botanical_catalog.php';
 require_once '../plant_care_plan_helper.php';
+require_once '../kindwise_helper.php';
 require_once 'auth.php';
 
 // Authenticate user using token
@@ -59,6 +60,12 @@ $setup['moisture_checked_at'] = $setup['moisture_level'] !== 'not-sure' ? date(D
 $name = $data['name'];
 $species = $data['species'];
 $image_url = isset($data['image_url']) && !empty($data['image_url']) ? $data['image_url'] : 'https://images.unsplash.com/photo-1485955900006-10f4d324d411';
+if (is_string($image_url) && str_starts_with($image_url, 'data:') && kindwise_image_payload($image_url) === null) {
+    http_response_code(400);
+    echo json_encode(['status' => 'error', 'message' => 'This plant photo is damaged or unsupported. Please upload a fresh photo.']);
+    exit;
+}
+
 $water_freq = $setup['soil_check_days'];
 $light_req = $setup['light'];
 

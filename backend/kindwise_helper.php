@@ -13,17 +13,32 @@ function kindwise_image_payload($image) {
         return null;
     }
 
-    if (preg_match('/^data:image\/[a-zA-Z0-9.+-]+;base64,/', $image)) {
-        $image = preg_replace('/^data:image\/[a-zA-Z0-9.+-]+;base64,/', '', $image);
+    $declaredMime = null;
+    if (str_starts_with($image, 'data:')) {
+        if (!preg_match('~^data:(image/(?:jpeg|png|webp));base64,(.*)$~s', $image, $match)) return null;
+        $declaredMime = $match[1];
+        $image = $match[2];
     }
-    $image = str_replace(["\r", "\n", ' '], '', $image);
-
-    // Reject malformed and excessively large payloads before making a paid call.
-    if ($image === '' || strlen($image) > 12 * 1024 * 1024 || base64_decode($image, true) === false) {
-        return null;
-    }
-
-    return $image;
+    // Bound encoded and decoded size before allocating an image bitmap.
+    if (strlen($image) > 13 * 1024 * 1024) return null;
+    $image = preg_replace('/\s+/', '', $image);
+    if ($image === '' || strlen($image) > 12 * 1024 * 1024) return null;
+    $bytes = base64_decode($image, true);
+    if ($bytes === false || strlen($bytes) > 9 * 1024 * 1024) return null;
+    if (!class_exists('finfo') || !function_exists('imagecreatefromstring')) return null;
+    $mime = (new finfo(FILEINFO_MIME_TYPE))->buffer($bytes);
+    if (!in_array($mime, ['image/jpeg', 'image/png', 'image/webp'], true) || ($declaredMime !== null && $declaredMime !== $mime)) return null;
+    $info = @getimagesizefromstring($bytes);
+    if (!$info || $info[0] < 1 || $info[1] < 1 || $info[0] * $info[1] > 20000000) return null;
+    // Check terminal markers too: decoders can otherwise accept truncated images.
+    if ($mime === 'image/jpeg' && substr(rtrim($bytes), -2) !== "\xff\xd9") return null;
+    if ($mime === 'image/png' && substr($bytes, -12) !== "\x00\x00\x00\x00IEND\xae\x42\x60\x82") return null;
+    if ($mime === 'image/webp' && unpack('Vsize', substr($bytes, 4, 4))['size'] + 8 !== strlen($bytes)) return null;
+    $bitmap = @imagecreatefromstring($bytes);
+    if ($bitmap === false) return null;
+    imagedestroy($bitmap);
+    // Canonical bytes make equivalent base64 encodings count as duplicates.
+    return base64_encode($bytes);
 }
 
 function kindwise_request($endpoint, $payload) {

@@ -1,20 +1,32 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { staggerContainer, fadeInUp } from '@/lib/motion';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import Loader from '@/components/Loader';
+import PlantPhoto from '@/components/PlantPhoto';
 import { getApiUrl } from '@/lib/api';
 import styles from './Explore.module.css';
 
 export default function Explore() {
   const router = useRouter();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [user, setUser] = useState<{ id: number, name: string } | null>(null);
   const [plants, setPlants] = useState<any[]>([]);
   const [searchQuery, setSearchQuery] = useState('');
   const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
+  const loadPlants = useCallback(async () => {
+    setIsLoading(true); setLoadError(false);
+    try {
+      const response = await fetch(getApiUrl('get_all_plants.php'));
+      const data = await response.json();
+      if (!response.ok || data.status !== 'success' || !Array.isArray(data.plants)) throw new Error('Feed unavailable');
+      setPlants(data.plants);
+    } catch { setLoadError(true); }
+    finally { setIsLoading(false); }
+  }, []);
 
   useEffect(() => {
     const storedUser = localStorage.getItem('user');
@@ -24,22 +36,8 @@ export default function Explore() {
     }
     setUser(JSON.parse(storedUser));
     
-    // Fetch all community plants
-    fetch(getApiUrl('get_all_plants.php'))
-      .then(res => res.json())
-      .then(data => {
-        if (data.status === 'success' && data.plants) {
-          // Only show plants that have images uploaded
-          const withImages = data.plants.filter((p: any) => p.image_url && p.image_url.trim() !== '');
-          setPlants(withImages);
-        }
-        setIsLoading(false);
-      })
-      .catch(err => {
-        console.error('Failed to fetch explore plants', err);
-        setIsLoading(false);
-      });
-  }, [router]);
+    void loadPlants();
+  }, [router, loadPlants]);
 
   if (!user) return <Loader fullScreen label={t('common.loading')} />;
 
@@ -65,9 +63,10 @@ export default function Explore() {
           <button className={`${styles.catBtn} ${styles.active}`}>{t('explore.allUploads')}</button>
         </div>
 
+        {loadError && <div role="alert" className={styles.emptyState}><p>{language === 'hi' ? 'पौधे लोड नहीं हो पाए। दोबारा कोशिश करें।' : 'Could not load community plants. Please retry.'}</p><button type="button" className={styles.catBtn} onClick={loadPlants}>{language === 'hi' ? 'दोबारा कोशिश करें' : 'Retry'}</button></div>}
         {isLoading ? (
           <div style={{ marginTop: '3rem' }}><Loader label={t('explore.loading')} /></div>
-        ) : filteredPlants.length === 0 ? (
+        ) : loadError ? null : filteredPlants.length === 0 ? (
           <div className={styles.emptyState}>
             <p>{searchQuery ? t('explore.noSearchResults') : t('explore.emptyLine1')}</p>
             {!searchQuery && <p>{t('explore.emptyLine2')}</p>}
@@ -82,7 +81,7 @@ export default function Explore() {
                 transition={{ duration: 0.5 }}
               >
                 <div className={styles.featuredCard}>
-                  <img src={featuredPlant.image_url} alt={featuredPlant.name} />
+                  <PlantPhoto key={featuredPlant.id} src={featuredPlant.image_url} name={featuredPlant.name} eager />
                   <div className={styles.featuredContent}>
                     <span className={styles.featuredTag}>{t('explore.communityPlant')}</span>
                     <h2>{featuredPlant.name}</h2>
@@ -101,7 +100,7 @@ export default function Explore() {
               >
                 {gridPlants.map((plant: any) => (
                   <motion.div key={plant.id} className={styles.gridItem} variants={fadeInUp}>
-                    <img src={plant.image_url} alt={plant.name} />
+                    <PlantPhoto src={plant.image_url} name={plant.name} />
                     <div className={styles.itemOverlay}>
                       <p>{plant.name}</p>
                     </div>
