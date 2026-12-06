@@ -260,7 +260,7 @@ function PlantDetailsInner() {
       const data = await response.json();
       if (!response.ok || data.status !== 'success') throw new Error(data.message || 'Could not update the care plan.');
       const cp = data.care_plan;
-      setPlant((previous: any) => ({ ...previous, care_plan: JSON.stringify(cp), care_plan_complete: true, light_requirement: cp.light.detail, water_requirement: cp.water.instructions, humidity: cp.humidity.level }));
+      setPlant((previous: any) => data.plant || ({ ...previous, care_plan: JSON.stringify(cp), care_plan_complete: true, light_req: cp.light.level, light_requirement: cp.light.detail, water_requirement: cp.water.instructions, humidity: cp.humidity.level }));
       setCarePlanMessage('Care plan updated using this species and saved growing setup.');
       setActiveTab('Care');
       window.dispatchEvent(new Event('pnapana:plants-changed'));
@@ -341,7 +341,8 @@ function PlantDetailsInner() {
         {waterMessage && <p className={styles.waterMessage} role="status"><Check size={16} />{waterMessage}</p>}
         <section className={styles.careItem} aria-label="Species care plan status">
           <h2>Care plan for {plant.species}</h2>
-          <p>{plant.care_plan_complete === false ? 'This saved care plan is incomplete. Generate a complete plan for the identified species.' : 'Species requirements are shown in the Care section below. Today’s actions also consider soil checks and local weather.'}</p>
+          {searchParams.get('added') === '1' && <p role="status">{plant.name} has been added. This is its saved care plan; today’s weather guidance is below.</p>}
+          <p>{plant.care_plan_complete === false ? 'This saved care plan is incomplete. Generate a complete plan for the identified species.' : 'Your saved species care plan covers watering, light, humidity, soil and temperature. Today’s actions use your growing setup, soil checks and selected location’s weather.'}</p>
           <button type="button" className={styles.editCareButton} disabled={generatingCare} onClick={refreshCarePlan}>{generatingCare ? 'Preparing care plan…' : plant.care_plan_complete === false ? 'Generate complete care plan' : 'Update care plan for current setup'}</button>
           <button type="button" className={styles.editCareButton} onClick={() => { setActiveTab('Care'); requestAnimationFrame(() => document.getElementById('plant-care')?.scrollIntoView({behavior:'smooth'})); }}>Read full care plan</button>
           {carePlanMessage && <p role="status">{carePlanMessage}</p>}

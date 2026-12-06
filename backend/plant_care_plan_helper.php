@@ -50,3 +50,26 @@ function pnapana_generate_care_plan(string $species, array $setup, $pdo): ?array
     $plan['metadata'] = ['version'=>2,'species'=>$species,'source'=>$source,'generated_at'=>date(DATE_ATOM),'setup_fingerprint'=>hash('sha256',json_encode($context))];
     return $plan;
 }
+
+// Read summaries from the same saved plan as the full care view. Reminder cadence
+// belongs to the user's setup and must not become an instruction to water.
+function pnapana_plant_care_view(array $plant): array {
+    $plan = is_array($plant['care_plan'] ?? null) ? $plant['care_plan'] : json_decode((string)($plant['care_plan'] ?? ''), true);
+    $complete = pnapana_valid_care_plan($plan);
+    if ($complete && isset($plan['metadata']['species']) && strcasecmp(trim((string)$plan['metadata']['species']), trim((string)($plant['species'] ?? ''))) !== 0) {
+        $complete = false;
+        // Do not show another species' advice when an old record was renamed.
+        foreach (['care_plan', 'native_region', 'light_req', 'light_requirement', 'water_requirement', 'humidity', 'pet_friendly'] as $field) $plant[$field] = null;
+    }
+    $plant['care_plan_complete'] = $complete;
+    if (!$complete) return $plant;
+    $plant['native_region'] = $plan['native_region'] ?? $plant['native_region'] ?? null;
+    $plant['light_req'] = $plan['light']['level'];
+    $plant['light_requirement'] = $plan['light']['detail'];
+    $plant['water_requirement'] = $plan['water']['instructions'];
+    $plant['humidity'] = $plan['humidity']['level'];
+    $plant['pet_friendly'] = isset($plan['toxicity']['pet_friendly']) ? ($plan['toxicity']['pet_friendly'] ? 1 : 0) : null;
+    $setup = is_array($plant['setup_data'] ?? null) ? $plant['setup_data'] : json_decode((string)($plant['setup_data'] ?? ''), true);
+    if (is_numeric($setup['soil_check_days'] ?? null) && $setup['soil_check_days'] >= 1 && $setup['soil_check_days'] <= 30) $plant['water_freq'] = (int)$setup['soil_check_days'];
+    return $plant;
+}

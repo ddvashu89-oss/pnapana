@@ -182,9 +182,11 @@ export default function Home() {
           humidity: '', pet_friendly: false,
           water_freq: 7, light_req: 'Not sure', care_plan: null, purchased_on: '', placement: '', room: ''
         });
+        setCarePlantId(Number(data.plant_id));
         setWelcomePlant({ id: Number(data.plant_id), name });
         fetchPlants(user.id);
         window.dispatchEvent(new Event('pnapana:plant-setup-refresh'));
+        router.push(`/plant?id=${encodeURIComponent(String(data.plant_id))}&added=1`);
       } else {
         if (data.code === 'PLAN_LIMIT_REACHED') {
           if (confirm(`${data.message}\n\nWould you like to upgrade your plan now?`)) {

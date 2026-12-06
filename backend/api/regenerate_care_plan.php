@@ -24,5 +24,7 @@ try {
     $stmt = $pdo->prepare('UPDATE plants SET care_plan=?, light_requirement=?, water_requirement=?, humidity=?, native_region=?, pet_friendly=? WHERE id=? AND user_id=? AND species=? AND setup_data <=> ?');
     $stmt->execute([json_encode($plan),$plan['light']['detail'],$plan['water']['instructions'],$plan['humidity']['level'] ?? null,$plan['native_region'] ?? null,($plan['toxicity']['pet_friendly'] ?? null) === true ? 1 : 0,$id,$user['id'],$plant['species'],$plant['setup_data']]);
     if (!$stmt->rowCount()) { http_response_code(409); echo json_encode(['status'=>'error','message'=>'Plant details changed. Reload and generate the plan again.']); exit; }
-    echo json_encode(['status'=>'success','care_plan'=>$plan]);
+    $saved = $pdo->prepare('SELECT * FROM plants WHERE id=? AND user_id=?');
+    $saved->execute([$id, $user['id']]);
+    echo json_encode(['status'=>'success','care_plan'=>$plan,'plant'=>pnapana_plant_care_view($saved->fetch(PDO::FETCH_ASSOC))]);
 } catch (PDOException $e) { http_response_code(500); echo json_encode(['status'=>'error','message'=>'Could not save the updated plan. Please retry.']); }

@@ -26,8 +26,7 @@ if ($plant_id > 0) {
     if ($plant) {
         $plant['last_watered'] = $plant['last_watered_logged'] ?: $plant['last_watered'];
         unset($plant['last_watered_logged']);
-        $savedPlan = json_decode((string)($plant['care_plan'] ?? ''), true);
-        $plant['care_plan_complete'] = pnapana_valid_care_plan($savedPlan);
+        $plant = pnapana_plant_care_view($plant);
         echo json_encode(["status" => "success", "plant" => $plant]);
     } else {
         echo json_encode(["status" => "error", "message" => "Plant not found."]);

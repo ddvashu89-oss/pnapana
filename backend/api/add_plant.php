@@ -92,7 +92,8 @@ $water_requirement = $plan['water']['instructions'] ?? null;
 $humidity = $plan['humidity']['level'] ?? null;
 $pet_friendly = !empty($plan['toxicity']['pet_friendly']) ? 1 : 0;
 $care_plan = json_encode($plan);
-$water_freq = isset($plan['water']['frequency_days']) && is_numeric($plan['water']['frequency_days']) ? max(1, min(30, (int)$plan['water']['frequency_days'])) : $water_freq;
+// Keep the confirmed soil-check reminder; the species interval is only baseline guidance.
+$water_freq = $setup['soil_check_days'];
 $light_req = $plan['light']['level'] ?? $light_req;
 $purchased_on = isset($data['purchased_on']) && $data['purchased_on'] !== '' ? $data['purchased_on'] : null;
 $placement = $setup['placement'];
@@ -106,6 +107,7 @@ if ($care_plan === false) {
 }
 
 try {
+    $pdo->beginTransaction();
     $stmt = $pdo->prepare("INSERT INTO plants (user_id, name, species, image_url, water_freq, light_req,
         native_region, light_requirement, water_requirement, humidity, pet_friendly, care_plan, purchased_on, placement,
         setup_completed, setup_completed_at, setup_data, last_watered)
@@ -118,15 +120,19 @@ try {
     $plant_id = $pdo->lastInsertId();
     $eventStmt = $pdo->prepare("INSERT INTO care_events (user_id, plant_id, event_type) VALUES (?, ?, 'add_plant')");
     $eventStmt->execute([$user_id, $plant_id]);
+    $pdo->commit();
     pnapana_log_user_activity($pdo, (int)$user_id, $weatherAvailable ? 'weather_aware_care_plan_created' : 'baseline_care_plan_created', ['plant_id' => (int)$plant_id, 'weather_city' => $city]);
 
     echo json_encode([
         "status" => "success", 
         "message" => "Plant added successfully",
         "plant_id" => $plant_id,
+        "care_plan" => $plan,
+        "care_plan_complete" => true,
         "weather_available" => $weatherAvailable
     ]);
 } catch(PDOException $e) {
+    if ($pdo->inTransaction()) $pdo->rollBack();
     // Log the detail for the operator; never expose schema internals to the client.
     error_log("add_plant error: " . $e->getMessage());
     http_response_code(500);
