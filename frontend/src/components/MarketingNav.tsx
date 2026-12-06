@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import CareGuideLink from './CareGuideLink';
 import styles from '@/app/Landing.module.css';
@@ -28,6 +28,7 @@ export default function MarketingNav({ labels }: { labels?: Labels }) {
   const l = { ...DEFAULT_LABELS, ...labels };
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (localStorage.getItem('user')) setIsLoggedIn(true);
@@ -36,16 +37,24 @@ export default function MarketingNav({ labels }: { labels?: Labels }) {
   const close = () => setIsOpen(false);
 
   return (
-    <nav className={styles.nav}>
+    <nav className={styles.nav} aria-label="Main navigation" onKeyDown={event => {
+      if (event.key === 'Escape' && isOpen) {
+        setIsOpen(false);
+        menuButton.current?.focus();
+      }
+    }}>
       <Link href="/" className={styles.logo}>
         <span className={styles.brandMark}><img src="/brand/pnapana-mark.png" alt="" /></span> Pnapana
       </Link>
 
       <button
+        ref={menuButton}
+        type="button"
         className={styles.hamburger}
         onClick={() => setIsOpen(prev => !prev)}
         aria-label={isOpen ? 'Close menu' : 'Open menu'}
         aria-expanded={isOpen}
+        aria-controls="marketing-navigation"
       >
         <span className={isOpen ? styles.hamburgerLineOpen1 : ''}></span>
         <span className={isOpen ? styles.hamburgerLineOpen2 : ''}></span>
@@ -54,7 +63,9 @@ export default function MarketingNav({ labels }: { labels?: Labels }) {
 
       {isOpen && <div className={styles.navOverlay} onClick={close}></div>}
 
-      <div className={`${styles.navLinks} ${isOpen ? styles.navLinksOpen : ''}`}>
+      <div id="marketing-navigation" className={`${styles.navLinks} ${isOpen ? styles.navLinksOpen : ''}`} onClick={event => {
+        if ((event.target as HTMLElement).closest('a')) close();
+      }}>
         <Link href={isLoggedIn ? "/explore" : "/login"} className={styles.navLink} onClick={close}>{l.explore}</Link>
         <Link href="/about" className={styles.navLink} onClick={close}>{l.about}</Link>
         <CareGuideLink className={styles.navLink}>{l.careGuide}</CareGuideLink>

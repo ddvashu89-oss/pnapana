@@ -92,8 +92,8 @@
   flex-direction: column;
   justify-content: center;
   gap: 5px;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   background: none;
   border: none;
   cursor: pointer;
@@ -133,12 +133,14 @@
   }
 
   .navLinks {
+    visibility: hidden;
     position: fixed;
     top: 0;
     right: -100%;
     width: 78%;
     max-width: 320px;
-    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
     background: var(--bg-primary);
     border-left: var(--glass-border);
     flex-direction: column;
@@ -152,6 +154,7 @@
 
   .navLinksOpen {
     right: 0;
+    visibility: visible;
   }
 
   .navLinks .navLink {

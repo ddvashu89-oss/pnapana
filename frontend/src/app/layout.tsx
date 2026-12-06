@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Pnapana - Your Green Family",
-  description: "Plant care app",
+  title: "Pnapana — Know your plant. Grow together.",
+  description: "Identify your plants, understand their growing spot and build a care routine informed by local weather. Keep care plans, growth photos and your garden together with Pnapana.",
   icons: {
     icon: "/favicon.ico",
     apple: "/brand/pnapana-apple-touch-icon.png",

@@ -1,0 +1,68 @@
+{
+  "contract": "contract.md: public product story, signup/dashboard CTA, botanical editorial design, bilingual copy, honest labeled example, existing routes and local assets.",
+  "targetViewports": [
+    "390x844",
+    "1440x900"
+  ],
+  "accessibility": {
+    "status": "pass",
+    "evidence": "One H1; descriptive image alternatives. Keyboard Enter changes the selected care explanation and expands the location FAQ. Solid focus outline observed. Skip link moves focus to home-content. Mobile menu Escape closes and returns focus to its trigger; closed links have visibility:hidden. Language and care buttons meet 44px minimum height. Reduced-motion emulation produced a 0.00001s transition; override reset. Cream/forest and muted text inspected in rendered desktop/mobile screenshots."
+  },
+  "responsive": {
+    "status": "pass",
+    "evidence": "Rendered 390x844 mobile and 1440x900 desktop inspected. No content extends beyond viewport in DOM measurements; horizontal scroll widths 375 and 1425 respectively (scrollbar excluded). Hindi at 390px and tablet 768px also have no overflow. Full desktop composition inspected, all images loaded; mobile hero, CTA and care controls fit."
+  },
+  "contentStates": {
+    "loading": {
+      "status": "not-applicable",
+      "reason": "New marketing sections and labeled educational example use static content; no data request or loading operation is introduced."
+    },
+    "empty": {
+      "status": "not-applicable",
+      "reason": "Public page does not depend on the visitor having plants or records."
+    },
+    "error": {
+      "status": "not-applicable",
+      "reason": "New page content makes no API requests or form submissions. Existing global maintenance handling is unchanged."
+    },
+    "partial": {
+      "status": "not-applicable",
+      "reason": "Example provides complete local explanatory content and explicitly states it is not live weather or a personal plan."
+    },
+    "success": {
+      "status": "pass",
+      "evidence": "Care context switched to growing spot with Enter and local weather with click; corresponding headings/advice and aria-pressed changed. Hindi/English toggle changes page language and copy. FAQ expands with Enter. Start my garden opens existing /login/?mode=signup with name/email/password signup form."
+    },
+    "permission": {
+      "status": "not-applicable",
+      "reason": "Homepage does not request location, camera, notifications or other permissions. Location permission flow is explained rather than executed."
+    }
+  },
+  "renderedEvidence": [
+    {
+      "viewport": "1440x900",
+      "artifact": "desktop.jpg",
+      "observation": "Production-export desktop hero, complete nav, photo and primary action; full-page composition separately visually reviewed."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile.jpg",
+      "observation": "Mobile hero, legible wrapped copy, usable primary action and plant photo."
+    },
+    {
+      "viewport": "390x844",
+      "artifact": "mobile-hindi-care.jpg",
+      "observation": "Hindi care context controls and weather explanation fit the narrow layout."
+    }
+  ],
+  "validation": [
+    "npm run lint: passed",
+    "npx tsc --noEmit from frontend: passed",
+    "npm run build: passed; 37 static routes",
+    "node --test tests/*.test.mjs: 2 test files passed",
+    "git diff --check: passed"
+  ],
+  "limits": [
+    "Local browser verification covered the public page and signup navigation. No production plant creation, scan, payment or authenticated dashboard session was exercised for this marketing-only change."
+  ]
+}
