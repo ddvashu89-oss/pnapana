@@ -739,7 +739,7 @@ export default function Home() {
       </div>
 
       {carePlant && (
-        <section id="garden" className={styles.plantCareForecast} aria-labelledby="plant-care-forecast-title">
+        <section id="weather-care" className={styles.plantCareForecast} aria-labelledby="plant-care-forecast-title">
           <div className={styles.plantCareHeader}>
             <div>
               <h2 id="plant-care-forecast-title">Adjusted for today’s weather</h2>
@@ -848,7 +848,8 @@ export default function Home() {
       </div>}
 
       {/* --- PLANT COLLECTION --- */}
-      <section id={carePlant ? 'collection' : 'garden'} className={styles.collectionSection}>
+      <section id="garden" className={styles.collectionSection}>
+        <span id="collection" aria-hidden="true" />
         <div className={styles.sectionHeader}>
           <h3>{t('dashboard.yourGreenFamily')}</h3><button className={styles.addGardenBtn} onClick={() => setIsIdentificationOpen(true)}>+ {language === 'hi' ? 'पौधा स्कैन करें' : 'Scan a plant'}</button>
         </div>

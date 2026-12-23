@@ -2,6 +2,7 @@
 
 :root {
   color-scheme: light;
+  --app-bottom-nav-height: 76px;
   --font-sans: 'Karla', sans-serif;
   --bg-primary: #faf8f1;
   --bg-secondary: #ffffff;
@@ -105,7 +106,7 @@ button {
 }
 
 /* The app header and navigation share these dimensions on every app route. */
-body.has-sidebar { padding-left: 244px; }
+body.has-sidebar { padding-bottom: calc(var(--app-bottom-nav-height) + env(safe-area-inset-bottom)); }
 html { scroll-padding-top: 100px; }
 h1, h2, h3 { text-wrap: balance; }
 input, select, textarea { font: inherit; color: var(--text-primary); }
@@ -117,7 +118,7 @@ button:disabled { cursor: not-allowed; opacity: 0.6; }
 img { max-width: 100%; }
 .main-content { min-width: 0; }
 @media (max-width: 768px) {
-  body.has-sidebar { padding-left: 0; padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
+  html:has(body.has-sidebar) { scroll-padding-top: 72px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }

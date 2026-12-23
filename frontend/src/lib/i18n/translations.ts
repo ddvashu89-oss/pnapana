@@ -8,6 +8,10 @@ const en: Dictionary = {
 
   // Nav / Sidebar
   'nav.home': 'Home',
+  'nav.today': 'Today',
+  'nav.myGarden': 'My Garden',
+  'nav.plantDoctor': 'Plant Doctor',
+  'nav.profile': 'Profile and more tools',
   'nav.care': 'Care',
   'nav.rituals': 'Rituals',
   'nav.explore': 'Explore',
@@ -318,6 +322,10 @@ const hi: Dictionary = {
 
   // Nav / Sidebar
   'nav.home': 'होम',
+  'nav.today': 'आज',
+  'nav.myGarden': 'मेरा बगीचा',
+  'nav.plantDoctor': 'प्लांट डॉक्टर',
+  'nav.profile': 'प्रोफ़ाइल और अन्य विकल्प',
   'nav.care': 'देखभाल',
   'nav.rituals': 'अनुष्ठान',
   'nav.explore': 'खोजें',

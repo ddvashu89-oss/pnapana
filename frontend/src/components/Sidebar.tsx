@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Sprout, ScanLine, Users, UserRound, Compass, Droplets, Sparkles, Settings, Bot, Plane, BookOpen, Grid2X2 } from 'lucide-react';
+import { Home, Sprout, HeartPulse, Users, UserRound, Compass } from 'lucide-react';
 import { isAppShellRoute } from '@/lib/routePolicy';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { authFetch } from '@/lib/api';
@@ -10,7 +10,7 @@ import styles from './Sidebar.module.css';
 
 export default function Sidebar() {
   const pathname = usePathname().replace(/\/+$/, '') || '/';
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const [hash, setHash] = useState('');
   const [rewards, setRewards] = useState({ streak_days: 0, coins: 0 });
   const inApp = isAppShellRoute(pathname);
@@ -20,7 +20,12 @@ export default function Sidebar() {
     const syncHash = () => setHash(window.location.hash);
     syncHash();
     window.addEventListener('hashchange', syncHash);
-    return () => window.removeEventListener('hashchange', syncHash);
+    window.addEventListener('popstate', syncHash);
+    return () => {
+      document.body.classList.remove('has-sidebar');
+      window.removeEventListener('hashchange', syncHash);
+      window.removeEventListener('popstate', syncHash);
+    };
   }, [pathname, inApp]);
 
   useEffect(() => {
@@ -34,51 +39,60 @@ export default function Sidebar() {
   }, [inApp]);
 
   if (!inApp) return null;
-  const hi = language === 'hi';
+  const gardenActive = pathname === '/plant' || (pathname === '/dashboard' && ['#garden', '#collection'].includes(hash));
   const links = [
-    { href: '/dashboard', label: hi ? 'आज' : 'Today', icon: Home, active: pathname === '/dashboard' && !hash },
-    { href: '/dashboard#garden', label: hi ? 'बगीचा' : 'Garden', icon: Sprout, active: pathname === '/plant' || (pathname === '/dashboard' && hash === '#garden') },
-    { href: '/dashboard?action=scan', label: hi ? 'स्कैन' : 'Scan', icon: ScanLine, active: false, scan: true },
+    { href: '/dashboard', label: t('nav.today'), icon: Home, active: pathname === '/dashboard' && !gardenActive },
+    { href: '/dashboard#garden', label: t('nav.myGarden'), icon: Sprout, active: gardenActive },
+    { href: '/plant-doctor', label: t('nav.plantDoctor'), icon: HeartPulse, active: pathname === '/plant-doctor' },
     { href: '/community', label: t('nav.community'), icon: Users, active: pathname === '/community' },
-    { href: '/you', label: hi ? 'और' : 'More', icon: Grid2X2, active: pathname === '/you' || ['/care', '/journal', '/garden-manager', '/vacation', '/rituals', '/explore', '/settings', '/rewards'].includes(pathname), mobileOnly: true },
+    { href: '/explore', label: t('nav.explore'), icon: Compass, active: pathname === '/explore' },
   ];
+
+  // Today and My Garden share the dashboard. Handle same-page tab changes
+  // explicitly so selecting an already-open tab still scrolls to its section.
+  const navigateDashboard = (href: string, preventDefault: () => void) => {
+    const targetHash = href.includes('#') ? '#' + href.split('#')[1] : '';
+    setHash(targetHash);
+    if (pathname !== '/dashboard') return;
+    preventDefault();
+    if (window.location.hash !== targetHash || window.location.search) {
+      window.history.pushState(null, '', `/dashboard/${targetHash}`);
+    }
+    if (targetHash) document.getElementById(targetHash.slice(1))?.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  };
 
   return (
     <>
       <header className={styles.topbar}>
-        <Link href="/dashboard" className={styles.brand} aria-label="Pnapana home">
+        <Link href="/dashboard" className={styles.brand} aria-label="Pnapana home" onNavigate={event => navigateDashboard('/dashboard', () => event.preventDefault())}>
           <span className={styles.brandMark}><img src="/brand/pnapana-mark.png" alt="" /></span>
           <span>Pnapana</span>
         </Link>
         <div className={styles.headerActions}>
           <Link href="/rewards" className={styles.streak} aria-label={`${rewards.streak_days} day watering streak`}><span className={styles.flameEmoji} aria-hidden="true">🔥</span> {rewards.streak_days}</Link>
           <Link href="/rewards" className={styles.coins} aria-label={`${rewards.coins} coins and rewards`}><span className={styles.coinEmblem} aria-hidden="true"><Sprout size={13} strokeWidth={2.2} /></span> {rewards.coins}</Link>
-          <Link href="/you" className={styles.profile} aria-label={t('nav.you')}><UserRound size={23} strokeWidth={1.6} /></Link>
+          <Link href="/you" className={`${styles.profile} ${pathname === '/you' ? styles.profileActive : ''}`} aria-label={t('nav.profile')} aria-current={pathname === '/you' ? 'page' : undefined}><UserRound size={23} strokeWidth={1.7} aria-hidden="true" /></Link>
         </div>
       </header>
-      <nav className={styles.sidebar} aria-label="Main navigation">
-        <Link href="/dashboard" className={styles.desktopBrand}><span className={styles.brandMark}><img src="/brand/pnapana-mark.png" alt="" /></span>Pnapana</Link>
+      <nav className={styles.bottomNav} aria-label="Main navigation">
         <div className={styles.navLinks}>
-          {links.map(({ href, label, icon: Icon, active, scan, mobileOnly }) => (
-            <Link key={label} href={href} onClick={(event) => { setHash(href.includes('#') ? '#' + href.split('#')[1] : ''); if (scan && pathname === '/dashboard') { event.preventDefault(); window.history.replaceState(null, '', href); window.dispatchEvent(new Event('pnapana:scan')); } }} className={`${styles.navItem} ${active ? styles.active : ''} ${scan ? styles.scan : ''} ${mobileOnly ? styles.mobileOnly : ''}`} aria-current={active ? 'page' : undefined}>
-              <span className={styles.icon}><Icon size={23} strokeWidth={1.6} /></span>
+          {links.map(({ href, label, icon: Icon, active }) => (
+            <Link
+              key={href}
+              href={href}
+              onNavigate={event => {
+                if (href.startsWith('/dashboard')) navigateDashboard(href, () => event.preventDefault());
+                else setHash('');
+              }}
+              className={`${styles.navItem} ${active ? styles.active : ''}`}
+              aria-current={active ? 'page' : undefined}
+            >
+              <span className={styles.icon}><Icon size={23} strokeWidth={active ? 2 : 1.7} aria-hidden="true" /></span>
               <span className={styles.label}>{label}</span>
             </Link>
           ))}
         </div>
-        <div className={styles.secondaryLinks}>
-          <details>
-            <summary>{hi ? 'और विकल्प' : 'More tools'}</summary>
-            <Link href="/care"><Droplets size={19} />{t('nav.care')}</Link>
-            <Link href="/journal"><BookOpen size={19} />{hi ? 'प्लांट जर्नल' : 'Growth & Journal'}</Link>
-            <Link href="/garden-manager"><Bot size={19} />{hi ? 'प्लांट मैनेजर' : 'Plant Manager'}</Link>
-            <Link href="/vacation"><Plane size={19} />{hi ? 'छुट्टी मोड' : 'Vacation Mode'}</Link>
-            <Link href="/rituals"><Sparkles size={19} />{t('nav.rituals')}</Link>
-            <Link href="/explore"><Compass size={19} />{t('nav.explore')}</Link>
-            <Link href="/settings"><Settings size={19} />{hi ? 'सेटिंग्स' : 'Settings'}</Link>
-          </details>
-        </div>
-        <div className={styles.sidebarNote}><Sprout size={23} /><p>A little care.<br />A greener every day.</p></div>
       </nav>
     </>
   );
