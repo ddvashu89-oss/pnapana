@@ -1055,3 +1055,180 @@
  .dashboardCareRow { gap: 14px; padding: 20px 17px; }
  .dashboardCareRow p { font-size: 14px; line-height: 1.65; }
 }
+
+/* Health-first dashboard — status is visible before weather and secondary tools. */
+@font-face {
+  font-family: 'Dashboard Editorial';
+  src: url('/fonts/fraunces-500-normal.ttf') format('truetype');
+  font-weight: 500;
+  font-display: swap;
+}
+.container {
+  --dash-ink: #213b2d;
+  --dash-muted: #647369;
+  --dash-line: #e0e8dc;
+  --dash-paper: #fffefa;
+  --dash-green: #275b3b;
+  max-width: 1240px;
+  padding: 28px 32px 36px;
+}
+.dashboardHeader { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+.dashboardDate { display: flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600; color: var(--dash-muted); margin-bottom: 7px; }
+.dashboardHeader h1 { font-family: 'Dashboard Editorial', Georgia, serif; color: var(--dash-ink); font-size: clamp(29px, 4vw, 44px); line-height: 1.09; font-weight: 500; letter-spacing: -.035em; overflow-wrap: anywhere; }
+.dashboardScan, .nextCareAction { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 46px; border-radius: 13px; background: var(--dash-green); color: white; padding: 11px 17px; font-size: 14px; line-height: 1.3; font-weight: 700; transition: background .2s, transform .2s; }
+.dashboardScan { flex-shrink: 0; }
+.dashboardScan:hover, .nextCareAction:hover { background: #19492e; transform: translateY(-1px); }
+.healthOverview { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr); gap: 18px; align-items: stretch; margin-bottom: 34px; }
+.healthHero {
+  isolation: isolate; position: relative; overflow: hidden; min-width: 0;
+  background: linear-gradient(90deg, #173826 0%, #173826f5 44%, #173826c7 72%, #17382660 100%), url('/landing/monstera-editorial.webp') center right / cover no-repeat;
+  border-radius: 26px; color: #f9fcf4; box-shadow: 0 8px 24px rgba(21, 50, 30, .10);
+}
+.healthContent { padding: 27px 28px 23px; }
+.healthTitle { display: flex; align-items: center; gap: 9px; color: #e3f2d8; margin-bottom: 15px; }
+.healthTitle h2 { font-size: 15px; font-weight: 700; line-height: 1.25; }
+.healthHeadline { font: 500 clamp(27px, 3.15vw, 43px)/1.1 'Dashboard Editorial', Georgia, serif; letter-spacing: -.035em; overflow-wrap: anywhere; max-width: 630px; }
+.healthTotal { color: #dbebd6; font-size: 14px; line-height: 1.5; margin-top: 8px; }
+.healthTrack { height: 9px; border-radius: 99px; background: rgba(255,255,255,.18); overflow: hidden; display: flex; gap: 3px; margin: 23px 0 17px; }
+.healthTrack span { min-width: 0; border-radius: 8px; background: var(--health-color); }
+.healthHero [data-health="attention"] { --health-color: #f5b184; }
+.healthHero [data-health="care"] { --health-color: #9ed7e5; }
+.healthHero [data-health="clear"] { --health-color: #c7e793; }
+.healthHero [data-health="unknown"] { --health-color: #c7cec5; }
+.healthMetrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.healthMetric { display: flex; flex-direction: column; justify-content: space-between; gap: 9px; background: rgba(12, 32, 20, .48); border: 1px solid #ffffff24; border-radius: 13px; padding: 12px 11px; min-width: 0; }
+.healthMetric > span { display: flex; align-items: flex-start; gap: 5px; font-size: 11px; line-height: 1.35; color: #f1f7ef; overflow-wrap: anywhere; }
+.healthMetric svg { color: var(--health-color); flex-shrink: 0; }
+.healthMetric strong { color: var(--health-color); font-size: 30px; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; }
+.healthFooter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; margin-top: 18px; font-size: 11px; line-height: 1.5; color: #d7e5d5; }
+.healthFooter a, .healthFooter button { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: #e5f1c5; font-weight: 700; }
+.healthFooter a:hover, .healthFooter button:hover { text-decoration: underline; }
+.nextCare { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; padding: 24px; border: 1px solid var(--dash-line); border-radius: 26px; background: var(--dash-paper); box-shadow: 0 3px 14px #243c2410; }
+.nextCareTop { display: flex; align-items: center; gap: 11px; margin-bottom: 20px; }
+.nextCareIcon { flex-shrink: 0; width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; background: #e7f1e2; color: #376e47; }
+.nextCareTop h2 { color: var(--dash-ink); font-size: 17px; font-weight: 700; }
+.nextCare h3 { color: var(--dash-ink); font: 500 clamp(21px, 2.25vw, 29px)/1.16 'Dashboard Editorial', Georgia, serif; letter-spacing: -.025em; }
+.nextCare p { color: var(--dash-muted); font-size: 13px; line-height: 1.5; margin: 8px 0 18px; overflow-wrap: anywhere; }
+.priorityPlant { display: flex; align-items: center; gap: 13px; width: 100%; margin-bottom: 19px; }
+.priorityPlant img, .priorityPlant > .plantPlaceholder { width: 76px; height: 88px; object-fit: cover; border-radius: 14px; flex-shrink: 0; }
+.priorityPlant > div { min-width: 0; }
+.priorityPlant strong { display: block; font-size: 20px; font-weight: 700; line-height: 1.2; color: var(--dash-ink); margin: 6px 0; overflow-wrap: anywhere; }
+.priorityPlant p { margin: 0; }
+.priorityLabel { display: inline-block; border-radius: 6px; padding: 4px 7px; font-size: 10px; font-weight: 700; }
+.nextCareAction { width: 100%; justify-content: space-between; margin-top: auto; text-align: start; }
+.doctorLink { display: inline-flex; gap: 7px; align-items: center; color: var(--dash-green); font-size: 13px; font-weight: 700; margin: 16px 0 0; }
+.doctorLink:hover { text-decoration: underline; }
+.todaySection, .collectionSection, .weatherSection, .toolSection, .plantCareForecast { margin: 0 0 34px; scroll-margin-top: 95px; }
+.container .sectionHeader { gap: 12px; margin-bottom: 14px; }
+.container .sectionHeader h2, .container .sectionHeader h3, .plantCareHeader h2 { color: var(--dash-ink); font: 500 clamp(23px, 2.6vw, 30px)/1.2 'Dashboard Editorial', Georgia, serif; letter-spacing: -.025em; }
+.container .sectionHeader p { color: var(--dash-muted); font-size: 13px; line-height: 1.45; margin-top: 5px; }
+.container .sectionHeader > a { flex-shrink: 0; color: var(--dash-green); font-size: 13px; font-weight: 700; }
+.careList { border: 1px solid var(--dash-line); background: var(--dash-paper); border-radius: 21px; overflow: hidden; }
+.careList .todayPlant { border: 0; border-bottom: 1px solid #e9ede5; border-radius: 0; box-shadow: none; margin: 0; padding: 14px 18px; background: transparent; gap: 12px; }
+.careList .todayPlant:last-child { border-bottom: none; }
+.todayPlantInfo img, .todayPlantInfo .plantPlaceholder { width: 54px; height: 58px; border-radius: 11px; }
+.todayPlantInfo strong { color: var(--dash-ink); font-size: 16px; font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; }
+.careStatusBadge { display: flex; align-items: flex-start; gap: 5px; font-size: 12px; font-weight: 600; line-height: 1.4; color: var(--status-ink); }
+.careStatusBadge svg { flex-shrink: 0; margin-top: 1px; }
+.todayCareSecondary { display: block; margin: 2px 0 0; color: var(--dash-muted); font-size: 11px; }
+.priorityLabel, .careStatusBadge, .cardHealthBadge { --status-ink: #566459; --status-bg: #e9ede8; }
+.priorityLabel[data-health="attention"], .careStatusBadge[data-health="attention"], .cardHealthBadge[data-health="attention"] { --status-ink: #a34424; --status-bg: #ffebde; }
+.priorityLabel[data-health="care"], .careStatusBadge[data-health="care"], .cardHealthBadge[data-health="care"] { --status-ink: #266478; --status-bg: #e2f0f4; }
+.careStatusBadge[data-health="clear"], .cardHealthBadge[data-health="clear"] { --status-ink: #326642; --status-bg: #e7f1df; }
+.priorityLabel, .cardHealthBadge { color: var(--status-ink); background: var(--status-bg); }
+.careList .scanPill { min-height: 40px; border: 1px solid #dbe7d6; padding: 9px 13px; display: inline-flex; align-items: center; gap: 5px; border-radius: 10px; flex-shrink: 0; background: #edf4e9; color: #29583a; line-height: 1.2; text-align: center; font-size: 12px; font-weight: 700; }
+.careList .scanPill:hover { background: #dcebd5; }
+.moreCare { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 46px; color: var(--dash-green); gap: 7px; font-weight: 700; font-size: 13px; }
+.moreCare:hover { background: #f1f5ef; }
+.rotateIcon { transform: rotate(180deg); }
+.careFeedback { color: #285f3d; background: #e9f3e6; border: 1px solid #d5e6d1; padding: 12px 16px; margin-bottom: 12px; border-radius: 12px; font-size: 13px; }
+.collectionSection { margin-top: 0; }
+.addGardenBtn { min-height: 40px; border-radius: 11px; padding: 10px 14px; font-weight: 700; flex-shrink: 0; }
+.collectionTools { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+.collectionTools .searchBar { flex: 1 1 220px; max-width: 320px; padding: 11px 14px; border-radius: 12px; }
+.collectionTools .collectionFilters { margin-bottom: 0; flex-wrap: wrap; }
+.plantListGrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; }
+.plantCardWrapper { min-width: 0; background: var(--dash-paper); border: 1px solid var(--dash-line); border-radius: 19px; overflow: hidden; box-shadow: 0 3px 12px #233c2a08; display: flex; flex-direction: column; }
+.plantCardWrapper .plantCard { padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; backdrop-filter: none; text-align: left; align-items: stretch; flex: 1; }
+.plantCardWrapper .plantCard:hover { transform: none; }
+.plantCardWrapper .plantImageWrapper { width: 100%; aspect-ratio: 1.3; border-radius: 0; margin: 0; background: #e5eee0; isolation: isolate; }
+.plantCardWrapper .plantImage { display: block; width: 100%; height: 100%; border: 0; border-radius: 0; object-fit: cover; box-shadow: none; }
+.plantCardWrapper .plantCard:hover .plantImage { transform: scale(1.035); }
+.cardPhotoPlaceholder { display: grid; place-items: center; width: 100%; height: 100%; color: #6e9872; background: radial-gradient(ellipse at 50% 45%, #f4f8ed, #d4e6ce); }
+.cardHealthBadge { position: absolute; left: 9px; bottom: 9px; display: inline-flex; align-items: center; gap: 5px; border-radius: 7px; padding: 6px 8px; font-weight: 700; font-size: 10px; line-height: 1.25; max-width: calc(100% - 18px); }
+.cardHealthBadge svg { flex-shrink: 0; }
+.plantCardWrapper .favoriteBtn, .plantCardWrapper .removeBtn { z-index: 2; top: 9px; width: 34px; height: 34px; background: #fffefbf5; border-color: #fffefa; color: #48634c; }
+.plantCardWrapper .favoriteBtn { left: 9px; }
+.plantCardWrapper .removeBtn { right: 9px; color: #8a4c43; }
+.plantCardWrapper .favoriteActive { color: #d94f63; }
+.plantCardWrapper .plantInfo { padding: 13px; margin: 0; min-width: 0; }
+.plantCardWrapper .plantName { color: var(--dash-ink); font-size: 17px; font-weight: 700; overflow-wrap: anywhere; }
+.plantCardWrapper .plantSpecies { color: var(--dash-muted); font-size: 12px; line-height: 1.35; overflow-wrap: anywhere; }
+.cardActions { display: flex; padding: 0 10px 10px; gap: 5px; align-items: stretch; }
+.cardActions > a, .cardActions > button { min-width: 0; display: inline-flex; justify-content: center; align-items: center; gap: 5px; min-height: 37px; border-radius: 8px; padding: 7px; background: #edf3e9; color: #376246; font-size: 11px; font-weight: 700; }
+.cardActions > :first-child { flex: 1; }
+.cardActions > :hover { background: #dcebd5; }
+.shortcuts { grid-template-columns: repeat(6, minmax(0, 1fr)); margin: 0 0 22px; gap: 12px; }
+.shortcuts > a, .shortcuts > button { border-radius: 17px; padding: 16px 8px; min-height: 112px; justify-content: center; }
+.shortcuts strong { color: var(--dash-ink); font: 700 14px/1.25 var(--font-sans); }
+.dashboardHeader button:focus-visible, .healthOverview a:focus-visible, .healthOverview button:focus-visible, .cardActions > :focus-visible, .moreCare:focus-visible, .plantCardWrapper button:focus-visible { outline: 3px solid #81a76f; outline-offset: 2px; }
+@media (max-width: 1050px) {
+  .healthOverview { grid-template-columns: minmax(0, 1.6fr) minmax(245px, 1fr); gap: 14px; }
+  .healthContent { padding: 23px; }
+  .nextCare { padding: 20px; }
+  .plantListGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .shortcuts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .container { padding: 20px 16px 30px; }
+  .dashboardHeader { margin-bottom: 17px; }
+  .dashboardDate { font-size: 11px; }
+  .dashboardScan { padding: 9px 12px; font-size: 12px; min-height: 42px; gap: 6px; }
+  .dashboardScan svg { width: 17px; }
+  .healthOverview { grid-template-columns: 1fr; gap: 12px; margin-bottom: 26px; }
+  .healthHero { border-radius: 22px; background-image: linear-gradient(90deg, #173826 0%, #173826e8 60%, #17382691 100%), url('/landing/monstera-editorial.webp'); }
+  .healthContent { padding: 20px; }
+  .healthTitle { margin-bottom: 11px; }
+  .healthHeadline { font-size: clamp(28px, 6vw, 36px); }
+  .healthTrack { margin: 18px 0 13px; }
+  .healthMetric { padding: 10px 7px; gap: 7px; }
+  .healthMetric > span { font-size: 10px; gap: 3px; }
+  .healthMetric svg { width: 13px; height: 13px; }
+  .healthMetric strong { font-size: 25px; }
+  .healthFooter { margin-top: 14px; }
+  .nextCare { padding: 17px; border-radius: 19px; }
+  .nextCareTop { margin-bottom: 12px; }
+  .nextCareIcon { width: 34px; height: 34px; border-radius: 10px; }
+  .nextCareIcon svg { width: 18px; }
+  .nextCare h3 { font-size: 23px; }
+  .priorityPlant img, .priorityPlant > .plantPlaceholder { width: 64px; height: 67px; }
+  .priorityPlant { margin-bottom: 13px; }
+  .todaySection, .collectionSection, .weatherSection, .toolSection, .plantCareForecast { margin-bottom: 27px; }
+  .careList .todayPlant { padding: 12px; }
+  .todayPlantInfo { gap: 9px; }
+  .todayPlantInfo img, .todayPlantInfo .plantPlaceholder { width: 43px; height: 48px; }
+  .todayPlantInfo strong { font-size: 14px; margin-bottom: 4px; }
+  .careStatusBadge { font-size: 11px; }
+  .careList .scanPill { padding: 8px; font-size: 11px; max-width: 105px; }
+  .collectionTools { align-items: stretch; flex-direction: column; }
+  .collectionTools .searchBar { flex-basis: auto; max-width: none; }
+  .plantListGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .plantCardWrapper .plantInfo { padding: 10px; }
+  .plantCardWrapper .plantName { font-size: 15px; }
+  .cardActions { padding: 0 7px 8px; gap: 4px; }
+  .cardActions > a, .cardActions > button { padding: 6px; }
+  .shortcuts { gap: 9px; }
+}
+@media (max-width: 380px) {
+  .container { padding-inline: 12px; }
+  .dashboardHeader { gap: 8px; }
+  .healthMetrics { gap: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .healthMetric { flex-direction: row-reverse; align-items: center; justify-content: flex-end; padding: 9px; }
+  .healthMetric strong { font-size: 22px; }
+  .healthMetric > span { font-size: 10px; }
+  .cardActions > :first-child { gap: 3px; }
+  .cardActions svg { width: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .dashboardScan, .nextCareAction, .plantCardWrapper .plantImage, .plantCardWrapper .plantCard { transition: none; }
+}

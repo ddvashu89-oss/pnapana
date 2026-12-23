@@ -3,7 +3,7 @@ import { useEffect, useState, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Droplets, Compass, HeartPulse, FlaskConical, ScanLine, Sprout, ArrowUpRight, Globe, Sun, Heart, Sparkles, Plane, BookOpen } from 'lucide-react';
+import { Droplets, Compass, HeartPulse, FlaskConical, ScanLine, Sprout, ArrowUpRight, Globe, Sun, Heart, Sparkles, Plane, BookOpen, ArrowRight, CalendarDays, CircleAlert, CircleCheck, Clock3, RefreshCw, Leaf, ChevronDown, Trash2 } from 'lucide-react';
 import WeatherCard from '@/components/WeatherCard';
 import { useWeather } from '@/lib/hooks/useWeather';
 import { getWeatherSnapshot } from '@/lib/weatherStore';
@@ -13,12 +13,17 @@ import PlantSetupWizard, { PlantSetupValues, SetupPlant } from '@/components/Pla
 import PlantIdentificationWizard, { ConfirmedPlantIdentification } from '@/components/PlantIdentificationWizard';
 import { authFetch } from '@/lib/api';
 import styles from './Home.module.css';
+import { gardenHealth, type HealthCategory } from './dashboardHealth';
 
 export default function Home() {
   const router = useRouter();
   const { t, language } = useLanguage();
   const [user, setUser] = useState<{ id: number, name: string, token?: string } | null>(null);
   const [plants, setPlants] = useState<any[]>([]);
+  const [plantsLoading, setPlantsLoading] = useState(true);
+  const [plantsError, setPlantsError] = useState(false);
+  const plantsRequest = useRef(0);
+  const [showAllCare, setShowAllCare] = useState(false);
   const [thirstyPlants, setThirstyPlants] = useState<number[]>([]);
   const [careReminders, setCareReminders] = useState<any[]>([]);
   const [wateringStatus, setWateringStatus] = useState<'checking' | 'ready' | 'unavailable'>('checking');
@@ -82,7 +87,7 @@ export default function Home() {
         const res = await authFetch(`get_notifications.php?user_id=${parsedUser.id}`);
         const data = await res.json();
         if (data.status === 'success') {
-          const tPlants = data.notifications;
+          const tPlants = Array.isArray(data.notifications) ? data.notifications : [];
           const routineReminders = Array.isArray(data.care_reminders) ? data.care_reminders : [];
           setThirstyPlants(tPlants.map((p: any) => Number(p.id)));
           setCareReminders(routineReminders);
@@ -146,13 +151,16 @@ export default function Home() {
   }, [user, carePlant?.id]);
 
   function fetchPlants(userId: number) {
+    const request = ++plantsRequest.current;
+    setPlantsError(false);
     authFetch(`get_plants.php?user_id=${userId}`)
       .then(res => res.json())
       .then(data => {
-        if (data.status !== 'success') return;
-        setPlants(data.plants);
+        if (data.status !== 'success' || !Array.isArray(data.plants)) throw new Error('Garden unavailable');
+        if (request === plantsRequest.current) setPlants(data.plants);
       })
-      .catch(() => {});
+      .catch(() => { if (request === plantsRequest.current) setPlantsError(true); })
+      .finally(() => { if (request === plantsRequest.current) setPlantsLoading(false); });
   }
 
   const handleAddPlant = (e: React.FormEvent) => {
@@ -447,10 +455,35 @@ export default function Home() {
     return collection.filter(p => p.name.toLowerCase().includes(searchQuery.toLowerCase()) || p.species.toLowerCase().includes(searchQuery.toLowerCase()));
   }, [plants, searchQuery, showFavorites]);
 
-  const thirstyPlantsList = plants.filter(p => thirstyPlants.includes(Number(p.id)));
-  const needsAttentionCount = plants.filter(p => thirstyPlants.includes(Number(p.id)) || p.status_color === 'orange').length;
-  const healthyCount = plants.length - needsAttentionCount;
-  const healthPercent = plants.length > 0 ? Math.round((healthyCount / plants.length) * 100) : 100;
+  const health = useMemo(() => gardenHealth(plants, thirstyPlants, careReminders, wateringStatus), [plants, thirstyPlants, careReminders, wateringStatus]);
+  const healthById = useMemo(() => new Map(health.entries.map(entry => [Number(entry.plant.id), entry])), [health]);
+  const hi = language === 'hi';
+  const copy = (english: string, hindi: string) => hi ? hindi : english;
+  const healthLabels: Record<HealthCategory, string> = {
+    attention: copy('Needs attention', 'विशेष देखभाल'),
+    care: copy('Care due', 'देखभाल बाकी'),
+    clear: copy('No alerts', 'कोई अलर्ट नहीं'),
+    unknown: copy('Check pending', 'जाँच बाकी'),
+  };
+  const healthMetrics = [
+    { category: 'attention' as const, icon: CircleAlert },
+    { category: 'care' as const, icon: Droplets },
+    { category: 'clear' as const, icon: CircleCheck },
+    { category: 'unknown' as const, icon: Clock3 },
+  ];
+  const priorityPlant = health.entries.find(entry => entry.category === 'attention' || entry.category === 'care');
+  const gardenUnavailable = plantsError && plants.length === 0;
+  const careEntries = showAllCare ? health.entries : health.entries.slice(0, 4);
+  const careMessage = (entry: typeof health.entries[number]) => {
+    if (entry.needsAttention) return entry.reminder?.type === 'disease_followup'
+      ? entry.reminder.title || copy('Recovery photo due', 'रिकवरी फ़ोटो बाकी')
+      : copy('Review possible health issue', 'संभावित समस्या की जाँच करें');
+    if (entry.needsSoil) return copy('Check soil moisture before watering', 'पानी देने से पहले मिट्टी की नमी जाँचें');
+    if (entry.reminder) return entry.reminder.title || copy('Care reminder', 'देखभाल का रिमाइंडर');
+    if (entry.category === 'clear') return copy('No care alerts right now', 'अभी कोई देखभाल अलर्ट नहीं');
+    return wateringStatus === 'checking' ? copy('Checking care status…', 'देखभाल की जानकारी देख रहे हैं…')
+      : copy('Care status not confirmed', 'देखभाल की जानकारी की पुष्टि नहीं हुई');
+  };
 
   if (!user) return <Loader fullScreen label={t('common.loading')} />;
 
@@ -668,75 +701,178 @@ export default function Home() {
         </motion.div>
       )}
 
-      <header className={styles.header}>
-        <div className={styles.greeting}>
-          <p className={styles.eyebrow}>{language === 'hi' ? 'आपका दिन शुभ हो' : new Date().getHours() < 12 ? 'GOOD MORNING' : new Date().getHours() < 17 ? 'GOOD AFTERNOON' : 'GOOD EVENING'}</p>
-          <h1>{user.name.split(' ')[0]}</h1>
-          <p className={styles.affirmation}>{plants.length === 0
-            ? (language === 'hi' ? 'एक पौधे से आपका अपना हरा सफर शुरू होता है।' : 'Your green story starts with one plant.')
-            : (language === 'hi' ? `आज ${plants.length === 1 ? `${plants[0].name} को` : `${plants.length} पौधों को`} आपका ध्यान चाहिए।` : `A small moment of care keeps ${plants.length === 1 ? plants[0].name : 'your green family'} growing.`)}</p>
+      <header className={styles.dashboardHeader}>
+        <div>
+          <p className={styles.dashboardDate}><CalendarDays size={15} />{new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
+          <h1>{copy('Hello', 'नमस्ते')}, {user.name.split(' ')[0] || copy('gardener', 'माली')}</h1>
         </div>
-        <Link href="/explore" className={styles.discoverLink}>{language === 'hi' ? 'कुछ नया उगाएँ' : 'A little inspiration'} <ArrowUpRight size={17} /></Link>
+        <button className={styles.dashboardScan} onClick={() => setIsIdentificationOpen(true)}><ScanLine size={19} />{copy('Scan a plant', 'पौधा स्कैन करें')}</button>
       </header>
 
-      <section className={styles.todaySection}>
-        <div className={styles.sectionHeader}><div><h2>{language === 'hi' ? 'आज अपने पौधों के लिए क्या करें?' : 'What do my plants need today?'}</h2><p>{language === 'hi' ? 'हर पौधे के लिए एक साफ अगला कदम।' : 'One clear next step for each plant.'}</p></div><Link href="/care">{language === 'hi' ? 'सभी देखें' : 'View schedule'} <ArrowUpRight size={14} /></Link></div>
-        {careFeedback && <p className={styles.careFeedback} role="status">{careFeedback}</p>}
-        {welcomePlant && <div className={styles.welcomeTask} role="status"><Sprout size={24} /><div><strong>{language === 'hi' ? `${welcomePlant.name} आपके बगीचे में है` : `${welcomePlant.name} is in your garden`}</strong><p>{language === 'hi' ? 'इसका देखभाल प्लान देखें और आज इसकी मिट्टी जाँचें।' : 'Meet your plant, review its care plan, and check its soil today.'}</p></div><Link href={`/plant?id=${welcomePlant.id}`}>{language === 'hi' ? 'पौधा देखें' : 'Meet your plant'} <ArrowUpRight size={15} /></Link></div>}
-        {plants.length === 0 ? <div className={styles.todayEmpty}><Sprout size={26} /><p>{language === 'hi' ? 'अपना पहला पौधा स्कैन करें।' : 'Scan your first plant.'}</p><button onClick={() => setIsIdentificationOpen(true)}>{language === 'hi' ? 'पौधा स्कैन करें' : 'Scan a plant'}</button></div> : plants.map(plant => {
-          const statusText = String(plant.status || '').trim();
-          const statusColor = String(plant.status_color || '').toLowerCase().replace(/[\s-]+/g, '_');
-          const isWaterOnlyStatus = /^(?:(?:needs?|due for|time to)\s+)?(?:water|watering)(?:\s+(?:today|now))?[.!]?$/i.test(statusText);
-          const statusNeedsAttention = /(?:needs? attention|urgent|pest|disease|unhealthy|extra care|check today)/i.test(statusText);
-          const needsExtraCare = (['red', 'orange', 'urgent', 'danger', 'needs_attention'].includes(statusColor) || statusNeedsAttention) && !isWaterOnlyStatus;
-          const needsWaterToday = thirstyPlants.includes(Number(plant.id)) || isWaterOnlyStatus;
-          const routineReminder = careReminders.find(reminder => Number(reminder.plant_id) === Number(plant.id));
-          const careMessage = needsExtraCare
-            ? (language === 'hi' ? 'आज विशेष देखभाल चाहिए' : 'Needs attention today')
-            : isWaterOnlyStatus
-              ? (language === 'hi' ? 'आज मिट्टी की नमी जाँचें' : 'Check soil moisture today')
-              : wateringStatus === 'checking'
-              ? (language === 'hi' ? 'आज की देखभाल देख रहे हैं…' : 'Checking today’s care…')
-              : wateringStatus === 'unavailable'
-                ? (language === 'hi' ? 'देखभाल की जानकारी उपलब्ध नहीं' : 'Care status unavailable')
-                : needsWaterToday
-                  ? (language === 'hi' ? 'आज मिट्टी की नमी जाँचें' : 'Check soil moisture today')
-                  : routineReminder
-                    ? `${routineReminder.title}: ${routineReminder.message}`
-                    : (language === 'hi' ? 'आज कुछ करने की ज़रूरत नहीं' : 'Nothing needed today');
-
-          return (
-            <div key={plant.id} className={styles.todayPlant}>
-              <Link href={`/plant?id=${plant.id}`} className={styles.todayPlantInfo}>
-                {plant.image_url ? <img src={plant.image_url} alt={plant.name} /> : <span className={styles.plantPlaceholder}><Sprout size={25} /></span>}
-                <div>
-                  <strong>{plant.name}</strong>
-                  <span className={`${styles.todayCareStatus} ${needsExtraCare ? styles.todayCareUrgent : styles.todayCareMuted}`}>
-                    {needsExtraCare && <i aria-hidden="true" />}
-                    {!needsExtraCare && needsWaterToday && wateringStatus === 'ready' && <Droplets size={13} aria-hidden="true" />}
-                    {careMessage}
-                  </span>
-                  {needsExtraCare && needsWaterToday && wateringStatus === 'ready' && (
-                    <span className={styles.todayCareSecondary}>{language === 'hi' ? '· मिट्टी की नमी जाँचें' : '· Check soil moisture'}</span>
-                  )}
-                </div>
-              </Link>
-              {needsWaterToday && !needsExtraCare ? <button type="button" className={styles.scanPill} onClick={() => handleWaterPlant(Number(plant.id))}>{language === 'hi' ? 'पानी दिया' : 'I watered it'}</button> : <Link href={`/plant?id=${plant.id}`} className={styles.scanPill}>{language === 'hi' ? 'देखें' : 'View care'}</Link>}
+      <div className={styles.healthOverview}>
+        <section className={styles.healthHero} aria-labelledby="garden-health-title" aria-busy={plantsLoading}>
+          <div className={styles.healthContent}>
+            <div className={styles.healthTitle}><HeartPulse size={20} /><h2 id="garden-health-title">{copy('Garden health', 'बगीचे की सेहत')}</h2></div>
+            <div className={styles.healthHeadline}>
+              {plantsLoading ? copy('Checking your garden…', 'बगीचे की जाँच हो रही है…')
+                : gardenUnavailable ? copy('Garden unavailable', 'बगीचा उपलब्ध नहीं')
+                : plants.length === 0 ? copy('Let’s grow your garden', 'अपना बगीचा उगाएँ')
+                : health.counts.attention > 0 ? copy(`${health.counts.attention} ${health.counts.attention === 1 ? 'plant needs' : 'plants need'} attention`, `${health.counts.attention} पौधों को विशेष देखभाल चाहिए`)
+                : health.counts.care > 0 ? copy('Time for a little care', 'थोड़ी देखभाल का समय')
+                : health.counts.unknown > 0 ? copy('Care checks pending', 'देखभाल की जाँच बाकी')
+                : copy('No alerts in your garden', 'आपके बगीचे में कोई अलर्ट नहीं')}
             </div>
-          );
-        })}
+            <div className={styles.healthTotal}>
+              {plantsLoading ? copy('Loading saved plant records and care alerts', 'पौधों की जानकारी और अलर्ट लोड हो रहे हैं')
+                : gardenUnavailable ? copy('We couldn’t load your saved plant records.', 'पौधों की सेव की गई जानकारी लोड नहीं हुई।')
+                : plants.length ? copy(`${health.total} ${health.total === 1 ? 'plant' : 'plants'} in your garden`, `आपके बगीचे में ${health.total} पौधे`)
+                : copy('Add a plant to see its health and care reminders.', 'सेहत और देखभाल के रिमाइंडर देखने के लिए पौधा जोड़ें।')}
+            </div>
+            {(plantsLoading || gardenUnavailable || plants.length > 0) && (
+              <>
+                <div className={styles.healthTrack} aria-hidden="true">
+                  {!plantsLoading && !gardenUnavailable && healthMetrics.map(({ category }) => health.counts[category] > 0 && <span key={category} data-health={category} style={{ flex: health.counts[category] }} />)}
+                </div>
+                <div className={styles.healthMetrics}>
+                  {healthMetrics.map(({ category, icon: Icon }) => <div key={category} className={styles.healthMetric} data-health={category}><span><Icon size={15} aria-hidden="true" />{healthLabels[category]}</span><strong>{plantsLoading || gardenUnavailable ? '—' : health.counts[category]}</strong></div>)}
+                </div>
+              </>
+            )}
+            <div className={styles.healthFooter}>
+              <span>{plantsError && !gardenUnavailable ? copy('Showing last loaded garden', 'पिछली उपलब्ध जानकारी') : copy('Based on saved status and care reminders.', 'सेव की गई स्थिति और रिमाइंडर पर आधारित।')}</span>
+              {plantsError && <button onClick={() => { setPlantsLoading(plants.length === 0); fetchPlants(user.id); }}><RefreshCw size={14} />{copy('Retry', 'फिर कोशिश करें')}</button>}
+              {!plantsLoading && !plantsError && <Link href="/dashboard#garden">{copy('My garden', 'मेरा बगीचा')} <ArrowRight size={15} /></Link>}
+            </div>
+          </div>
+        </section>
+
+        <aside className={styles.nextCare}>
+          <div className={styles.nextCareTop}><span className={styles.nextCareIcon}>{priorityPlant?.needsAttention ? <HeartPulse size={22} /> : priorityPlant?.needsSoil ? <Droplets size={22} /> : <Leaf size={22} />}</span><h2>{copy('Your next step', 'अगला कदम')}</h2></div>
+          {priorityPlant && !plantsLoading ? <>
+            <Link href={`/plant?id=${priorityPlant.plant.id}`} className={styles.priorityPlant}>
+              {priorityPlant.plant.image_url ? <img src={priorityPlant.plant.image_url} alt="" /> : <span className={styles.plantPlaceholder}><Sprout size={26} /></span>}
+              <div><span className={styles.priorityLabel} data-health={priorityPlant.category}>{healthLabels[priorityPlant.category]}</span><strong>{priorityPlant.plant.name}</strong><p>{careMessage(priorityPlant)}</p></div>
+            </Link>
+            <Link className={styles.nextCareAction} href={`/plant?id=${priorityPlant.plant.id}${priorityPlant.needsAttention ? '&tab=scan' : ''}`}>{priorityPlant.needsAttention ? copy('Check plant health', 'पौधे की सेहत जाँचें') : copy('View plant care', 'देखभाल देखें')} <ArrowRight size={17} /></Link>
+          </> : <>
+            <h3>{plantsLoading ? copy('Loading care reminders', 'रिमाइंडर लोड हो रहे हैं') : gardenUnavailable ? copy('Check again shortly', 'कुछ देर बाद जाँचें') : !plants.length ? copy('Meet your first plant', 'अपने पहले पौधे से मिलें') : health.counts.unknown > 0 ? copy('Give your plants a check', 'पौधों की जाँच करें') : copy('Keep an eye on new growth', 'नई वृद्धि पर नज़र रखें')}</h3>
+            <p>{plantsLoading ? copy('Your personal care plan is on its way.', 'आपकी देखभाल की जानकारी आ रही है।') : !plants.length && !gardenUnavailable ? copy('Identify a plant and start its personal care plan.', 'पौधे की पहचान करें और देखभाल प्लान शुरू करें।') : copy('Inspect leaves and soil regularly. A photo check can help spot visible problems.', 'पत्तियों और मिट्टी की जाँच करें। फ़ोटो से संभावित समस्या देख सकते हैं।')}</p>
+            {!plantsLoading && !gardenUnavailable && !plants.length ? <button className={styles.nextCareAction} onClick={() => setIsIdentificationOpen(true)}>{copy('Scan a plant', 'पौधा स्कैन करें')} <ArrowRight size={17} /></button> : <Link className={styles.nextCareAction} href="/plant-doctor">{copy('Check plant health', 'पौधे की सेहत जाँचें')} <ArrowRight size={17} /></Link>}
+          </>}
+          {(priorityPlant || (!plantsLoading && !gardenUnavailable && !plants.length)) && <Link href="/plant-doctor" className={styles.doctorLink}><HeartPulse size={16} /> {copy('Open Plant Doctor', 'प्लांट डॉक्टर खोलें')} <ArrowUpRight size={14} /></Link>}
+        </aside>
+      </div>
+
+      <section id="today-care" className={styles.todaySection}>
+        <div className={styles.sectionHeader}><div><h2>{copy('Today’s care', 'आज की देखभाल')}</h2><p>{copy('Health alerts and care reminders, in priority order.', 'सेहत के अलर्ट और देखभाल के रिमाइंडर, प्राथमिकता के अनुसार।')}</p></div><Link href="/care">{copy('View schedule', 'शेड्यूल देखें')} <ArrowUpRight size={15} /></Link></div>
+        {careFeedback && <p className={styles.careFeedback} role="status">{careFeedback}</p>}
+        {welcomePlant && <div className={styles.welcomeTask} role="status"><Sprout size={24} /><div><strong>{hi ? `${welcomePlant.name} आपके बगीचे में है` : `${welcomePlant.name} is in your garden`}</strong><p>{copy('Meet your plant, review its care plan, and check its soil today.', 'इसका देखभाल प्लान देखें और आज इसकी मिट्टी जाँचें।')}</p></div><Link href={`/plant?id=${welcomePlant.id}`}>{copy('Meet your plant', 'पौधा देखें')} <ArrowUpRight size={15} /></Link></div>}
+        {plantsLoading ? <div className={styles.todayEmpty} role="status"><Clock3 size={22} />{copy('Loading your care list…', 'देखभाल की सूची लोड हो रही है…')}</div>
+          : gardenUnavailable ? <div className={styles.todayEmpty} role="alert"><CircleAlert size={22} />{copy('Could not load plants.', 'पौधे लोड नहीं हुए।')} <button onClick={() => { setPlantsLoading(true); fetchPlants(user.id); }}>{copy('Retry', 'फिर कोशिश करें')}</button></div>
+          : plants.length === 0 ? <div className={styles.todayEmpty}><Sprout size={26} /><p>{copy('Scan your first plant.', 'अपना पहला पौधा स्कैन करें।')}</p><button onClick={() => setIsIdentificationOpen(true)}>{copy('Scan a plant', 'पौधा स्कैन करें')}</button></div>
+          : <div className={styles.careList}>
+            {careEntries.map(entry => {
+              const { plant, category, needsAttention, needsSoil } = entry;
+              const Icon = healthMetrics.find(metric => metric.category === category)!.icon;
+              return <div key={plant.id} className={styles.todayPlant}>
+                <Link href={`/plant?id=${plant.id}`} className={styles.todayPlantInfo}>
+                  {plant.image_url ? <img src={plant.image_url} alt="" loading="lazy" /> : <span className={styles.plantPlaceholder}><Sprout size={25} /></span>}
+                  <div><strong>{plant.name}</strong><span className={styles.careStatusBadge} data-health={category}><Icon size={14} />{careMessage(entry)}</span>
+                  {needsAttention && needsSoil && <span className={styles.todayCareSecondary}>{copy('Also check soil moisture', 'मिट्टी की नमी भी जाँचें')}</span>}
+                  {entry.reminder?.message && <span className={styles.todayCareSecondary}>{entry.reminder.message}</span>}</div>
+                </Link>
+                {needsSoil && !needsAttention ? <button type="button" className={styles.scanPill} onClick={() => handleWaterPlant(Number(plant.id))}>{copy('I watered it', 'पानी दिया')}</button> : <Link href={`/plant?id=${plant.id}${needsAttention ? '&tab=scan' : ''}`} className={styles.scanPill}>{needsAttention ? copy('Check health', 'सेहत जाँचें') : copy('View care', 'देखें')} <ArrowRight size={14} /></Link>}
+              </div>;
+            })}
+            {health.entries.length > 4 && <button type="button" className={styles.moreCare} aria-expanded={showAllCare} onClick={() => setShowAllCare(value => !value)}>{showAllCare ? copy('Show less', 'कम दिखाएँ') : copy(`Show all ${health.total} plants`, `सभी ${health.total} पौधे देखें`)} <ChevronDown size={16} className={showAllCare ? styles.rotateIcon : undefined}/></button>}
+          </div>}
       </section>
 
-      <WeatherCard />
+      {/* --- PLANT COLLECTION --- */}
+      <section id="garden" className={styles.collectionSection}>
+        <span id="collection" aria-hidden="true" />
+        <div className={styles.sectionHeader}>
+          <div><h2>{copy('My garden', 'मेरा बगीचा')}</h2><p>{copy('Your plants and their latest care status.', 'आपके पौधे और उनकी देखभाल की स्थिति।')}</p></div><button className={styles.addGardenBtn} onClick={() => setIsIdentificationOpen(true)}>+ {language === 'hi' ? 'पौधा स्कैन करें' : 'Scan a plant'}</button>
+        </div>
 
-      <div className={styles.shortcuts} aria-label={language === 'hi' ? 'और विकल्प' : 'More ways to care'}>
+        {plants.length > 0 && (
+          <div className={styles.collectionTools}>
+          <div className={styles.collectionFilters} role="group" aria-label="Filter plant collection">
+            <button type="button" className={!showFavorites ? styles.collectionFilterActive : ''} onClick={() => setShowFavorites(false)}>All plants <span>{plants.length}</span></button>
+            <button type="button" className={showFavorites ? styles.collectionFilterActive : ''} onClick={() => setShowFavorites(true)}><Heart size={15} /> Favorites <span>{plants.filter(p => Number(p.is_favorite) === 1).length}</span></button>
+          </div>
+          <div className={styles.searchBar}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <input
+              type="text"
+              placeholder={t('dashboard.searchPlaceholder')}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+            />
+          </div>
+          </div>
+        )}
+
+        {plantsLoading || gardenUnavailable ? <div className={styles.todayEmpty} role="status">{plantsLoading ? copy('Loading your garden…', 'बगीचा लोड हो रहा है…') : copy('Garden data unavailable.', 'बगीचे की जानकारी उपलब्ध नहीं।')}</div> : plants.length === 0 ? (
+          <div className={styles.emptyState}>
+            <div className={styles.emptyStateIconWrapper}>
+              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
+            </div>
+            <p>{t('dashboard.emptyStateText')}</p>
+            <button className={styles.emptyStateBtn} onClick={() => setIsIdentificationOpen(true)}>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+              {language === 'hi' ? 'पहला पौधा स्कैन करें' : 'Scan your first plant'}
+            </button>
+          </div>
+        ) : filteredPlants.length === 0 ? (
+          <div className={styles.emptySearch}>{showFavorites && !searchQuery ? 'No favorites yet. Tap the heart on a plant to save it here.' : t('dashboard.noPlantsFound', { query: searchQuery })}</div>
+        ) : (
+          <motion.div 
+            className={styles.plantListGrid}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ staggerChildren: 0.1 }}
+          >
+              {filteredPlants.map(plant => {
+                const entry = healthById.get(Number(plant.id))!;
+                const Icon = healthMetrics.find(metric => metric.category === entry.category)!.icon;
+                return (
+                  <motion.div layout initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} key={plant.id} className={styles.plantCardWrapper}>
+                    <button type="button" className={`${styles.favoriteBtn} ${Number(plant.is_favorite) === 1 ? styles.favoriteActive : ''}`} onClick={() => toggleFavorite(Number(plant.id), Number(plant.is_favorite) !== 1)} aria-label={Number(plant.is_favorite) === 1 ? `Remove ${plant.name} from favorites` : `Add ${plant.name} to favorites`} title="Favorite plant"><Heart size={17} fill={Number(plant.is_favorite) === 1 ? 'currentColor' : 'none'} /></button>
+                    <button type="button" className={styles.removeBtn} onClick={() => removePlant(plant.id)} title={t('dashboard.removePlant')} aria-label={`Remove ${plant.name}`}><Trash2 size={15} /></button>
+                    <Link href={`/plant?id=${plant.id}`} className={styles.plantCard}>
+                      <div className={styles.plantImageWrapper}>
+                        {plant.image_url ? <img src={plant.image_url} alt={plant.name} className={styles.plantImage} loading="lazy" /> : <span className={styles.cardPhotoPlaceholder}><Sprout size={39} strokeWidth={1.3} /></span>}
+                        <span className={styles.cardHealthBadge} data-health={entry.category}><Icon size={13} />{healthLabels[entry.category]}</span>
+                      </div>
+                      <div className={styles.plantInfo}>
+                        <div className={styles.plantName}>{plant.name}</div>
+                        <div className={styles.plantSpecies}>{plant.species}</div>
+                        {plant.purchased_on && <div className={styles.plantAge}>Age · {formatPlantAge(plant.purchased_on)}</div>}
+                      </div>
+                    </Link>
+                    <div className={styles.cardActions}>
+                      <Link href={`/plant?id=${plant.id}${entry.needsAttention ? '&tab=scan' : ''}`}>{entry.needsAttention ? <HeartPulse size={16} /> : <ArrowUpRight size={16} />}{entry.needsAttention ? copy('Health', 'सेहत') : copy('View care', 'देखभाल')}</Link>
+                      <button type="button" onClick={() => handleWaterPlant(Number(plant.id))} title={copy('Record watering after checking the soil', 'मिट्टी की जाँच के बाद पानी देना दर्ज करें')} aria-label={`Record watering for ${plant.name}`}><Droplets size={17}/></button>
+                      <Link href={`/plant?id=${plant.id}&tab=care`} title={t('dashboard.prune')} aria-label={`Care plan for ${plant.name}`}><Sprout size={17}/></Link>
+                    </div>
+                  </motion.div>
+                );
+              })}
+          </motion.div>
+        )}
+      </section>
+
+      <section className={styles.weatherSection}><div className={styles.sectionHeader}><div><h2>{copy('Your local weather', 'स्थानीय मौसम')}</h2><p>{copy('Plan care around today’s conditions.', 'आज के मौसम के अनुसार देखभाल करें।')}</p></div></div><WeatherCard /></section>
+
+      <section className={styles.toolSection}><div className={styles.sectionHeader}><h2>{copy('More ways to care', 'देखभाल के अन्य तरीके')}</h2></div><div className={styles.shortcuts} aria-label={language === 'hi' ? 'और विकल्प' : 'More ways to care'}>
         <Link href="/space"><span className={styles.shortcutGreen}><Compass size={25} strokeWidth={1.6} /></span><strong>{language === 'hi' ? 'नर्सरी और बालकनी' : <>Nursery &<br />Balcony</>}</strong></Link>
         <button onClick={() => plants[0] ? router.push(`/plant?id=${plants[0].id}&tab=scan`) : startCamera('diagnose')}><span className={styles.shortcutBlue}><HeartPulse size={25} strokeWidth={1.6} /></span><strong>Plant SOS</strong></button>
         <Link href="/remedies"><span className={styles.shortcutPeach}><FlaskConical size={25} strokeWidth={1.6} /></span><strong>{language === 'hi' ? 'घरेलू उपाय' : 'Remedies'}</strong></Link>
         <Link href="/garden-manager"><span className={styles.shortcutGreen}><Sparkles size={25} strokeWidth={1.6} /></span><strong>Plant Manager</strong></Link>
         <Link href="/journal"><span className={styles.shortcutBlue}><BookOpen size={25} strokeWidth={1.6} /></span><strong>{language === 'hi' ? 'ग्रोथ जर्नल' : 'Growth Journal'}</strong></Link>
         <Link href="/vacation"><span className={styles.shortcutPeach}><Plane size={25} strokeWidth={1.6} /></span><strong>Vacation Mode</strong></Link>
-      </div>
+      </div></section>
 
       {carePlant && (
         <section id="weather-care" className={styles.plantCareForecast} aria-labelledby="plant-care-forecast-title">
@@ -782,172 +918,7 @@ export default function Home() {
         </section>
       )}
 
-      {plants.length > 0 && <div className={styles.bentoGrid}>
-        {/* Tile 2: Action Needed */}
-        <div className={`${styles.bentoTile} ${styles.tasksTile}`}>
-          <div className={styles.bentoHeader}>
-            <h3>{t('dashboard.actionNeeded')}</h3>
-            {thirstyPlantsList.length > 0 && <span className={styles.badgePulse}>{thirstyPlantsList.length}</span>}
-          </div>
-
-          <div className={styles.taskList}>
-            {thirstyPlantsList.length > 0 ? (
-              thirstyPlantsList.map(plant => (
-                <div key={plant.id} className={styles.taskItem}>
-                  <div className={styles.taskInfo}>
-                    <div className={styles.taskDot}></div>
-                    <div>
-                      <h4>{t('care.waterPlant', { name: plant.name })}</h4>
-                      <p>{t('dashboard.soilDry')}</p>
-                    </div>
-                  </div>
-                  <button className={styles.taskBtn} onClick={(e) => { e.stopPropagation(); handleWaterPlant(plant.id); }}>{t('dashboard.done')}</button>
-                </div>
-              ))
-            ) : (
-              <div className={styles.allDone}>
-                <div className={styles.doneCircle}>
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
-                </div>
-                <p>{t('dashboard.allDone')}</p>
-              </div>
-            )}
-          </div>
-        </div>
-
-        {/* Collection health stays on Home; rewards live under the header coin. */}
-        <div className={`${styles.bentoTile} ${styles.statsTile}`}>
-          <div className={styles.happinessWidget}>
-            <div className={styles.statCircle}>
-              <svg viewBox="0 0 36 36" className={styles.circularChart}>
-                <defs>
-                  <linearGradient id="healthGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor={healthPercent >= 70 ? '#2ecc71' : healthPercent >= 40 ? '#f39c12' : '#e74c3c'} />
-                    <stop offset="100%" stopColor={healthPercent >= 70 ? '#27ae60' : healthPercent >= 40 ? '#d35400' : '#c0392b'} />
-                  </linearGradient>
-                </defs>
-                <path className={styles.circleBg} d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
-                <motion.path
-                  className={styles.circle}
-                  strokeDasharray="100, 100"
-                  initial={{ strokeDasharray: '0, 100' }}
-                  animate={{ strokeDasharray: `${healthPercent}, 100` }}
-                  transition={{ duration: 1, ease: 'easeOut' }}
-                  d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
-                />
-                <text x="18" y="20.8" className={styles.percentage}>{healthPercent}%</text>
-              </svg>
-            </div>
-            <p className={styles.statsLabel}>{t('dashboard.collectionHealth')}</p>
-            {plants.length > 0 && (
-              <p className={styles.statsSubLabel}>{t('dashboard.thriving', { healthy: healthyCount, total: plants.length })}</p>
-            )}
-          </div>
-        </div>
-
-      </div>}
-
-      {/* --- PLANT COLLECTION --- */}
-      <section id="garden" className={styles.collectionSection}>
-        <span id="collection" aria-hidden="true" />
-        <div className={styles.sectionHeader}>
-          <h3>{t('dashboard.yourGreenFamily')}</h3><button className={styles.addGardenBtn} onClick={() => setIsIdentificationOpen(true)}>+ {language === 'hi' ? 'पौधा स्कैन करें' : 'Scan a plant'}</button>
-        </div>
-
-        {plants.length > 0 && (
-          <div className={styles.collectionTools}>
-          <div className={styles.collectionFilters} role="group" aria-label="Filter plant collection">
-            <button type="button" className={!showFavorites ? styles.collectionFilterActive : ''} onClick={() => setShowFavorites(false)}>All plants <span>{plants.length}</span></button>
-            <button type="button" className={showFavorites ? styles.collectionFilterActive : ''} onClick={() => setShowFavorites(true)}><Heart size={15} /> Favorites <span>{plants.filter(p => Number(p.is_favorite) === 1).length}</span></button>
-          </div>
-          <div className={styles.searchBar}>
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-            <input
-              type="text"
-              placeholder={t('dashboard.searchPlaceholder')}
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-          </div>
-          </div>
-        )}
-
-        {plants.length === 0 ? (
-          <div className={styles.emptyState}>
-            <div className={styles.emptyStateIconWrapper}>
-              <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>
-            </div>
-            <p>{t('dashboard.emptyStateText')}</p>
-            <button className={styles.emptyStateBtn} onClick={() => setIsIdentificationOpen(true)}>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-              {language === 'hi' ? 'पहला पौधा स्कैन करें' : 'Scan your first plant'}
-            </button>
-          </div>
-        ) : filteredPlants.length === 0 ? (
-          <div className={styles.emptySearch}>{showFavorites && !searchQuery ? 'No favorites yet. Tap the heart on a plant to save it here.' : t('dashboard.noPlantsFound', { query: searchQuery })}</div>
-        ) : (
-          <motion.div 
-            className={styles.plantListGrid}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ staggerChildren: 0.1 }}
-          >
-              {filteredPlants.map(plant => {
-                const isThirsty = thirstyPlants.includes(Number(plant.id));
-                return (
-                  <motion.div
-                    layout
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    key={plant.id}
-                    className={`${styles.plantCardWrapper}`}
-                  >
-                    <button className={`${styles.favoriteBtn} ${Number(plant.is_favorite) === 1 ? styles.favoriteActive : ''}`} onClick={(e) => { e.preventDefault(); e.stopPropagation(); toggleFavorite(Number(plant.id), Number(plant.is_favorite) !== 1); }} aria-label={Number(plant.is_favorite) === 1 ? `Remove ${plant.name} from favorites` : `Add ${plant.name} to favorites`} title="Favorite plant">
-                      <Heart size={17} fill={Number(plant.is_favorite) === 1 ? 'currentColor' : 'none'} />
-                    </button>
-                    <Link href={`/plant?id=${plant.id}`} className={`${styles.plantCard} ${isThirsty ? styles.thirstyCard : ''}`}>
-                      <button
-                        className={styles.removeBtn}
-                        onClick={(e) => { e.preventDefault(); e.stopPropagation(); removePlant(plant.id); }}
-                        title={t('dashboard.removePlant')}
-                      >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M3 6h18"></path><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"></path><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"></path></svg>
-                      </button>
-                      <div className={styles.plantImageWrapper}>
-                        <img src={plant.image_url || "/plants/tulsi.webp"} alt={plant.name} className={styles.plantImage} />
-                        {isThirsty && <div className={styles.thirstyOverlay}>💧 {t('dashboard.water')}</div>}
-                      </div>
-                      <div className={styles.plantInfo}>
-                        <div className={styles.plantName}>{plant.name}</div>
-                        <div className={styles.plantSpecies}>{plant.species}</div>
-                        {plant.purchased_on && <div className={styles.plantAge}>Age · {formatPlantAge(plant.purchased_on)}</div>}
-                      </div>
-                      <div className={styles.plantStatus}>
-                        <div className={`${styles.statusDot} ${styles[isThirsty ? 'blue' : plant.status_color || 'green']}`}></div>
-                        {isThirsty ? t('dashboard.needsWater') : plant.status || t('dashboard.happy')}
-                      </div>
-                      
-                      {/* Quick Actions Hover Menu */}
-                      <div className={styles.quickActionsOverlay}>
-                        <button className={styles.quickActionBtn} onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleWaterPlant(plant.id); }} title={t('dashboard.water')}>
-                          <Droplets size={16} />
-                        </button>
-                        <button className={styles.quickActionBtn} onClick={(e) => { e.preventDefault(); router.push(`/plant?id=${plant.id}&tab=care`); }} title={t('dashboard.prune')}>
-                          <Sprout size={16} />
-                        </button>
-                        <button className={styles.quickActionBtn} onClick={(e) => { e.preventDefault(); router.push(`/plant?id=${plant.id}&tab=care`); }} title={t('dashboard.fertilize')}>
-                          <FlaskConical size={16} />
-                        </button>
-                      </div>
-                    </Link>
-                  </motion.div>
-                );
-              })}
-          </motion.div>
-        )}
-      </section>
-
-      <button className={styles.fabButton} onClick={() => setIsIdentificationOpen(true)} title={language === 'hi' ? 'पौधा स्कैन करें' : 'Scan a plant'}>
+      <button className={styles.fabButton} onClick={() => setIsIdentificationOpen(true)} aria-label={copy('Scan a plant', 'पौधा स्कैन करें')} title={copy('Scan a plant', 'पौधा स्कैन करें')}>
         <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
       </button>
 
