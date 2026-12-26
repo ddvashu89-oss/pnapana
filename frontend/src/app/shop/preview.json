@@ -1,0 +1,920 @@
+[
+  {
+    "slug": "everyday-plant-food",
+    "name": "Everyday Plant Food",
+    "space": "both",
+    "category": "fertilisers",
+    "description": "A granular everyday feed for leafy houseplants, balcony containers and garden beds. Choose a smaller pouch for a few pots or stock up for a whole terrace.",
+    "words": "bulk nutrition feed green leaves all purpose universal compost fertiliser khaad खाद",
+    "image": 0,
+    "essential": true,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "everyday-plant-food-0",
+        "label": "500 g",
+        "price": 19900,
+        "stock": 99
+      },
+      {
+        "sku": "everyday-plant-food-1",
+        "label": "30 kg",
+        "price": 449900,
+        "stock": 99
+      },
+      {
+        "sku": "everyday-plant-food-2",
+        "label": "50 kg",
+        "price": 649900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "neem-care-spray",
+    "name": "Neem Care Spray",
+    "space": "both",
+    "category": "remedies",
+    "description": "A neem-based plant care spray in an amber trigger bottle. The smaller size is easy to store beside your indoor plant tools.",
+    "words": "neem oil natural pest control insect bugs aphids leaves medicine नीम",
+    "image": 1,
+    "essential": true,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "neem-care-spray-0",
+        "label": "250 ml",
+        "price": 24900,
+        "stock": 99
+      },
+      {
+        "sku": "neem-care-spray-1",
+        "label": "500 ml",
+        "price": 39900,
+        "stock": 99
+      },
+      {
+        "sku": "neem-care-spray-2",
+        "label": "1 L",
+        "price": 69900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "bypass-pruning-shears",
+    "name": "Bypass Pruning Shears",
+    "space": "both",
+    "category": "tools",
+    "description": "Curved steel blades and a cushioned green grip for trimming stems, tidying balcony pots and shaping shrubs. A locking catch keeps the blades closed in storage.",
+    "words": "pruner cutters scissors secateurs cutting trim equipment tools",
+    "image": 2,
+    "essential": true,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "bypass-pruning-shears-0",
+        "label": "1 pair",
+        "price": 44900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "potting-soil-mix",
+    "name": "Potting Soil Mix",
+    "space": "both",
+    "category": "soil",
+    "description": "A ready-blended potting medium with coir, compost and mineral particles. A useful starting point for repotting houseplants and refreshing balcony containers.",
+    "words": "soil garden mitti compost repotting substrate pot mix मिट्टी",
+    "image": 3,
+    "essential": true,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "potting-soil-mix-0",
+        "label": "2 kg",
+        "price": 17900,
+        "stock": 99
+      },
+      {
+        "sku": "potting-soil-mix-1",
+        "label": "5 kg",
+        "price": 35900,
+        "stock": 99
+      },
+      {
+        "sku": "potting-soil-mix-2",
+        "label": "10 kg",
+        "price": 59900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "long-spout-watering-can",
+    "name": "Long-Spout Watering Can",
+    "space": "both",
+    "category": "watering",
+    "description": "A warm ochre metal watering can with a long, slim spout that reaches between crowded pots. The rounded handle makes it easy to carry from tap to shelf.",
+    "words": "irrigation water jug equipment metal yellow",
+    "image": 4,
+    "essential": true,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "long-spout-watering-can-0",
+        "label": "1 L",
+        "price": 59900,
+        "stock": 99
+      },
+      {
+        "sku": "long-spout-watering-can-1",
+        "label": "2 L",
+        "price": 84900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "the-starter-gift-box",
+    "name": "The Starter Gift Box",
+    "space": "both",
+    "category": "gifts",
+    "description": "A first set of gardening staples for a new home. Packed in a botanical box with a forest-green ribbon and room for your message.",
+    "words": "kit bundle housewarming gift hamper birthday beginner",
+    "image": 5,
+    "essential": true,
+    "contents": "500 g plant food|Hand trowel|Garden gloves",
+    "packs": [
+      {
+        "sku": "the-starter-gift-box-0",
+        "label": "3 pieces",
+        "price": 89900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "liquid-seaweed-feed",
+    "name": "Liquid Seaweed Feed",
+    "space": "both",
+    "category": "fertilisers",
+    "description": "A compact bottle of seaweed-based liquid feed. The screw cap keeps the concentrate easy to store between plant-care days.",
+    "words": "kelp fertilizer liquid nutrition plant tonic food",
+    "image": 6,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "liquid-seaweed-feed-0",
+        "label": "100 ml",
+        "price": 18900,
+        "stock": 99
+      },
+      {
+        "sku": "liquid-seaweed-feed-1",
+        "label": "250 ml",
+        "price": 34900,
+        "stock": 99
+      },
+      {
+        "sku": "liquid-seaweed-feed-2",
+        "label": "500 ml",
+        "price": 59900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "oak-hand-trowel",
+    "name": "Oak Hand Trowel",
+    "space": "both",
+    "category": "tools",
+    "description": "A stainless steel scoop with a rounded oak handle and hanging loop. Its narrow profile fits between stems and inside small pots.",
+    "words": "shovel digging gardening hand tools soil repotting",
+    "image": 7,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "oak-hand-trowel-0",
+        "label": "1 piece",
+        "price": 29900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "ribbed-clay-planter",
+    "name": "Ribbed Clay Planter",
+    "space": "both",
+    "category": "planters",
+    "description": "A ribbed terracotta pot with a drainage hole and matching saucer. The selected size is the diameter across the rim.",
+    "words": "terracotta pot earthen clay planter saucer container gamala गमला",
+    "image": 8,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "ribbed-clay-planter-0",
+        "label": "12 cm",
+        "price": 34900,
+        "stock": 99
+      },
+      {
+        "sku": "ribbed-clay-planter-1",
+        "label": "16 cm",
+        "price": 49900,
+        "stock": 99
+      },
+      {
+        "sku": "ribbed-clay-planter-2",
+        "label": "20 cm",
+        "price": 74900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "organic-vermicompost",
+    "name": "Organic Vermicompost",
+    "space": "both",
+    "category": "compost",
+    "description": "Worm compost for containers and garden beds. Choose a small pouch for home use or a 30 or 50 kg sack for a community garden or nursery.",
+    "words": "bulk compost khaad manure worm soil food fertiliser fertilizer खाद",
+    "image": 9,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "organic-vermicompost-0",
+        "label": "1 kg",
+        "price": 14900,
+        "stock": 99
+      },
+      {
+        "sku": "organic-vermicompost-1",
+        "label": "30 kg",
+        "price": 129900,
+        "stock": 99
+      },
+      {
+        "sku": "organic-vermicompost-2",
+        "label": "50 kg",
+        "price": 199900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "ribbed-glass-mister",
+    "name": "Ribbed Glass Mister",
+    "space": "indoor",
+    "category": "watering",
+    "description": "A ribbed green glass bottle with a brass pump and a fine mist nozzle. Sized to sit on a windowsill or a small potting bench.",
+    "words": "sprayer mister water spray humidity equipment vintage",
+    "image": 10,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "ribbed-glass-mister-0",
+        "label": "250 ml",
+        "price": 39900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "suede-garden-gloves",
+    "name": "Suede Garden Gloves",
+    "space": "outdoor",
+    "category": "gloves",
+    "description": "A pair of tan suede gardening gloves with sturdy canvas cuffs. Designed for handling pots, garden tools and bags of soil.",
+    "words": "safety hand gear outdoor equipment gloves",
+    "image": 11,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "suede-garden-gloves-0",
+        "label": "Small",
+        "price": 34900,
+        "stock": 99
+      },
+      {
+        "sku": "suede-garden-gloves-1",
+        "label": "Medium",
+        "price": 34900,
+        "stock": 99
+      },
+      {
+        "sku": "suede-garden-gloves-2",
+        "label": "Large",
+        "price": 34900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "bloom-flower-food",
+    "name": "Bloom Flower Food",
+    "space": "both",
+    "category": "fertilisers",
+    "description": "A granular feed for flowering plants, from windowsill blooms to larger patio containers. Sold in a resealable pouch.",
+    "words": "flowering fertiliser fertilizer blossom nutrition bloom food",
+    "image": 12,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "bloom-flower-food-0",
+        "label": "250 g",
+        "price": 17900,
+        "stock": 99
+      },
+      {
+        "sku": "bloom-flower-food-1",
+        "label": "500 g",
+        "price": 29900,
+        "stock": 99
+      },
+      {
+        "sku": "bloom-flower-food-2",
+        "label": "1 kg",
+        "price": 49900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "cocopeat-brick",
+    "name": "Cocopeat Brick",
+    "space": "both",
+    "category": "soil",
+    "description": "Compressed coconut fibre in an easy-to-store brick. A compact option for gardeners mixing their own potting medium.",
+    "words": "coco coir peat soil fibre potting mix substrate repot",
+    "image": 13,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "cocopeat-brick-0",
+        "label": "650 g",
+        "price": 12900,
+        "stock": 99
+      },
+      {
+        "sku": "cocopeat-brick-1",
+        "label": "5 kg",
+        "price": 49900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "leaf-cleansing-mist",
+    "name": "Leaf Cleansing Mist",
+    "space": "indoor",
+    "category": "remedies",
+    "description": "A fine mist for routine leaf cleaning on suitable indoor foliage. The slim pump bottle fits into a small care kit.",
+    "words": "clean dust shine foliage leaf spray treatment medicine care",
+    "image": 14,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "leaf-cleansing-mist-0",
+        "label": "100 ml",
+        "price": 16900,
+        "stock": 99
+      },
+      {
+        "sku": "leaf-cleansing-mist-1",
+        "label": "250 ml",
+        "price": 29900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "three-tine-hand-fork",
+    "name": "Three-Tine Hand Fork",
+    "space": "outdoor",
+    "category": "tools",
+    "description": "A small steel fork for loosening soil in pots and working around established plants. The rounded wooden handle has a loop for hanging.",
+    "words": "soil hand tools digging cultivating rake equipment",
+    "image": 15,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "three-tine-hand-fork-0",
+        "label": "1 piece",
+        "price": 32900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "the-windowsill-gift-box",
+    "name": "The Windowsill Gift Box",
+    "space": "indoor",
+    "category": "gifts",
+    "description": "A little luxury for a windowsill gardener. This lavender box pairs a vintage-style mister with two everyday accessories, wrapped in satin.",
+    "words": "kit bundle gift hamper home present ribbon birthday",
+    "image": 16,
+    "essential": false,
+    "contents": "250 ml glass mister|Leaf wipes, 20 count|Precision snips",
+    "packs": [
+      {
+        "sku": "the-windowsill-gift-box-0",
+        "label": "3 pieces",
+        "price": 99900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "butterfly-sticky-traps",
+    "name": "Butterfly Sticky Traps",
+    "space": "both",
+    "category": "protection",
+    "description": "Bright yellow butterfly-shaped sticky cards with narrow stakes for placing beside pots. A way to monitor small flying insects around a plant collection.",
+    "words": "gnats pest fly yellow sticky traps bugs insect control remedy",
+    "image": 17,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "butterfly-sticky-traps-0",
+        "label": "6 pack",
+        "price": 12900,
+        "stock": 99
+      },
+      {
+        "sku": "butterfly-sticky-traps-1",
+        "label": "12 pack",
+        "price": 22900,
+        "stock": 99
+      },
+      {
+        "sku": "butterfly-sticky-traps-2",
+        "label": "24 pack",
+        "price": 39900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "soil-moisture-meter",
+    "name": "Soil Moisture Meter",
+    "space": "both",
+    "category": "meters",
+    "description": "A single-probe analogue meter with a simple dial for checking the moisture in individual pots. No charging cable or app required.",
+    "words": "meter water sensor tester irrigation indicator equipment",
+    "image": 18,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "soil-moisture-meter-0",
+        "label": "1 piece",
+        "price": 49900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "clay-watering-spikes",
+    "name": "Clay Watering Spikes",
+    "space": "both",
+    "category": "watering",
+    "description": "Tapered terracotta spikes for pairing with a water reservoir. A compact choice for setting up a watering routine while away.",
+    "words": "vacation slow drip water irrigation travel self watering",
+    "image": 19,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "clay-watering-spikes-0",
+        "label": "2 pack",
+        "price": 24900,
+        "stock": 99
+      },
+      {
+        "sku": "clay-watering-spikes-1",
+        "label": "4 pack",
+        "price": 44900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "horticultural-perlite",
+    "name": "Horticultural Perlite",
+    "space": "both",
+    "category": "soil",
+    "description": "Lightweight mineral granules for blending with potting soil. Supplied in a resealable pouch for small or large mixing jobs.",
+    "words": "soil drainage aeration cactus succulent potting amendment",
+    "image": 20,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "horticultural-perlite-0",
+        "label": "500 g",
+        "price": 19900,
+        "stock": 99
+      },
+      {
+        "sku": "horticultural-perlite-1",
+        "label": "1 kg",
+        "price": 32900,
+        "stock": 99
+      },
+      {
+        "sku": "horticultural-perlite-2",
+        "label": "3 kg",
+        "price": 79900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "coir-climbing-poles",
+    "name": "Coir Climbing Poles",
+    "space": "both",
+    "category": "supports",
+    "description": "A pair of coconut fibre poles with jute binding and a wooden stake. Give climbing stems a vertical support in taller pots.",
+    "words": "moss stake trellis climbing pothos money plant support",
+    "image": 21,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "coir-climbing-poles-0",
+        "label": "45 cm",
+        "price": 24900,
+        "stock": 99
+      },
+      {
+        "sku": "coir-climbing-poles-1",
+        "label": "75 cm",
+        "price": 34900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "macram-hanging-pot",
+    "name": "Macramé Hanging Pot",
+    "space": "indoor",
+    "category": "planters",
+    "description": "A warm white ceramic pot in a knotted cotton hanger. The set includes the cord cradle and planter, ready for a favourite bright corner.",
+    "words": "basket hanging planter pot indoor decor macrame",
+    "image": 22,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "macram-hanging-pot-0",
+        "label": "12 cm",
+        "price": 54900,
+        "stock": 99
+      },
+      {
+        "sku": "macram-hanging-pot-1",
+        "label": "16 cm",
+        "price": 69900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "insect-care-soap",
+    "name": "Insect Care Soap",
+    "space": "both",
+    "category": "remedies",
+    "description": "A bottled plant wash for a pest-care routine. Check the product label for the specific plant, pest and setting before use.",
+    "words": "pest insect aphids mealybugs remedy treatment plant medicine spray",
+    "image": 23,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "insect-care-soap-0",
+        "label": "250 ml",
+        "price": 27900,
+        "stock": 99
+      },
+      {
+        "sku": "insect-care-soap-1",
+        "label": "500 ml",
+        "price": 44900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "rose-plant-food",
+    "name": "Rose Plant Food",
+    "space": "outdoor",
+    "category": "fertilisers",
+    "description": "A granular rose feed for outdoor containers and beds. Available in a small pouch or a larger pack for a collection of roses.",
+    "words": "rose flowering fertiliser fertilizer food gulab nutrition",
+    "image": 24,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "rose-plant-food-0",
+        "label": "500 g",
+        "price": 24900,
+        "stock": 99
+      },
+      {
+        "sku": "rose-plant-food-1",
+        "label": "1 kg",
+        "price": 39900,
+        "stock": 99
+      },
+      {
+        "sku": "rose-plant-food-2",
+        "label": "5 kg",
+        "price": 159900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "precision-garden-snips",
+    "name": "Precision Garden Snips",
+    "space": "both",
+    "category": "tools",
+    "description": "A fine-point pair of snips for light trimming, flower stems and tight spaces. Bright red handles are easy to spot on the bench.",
+    "words": "pruning trimming scissors small cutting secateurs equipment",
+    "image": 25,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "precision-garden-snips-0",
+        "label": "1 pair",
+        "price": 28900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "self-watering-planter",
+    "name": "Self-Watering Planter",
+    "space": "both",
+    "category": "planters",
+    "description": "A two-part sage planter with a translucent reservoir and a water level indicator. The inner pot lifts out for cleaning.",
+    "words": "self watering water pot vacation reservoir planter irrigation",
+    "image": 26,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "self-watering-planter-0",
+        "label": "14 cm",
+        "price": 54900,
+        "stock": 99
+      },
+      {
+        "sku": "self-watering-planter-1",
+        "label": "18 cm",
+        "price": 79900,
+        "stock": 99
+      },
+      {
+        "sku": "self-watering-planter-2",
+        "label": "24 cm",
+        "price": 114900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "foldable-potting-mat",
+    "name": "Foldable Potting Mat",
+    "space": "both",
+    "category": "accessories",
+    "description": "A wipe-clean mat with snap-up corners that form a shallow tray. Fold it flat after repotting to tuck it away behind a shelf.",
+    "words": "soil tray bench indoor equipment tools mat repotting",
+    "image": 27,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "foldable-potting-mat-0",
+        "label": "60 cm",
+        "price": 39900,
+        "stock": 99
+      },
+      {
+        "sku": "foldable-potting-mat-1",
+        "label": "90 cm",
+        "price": 59900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "plant-leaf-wipes",
+    "name": "Plant Leaf Wipes",
+    "space": "indoor",
+    "category": "remedies",
+    "description": "Pre-moistened wipes for clearing dust from suitable smooth leaves. The lidded tub stores easily beside an indoor collection.",
+    "words": "cleaning leaf dust foliage care shine treatment",
+    "image": 28,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "plant-leaf-wipes-0",
+        "label": "20 wipes",
+        "price": 14900,
+        "stock": 99
+      },
+      {
+        "sku": "plant-leaf-wipes-1",
+        "label": "40 wipes",
+        "price": 24900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "orchid-liquid-food",
+    "name": "Orchid Liquid Food",
+    "space": "indoor",
+    "category": "fertilisers",
+    "description": "A liquid feed in a small screw-top bottle, designed for a collection of indoor orchids. The two sizes suit a single shelf or a larger display.",
+    "words": "orchid flowering nutrition liquid feed fertilizer",
+    "image": 29,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "orchid-liquid-food-0",
+        "label": "100 ml",
+        "price": 21900,
+        "stock": 99
+      },
+      {
+        "sku": "orchid-liquid-food-1",
+        "label": "250 ml",
+        "price": 39900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "balcony-drip-kit",
+    "name": "Balcony Drip Kit",
+    "space": "outdoor",
+    "category": "irrigation",
+    "description": "A set of flexible tubing, connectors and drip heads for linking balcony pots to a water source. Choose the set by the number of pots you have.",
+    "words": "irrigation water hose equipment drip sprinkler travel holiday",
+    "image": 30,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "balcony-drip-kit-0",
+        "label": "6 pots",
+        "price": 64900,
+        "stock": 99
+      },
+      {
+        "sku": "balcony-drip-kit-1",
+        "label": "12 pots",
+        "price": 99900,
+        "stock": 99
+      },
+      {
+        "sku": "balcony-drip-kit-2",
+        "label": "24 pots",
+        "price": 159900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "fungus-care-spray",
+    "name": "Fungus Care Spray",
+    "space": "outdoor",
+    "category": "remedies",
+    "description": "A garden spray for a plant disease-care kit. Match the condition and the plant to the approved label before choosing a treatment.",
+    "words": "fungal plant disease treatment fungicide medicine remedy mildew fungus",
+    "image": 31,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "fungus-care-spray-0",
+        "label": "250 ml",
+        "price": 29900,
+        "stock": 99
+      },
+      {
+        "sku": "fungus-care-spray-1",
+        "label": "500 ml",
+        "price": 49900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "pine-bark-chips",
+    "name": "Pine Bark Chips",
+    "space": "both",
+    "category": "soil",
+    "description": "Chunky pieces of pine bark for textured potting mixes or a decorative surface layer in large containers.",
+    "words": "mulch chips orchid soil repotting potting mix bark",
+    "image": 32,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "pine-bark-chips-0",
+        "label": "1 kg",
+        "price": 21900,
+        "stock": 99
+      },
+      {
+        "sku": "pine-bark-chips-1",
+        "label": "3 kg",
+        "price": 49900,
+        "stock": 99
+      },
+      {
+        "sku": "pine-bark-chips-2",
+        "label": "5 kg",
+        "price": 74900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "canvas-tool-caddy",
+    "name": "Canvas Tool Caddy",
+    "space": "outdoor",
+    "category": "accessories",
+    "description": "A sturdy olive canvas tote with two carry handles and easy-access outside pockets. Sold empty so you can build your own kit.",
+    "words": "storage bag basket organizer gardening equipment gear",
+    "image": 33,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "canvas-tool-caddy-0",
+        "label": "1 bag",
+        "price": 79900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "garden-work-apron",
+    "name": "Garden Work Apron",
+    "space": "outdoor",
+    "category": "accessories",
+    "description": "A warm tan apron with an adjustable neck strap and a large front pocket. Keep small tools within reach when working at the potting bench.",
+    "words": "gear equipment clothing apron gardening outdoor",
+    "image": 34,
+    "essential": false,
+    "contents": "",
+    "packs": [
+      {
+        "sku": "garden-work-apron-0",
+        "label": "One size",
+        "price": 69900,
+        "stock": 99
+      }
+    ]
+  },
+  {
+    "slug": "the-gardener-s-gift-box",
+    "name": "The Gardener’s Gift Box",
+    "space": "outdoor",
+    "category": "gifts",
+    "description": "A terracotta-coloured gift box for someone who spends weekends in the garden. Finished with an ivory bow and a personal message card.",
+    "words": "kit hamper gift birthday premium bundle tools gardener present",
+    "image": 35,
+    "essential": false,
+    "contents": "Bypass pruning shears|Oak hand trowel|Hand fork|Garden work apron",
+    "packs": [
+      {
+        "sku": "the-gardener-s-gift-box-0",
+        "label": "4 pieces",
+        "price": 149900,
+        "stock": 99
+      }
+    ]
+  }
+]

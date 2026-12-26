@@ -46,7 +46,7 @@ export default function Home() {
   const [setupDraft, setSetupDraft] = useState<SetupPlant | null>(null);
   const [setupError, setSetupError] = useState('');
   const [welcomePlant, setWelcomePlant] = useState<{ id: number; name: string } | null>(null);
-  useWeather();
+  const { weather: shopWeather } = useWeather();
   
   // Camera state
   const [isCapturing, setIsCapturing] = useState(false);
@@ -866,6 +866,10 @@ export default function Home() {
       <section className={styles.weatherSection}><div className={styles.sectionHeader}><div><h2>{copy('Your local weather', 'स्थानीय मौसम')}</h2><p>{copy('Plan care around today’s conditions.', 'आज के मौसम के अनुसार देखभाल करें।')}</p></div></div><WeatherCard /></section>
 
       <section className={styles.toolSection}><div className={styles.sectionHeader}><h2>{copy('More ways to care', 'देखभाल के अन्य तरीके')}</h2></div><div className={styles.shortcuts} aria-label={language === 'hi' ? 'और विकल्प' : 'More ways to care'}>
+        <Link href={priorityPlant?.needsSoil || (shopWeather?.temp ?? 0) >= 35 ? '/shop/?category=meters' : '/shop/'}>
+          <span className={styles.shortcutGreen}><Sprout size={25} strokeWidth={1.6} /></span>
+          <strong>{priorityPlant?.needsSoil || (shopWeather?.temp ?? 0) >= 35 ? copy('Shop moisture meters', 'नमी मीटर देखें') : copy('Garden shop', 'बागवानी की दुकान')}</strong>
+        </Link>
         <Link href="/space"><span className={styles.shortcutGreen}><Compass size={25} strokeWidth={1.6} /></span><strong>{language === 'hi' ? 'नर्सरी और बालकनी' : <>Nursery &<br />Balcony</>}</strong></Link>
         <button onClick={() => plants[0] ? router.push(`/plant?id=${plants[0].id}&tab=scan`) : startCamera('diagnose')}><span className={styles.shortcutBlue}><HeartPulse size={25} strokeWidth={1.6} /></span><strong>Plant SOS</strong></button>
         <Link href="/remedies"><span className={styles.shortcutPeach}><FlaskConical size={25} strokeWidth={1.6} /></span><strong>{language === 'hi' ? 'घरेलू उपाय' : 'Remedies'}</strong></Link>

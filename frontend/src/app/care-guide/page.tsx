@@ -92,6 +92,7 @@ export default function CareGuide() {
           <p style={{ color: 'var(--text-primary)', fontSize: '1.3rem', fontWeight: 600, fontStyle: 'italic', fontFamily: 'var(--font-sans)', marginBottom: '2rem' }}>
             Want a care plan personalized to your exact plants, with reminders and AI diagnostics?
           </p>
+          <Link href="/shop/?view=finder" className={styles.primaryCta}>Find care supplies</Link>
           <Link href="/login" className={styles.primaryCta}>Get Started for Free</Link>
         </motion.div>
       </main>

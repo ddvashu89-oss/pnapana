@@ -1,0 +1,82 @@
+.admin {
+  display: grid;
+  gap: 22px;
+  color: #193a30;
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.admin :is(header, article, nav, fieldset) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.admin :is(article, form, fieldset) {
+  background: white;
+  border: 1px solid #dde8da;
+  padding: 20px;
+  border-radius: 18px;
+}
+.admin :is(button, a) {
+  padding: 11px 17px;
+  border-radius: 30px;
+  background: #164c34;
+  color: white;
+  font-weight: 600;
+}
+.admin nav {
+  justify-content: flex-start;
+  gap: 8px;
+}
+.admin nav button[aria-pressed='false'],
+.admin button[type='button'] {
+  background: #e6f1e8;
+  color: #164c34;
+}
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(175px, 100%), 1fr));
+  gap: 14px;
+}
+.metrics div {
+  background: #ddf0ce;
+  padding: 22px;
+  border-radius: 20px;
+}
+.metrics div:nth-child(2) {
+  background: #ffe9ba;
+}
+.metrics div:nth-child(3) {
+  background: #dceffe;
+}
+.metrics div:nth-child(4) {
+  background: #f3e2fb;
+}
+.metrics b {
+  display: block;
+  font-size: 2rem;
+  margin-top: 12px;
+}
+.admin form {
+  display: grid;
+  gap: 14px;
+}
+.admin :is(form, fieldset, label, article > div) {
+  min-width: 0;
+}
+.admin :is(input:not([type='checkbox']), select) {
+  display: block;
+  padding: 11px;
+  border: 1px solid #bdd3c5;
+  background: #fafdf8;
+  border-radius: 11px;
+  width: 100%;
+  margin-top: 5px;
+}
+.admin summary {
+  cursor: pointer;
+}
+.admin p {
+  margin: 6px 0;
+}

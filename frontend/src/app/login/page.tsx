@@ -43,8 +43,8 @@ export default function Login() {
       
       if (data.status === 'success') {
         localStorage.setItem('user', JSON.stringify(data.user));
-        // Admins belong in the control panel, not the plant-owner app.
-        router.push(data.user.is_admin ? '/admin' : '/dashboard');
+        const shopReturn = new URLSearchParams(window.location.search).get('return') === 'shop';
+        router.push(shopReturn ? '/shop/?view=cart' : data.user.is_admin ? '/admin' : '/dashboard');
       } else {
         setError(data.message || data.error || t('login.genericError'));
       }

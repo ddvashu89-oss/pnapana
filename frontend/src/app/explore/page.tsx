@@ -60,6 +60,7 @@ export default function Explore() {
       <main className={styles.content}>
 
         <div className={styles.categories}>
+          <button className={styles.catBtn} onClick={() => router.push('/shop')}>{language === 'hi' ? 'बागवानी की दुकान' : 'Shop garden supplies'} ↗</button>
           <button className={`${styles.catBtn} ${styles.active}`}>{t('explore.allUploads')}</button>
         </div>
 

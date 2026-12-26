@@ -90,6 +90,9 @@ export default function AdminLayout({
           >
             🌱 Plants
           </Link>
+          <Link href="/admin/shop" className={`${styles.navItem} ${pathname === '/admin/shop' ? styles.active : ''}`}>
+            🛍️ Garden store
+          </Link>
           <Link
             href="/admin/payments"
             className={`${styles.navItem} ${pathname === '/admin/payments' ? styles.active : ''}`}

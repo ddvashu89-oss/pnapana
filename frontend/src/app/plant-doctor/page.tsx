@@ -155,6 +155,7 @@ export default function PlantDoctor() {
         </section>
       </div>
       <div className={styles.tools}>
+        <Link href="/shop/?view=finder"><Sprout size={24} /><span><strong>{hi ? 'देखभाल का सामान' : 'Find care supplies'}</strong><small>{hi ? 'ज़रूरत के अनुसार चुनें।' : 'Choose supplies by space and task.'}</small></span><ArrowUpRight size={18} /></Link>
         <Link href="/dashboard?action=scan"><ScanLine size={24} /><span><strong>{hi ? 'पौधे की पहचान करें' : 'Identify a plant'}</strong><small>{hi ? 'नई प्रजाति पहचानें और बगीचे में जोड़ें।' : 'Identify a species and add it to your garden.'}</small></span><ArrowUpRight size={18} /></Link>
         <Link href="/dashboard#garden"><Sprout size={24} /><span><strong>{hi ? 'सहेजे गए पौधे' : 'Scan a garden plant'}</strong><small>{hi ? 'किसी पौधे की स्कैन हिस्ट्री में जाँच सहेजें।' : 'Open a saved plant to keep its health scan history.'}</small></span><ArrowUpRight size={18} /></Link>
       </div>

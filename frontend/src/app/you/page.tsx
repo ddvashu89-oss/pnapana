@@ -6,7 +6,7 @@ import { useLanguage } from '@/lib/i18n/LanguageContext';
 import Loader from '@/components/Loader';
 import { authFetch } from '@/lib/api';
 import styles from './You.module.css';
-import { Bell, ChevronRight, CircleHelp, CreditCard, Droplets, Globe2, LogOut, MessageCircle, Sparkles, UserRound, BookOpen, Plane, Bot, Trophy } from 'lucide-react';
+import { ShoppingBag, Heart, MapPin, Package, Tag, Bell, ChevronRight, CircleHelp, CreditCard, Droplets, Globe2, LogOut, MessageCircle, Sparkles, UserRound, BookOpen, Plane, Bot, Trophy } from 'lucide-react';
 
 type ProfileUser = { id: number; name: string; email: string; level?: number };
 type ProfileStats = { plants: number; streak: number; rituals: number };
@@ -74,6 +74,20 @@ export default function You() {
         </section>
 
         <div className={styles.menuList}>
+          <section className={styles.menuGroup}>
+            <h2>{language === 'hi' ? 'बागवानी की दुकान' : 'Garden store'}</h2>
+            {[
+              { view: '', label: 'Shop', Icon: ShoppingBag },
+              { view: 'saved', label: 'Wishlist', Icon: Heart },
+              { view: 'orders', label: 'My orders', Icon: Package },
+              { view: 'offers', label: 'Offers', Icon: Tag },
+              { view: 'addresses', label: 'Saved addresses', Icon: MapPin },
+            ].map(({ view, label, Icon }) => (
+              <Link key={label} href={view ? `/shop/?view=${view}` : '/shop/'} className={styles.menuItem}>
+                <span className={styles.menuIcon}><Icon size={20} /></span><span>{label}</span><ChevronRight size={20} />
+              </Link>
+            ))}
+          </section>
           <section className={styles.menuGroup}>
             <h2>Plan &amp; billing</h2>
             <Link href="/subscription" className={styles.menuItem}>

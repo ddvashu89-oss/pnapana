@@ -1,0 +1,96 @@
+CREATE TABLE IF NOT EXISTS shop_products (
+ slug VARCHAR(80) PRIMARY KEY,
+ category VARCHAR(30) NOT NULL,
+ name VARCHAR(120) NOT NULL,
+ description TEXT NOT NULL,
+ space VARCHAR(10) NOT NULL,
+ image VARCHAR(100) NOT NULL,
+ essential TINYINT NOT NULL DEFAULT 0,
+ words VARCHAR(240) NOT NULL DEFAULT '',
+ contents VARCHAR(500) NOT NULL DEFAULT '',
+ state VARCHAR(16) NOT NULL DEFAULT 'draft',
+ INDEX shop_browse (state,category)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS shop_variants (
+ sku VARCHAR(96) PRIMARY KEY,
+ slug VARCHAR(80) NOT NULL,
+ label VARCHAR(40) NOT NULL,
+ price INT UNSIGNED NOT NULL,
+ stock INT UNSIGNED NOT NULL,
+ FOREIGN KEY (slug) REFERENCES shop_products(slug),
+ INDEX shop_stock (stock)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS shop_accounts (
+ user_id INT PRIMARY KEY,
+ basket TEXT NOT NULL,
+ revision INT NOT NULL DEFAULT 0,
+ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS shop_addresses (
+ id INT AUTO_INCREMENT PRIMARY KEY,
+ user_id INT NOT NULL,
+ address TEXT NOT NULL,
+ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS shop_coupons (
+ code VARCHAR(24) PRIMARY KEY,
+ percent_off INT NOT NULL,
+ remaining INT UNSIGNED NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS shop_orders (
+ reference CHAR(24) PRIMARY KEY,
+ user_id INT NULL,
+ request_key VARCHAR(64) NOT NULL,
+ snapshot MEDIUMTEXT NOT NULL,
+ total BIGINT UNSIGNED NOT NULL,
+ state VARCHAR(24) NOT NULL,
+ provider VARCHAR(16) NOT NULL DEFAULT 'mock',
+ tracking VARCHAR(120) NOT NULL DEFAULT '',
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ expires BIGINT NOT NULL,
+ UNIQUE (user_id,request_key),
+ INDEX shop_expiry (state,expires),
+ INDEX shop_history (user_id,created_at),
+ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS shop_attempts (
+ attempt CHAR(24) PRIMARY KEY,
+ order_ref CHAR(24) NOT NULL,
+ amount BIGINT UNSIGNED NOT NULL,
+ state VARCHAR(24) NOT NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ FOREIGN KEY (order_ref) REFERENCES shop_orders(reference)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS shop_events (
+ id BIGINT AUTO_INCREMENT PRIMARY KEY,
+ actor INT NULL,
+ entity VARCHAR(96) NOT NULL,
+ event VARCHAR(40) NOT NULL,
+ delta INT NOT NULL DEFAULT 0,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ INDEX shop_history (entity,created_at)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS shop_reviews (
+ user_id INT NOT NULL,
+ slug VARCHAR(80) NOT NULL,
+ stars INT NOT NULL,
+ comment VARCHAR(500) NOT NULL,
+ visible TINYINT NOT NULL DEFAULT 0,
+ PRIMARY KEY (user_id,slug),
+ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
+ FOREIGN KEY (slug) REFERENCES shop_products(slug)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE IF NOT EXISTS shop_schema (
+ version INT PRIMARY KEY
+) ENGINE=InnoDB;
+
+INSERT INTO shop_schema (version) SELECT 14 WHERE NOT EXISTS (SELECT 1 FROM shop_schema);
