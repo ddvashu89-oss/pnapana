@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Link from 'next/link';
 import { ArrowUpRight, LoaderCircle, Send, ShoppingBag, Sparkles } from 'lucide-react';
 import { authFetch } from '@/lib/api';
@@ -30,7 +30,25 @@ export default function GardenAssistant({ product, premium, onCategory, availabl
   const [reply, setReply] = useState<Reply>();
   const [asking, setAsking] = useState(false);
   const [error, setError] = useState('');
-  const [locked, setLocked] = useState(false);
+  const [access, setAccess] = useState<boolean | 'error' | undefined>(premium);
+  useEffect(() => {
+    if (premium !== undefined) return;
+    const controller = new AbortController();
+    authFetch('garden_manager.php?view=access', { signal: controller.signal })
+      .then((response) => response.json())
+      .then((data) => {
+        if (controller.signal.aborted) return;
+        setAccess(
+          data.status === 'success' && typeof data.ai_chat_allowed === 'boolean'
+            ? data.ai_chat_allowed
+            : 'error',
+        );
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setAccess('error');
+      });
+    return () => controller.abort();
+  }, [premium]);
   const current = reply?.revision === revision ? reply : undefined;
   const category = current?.category;
   const offer =
@@ -38,7 +56,7 @@ export default function GardenAssistant({ product, premium, onCategory, availabl
 
   async function ask(event: FormEvent) {
     event.preventDefault();
-    if (asking || !question.trim()) return;
+    if (access !== true || asking || !question.trim()) return;
     const location = getWeatherSnapshot();
     setAsking(true);
     setReply(undefined);
@@ -54,7 +72,7 @@ export default function GardenAssistant({ product, premium, onCategory, availabl
       });
       const data = await response.json();
       if (location.revision !== getWeatherSnapshot().revision) return;
-      if (data.code === 'PLAN_REQUIRED') setLocked(true);
+      if (data.code === 'PLAN_REQUIRED') setAccess(false);
       else if (data.status === 'success')
         setReply({ answer: data.answer, category: data.category, revision: location.revision });
       else setError(data.message || 'Please try again.');
@@ -82,7 +100,13 @@ export default function GardenAssistant({ product, premium, onCategory, availabl
           <p>Get advice based on your saved plants and local weather when available.</p>
         </div>
       </div>
-      {premium === false || locked ? (
+      {access === undefined ? (
+        <p role="status" className={styles.premium}>
+          Checking Garden AI access…
+        </p>
+      ) : access === 'error' ? (
+        <p role="alert">Could not check your plan. Reopen Garden AI to try again.</p>
+      ) : !access ? (
         <p className={styles.premium}>
           Personal AI chat is part of Premium. <Link href="/subscription/">See plans ↗</Link>
         </p>

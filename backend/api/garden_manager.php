@@ -10,6 +10,14 @@ require_once __DIR__ . '/../care_weather_helper.php';
 require_once __DIR__ . '/auth.php';
 
 $user = authenticate($pdo);
+$plan = get_active_plan($pdo, $user['id']);
+$canAskAi = !empty($user['is_admin']) || !empty($plan['ai_chat']);
+// The shop only needs the chat entitlement when opening the assistant.
+if ($_SERVER['REQUEST_METHOD'] === 'GET' && ($_GET['view'] ?? '') === 'access') {
+    echo json_encode(['status'=>'success', 'ai_chat_allowed'=>$canAskAi]);
+    exit;
+}
+
 $plantsStmt = $pdo->prepare("SELECT p.id, p.name, p.species, p.image_url, p.placement, p.light_req, p.light_requirement,
         p.water_freq, p.last_watered, p.setup_completed_at, p.setup_data, p.care_plan, p.status, p.status_color,
         (SELECT COUNT(*) FROM care_events ce WHERE ce.plant_id = p.id AND ce.user_id = p.user_id
@@ -62,8 +70,6 @@ $vacationStmt = $pdo->prepare("SELECT vm.enabled, vm.starts_on, vm.ends_on, vm.i
 $vacationStmt->execute([$user['id']]);
 $vacation = $vacationStmt->fetch(PDO::FETCH_ASSOC) ?: ['enabled' => 0, 'starts_on' => null, 'ends_on' => null, 'instructions' => null];
 $vacation['enabled'] = (bool)$vacation['enabled'];
-$plan = get_active_plan($pdo, $user['id']);
-$canAskAi = !empty($user['is_admin']) || !empty($plan['ai_chat']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = json_decode(file_get_contents('php://input'), true) ?: [];

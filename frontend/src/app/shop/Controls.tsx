@@ -151,7 +151,13 @@ export function Filters({
             Reset
           </button>
           <button className="solid" disabled={!n || (finder && f.task < 0)} onClick={() => apply(f)}>
-            {finder && f.task < 0 ? 'Choose a task' : n ? 'Show ' + n + ' products' : 'No matches'}
+            {finder && f.task < 0
+              ? 'Choose a task'
+              : n
+                ? n === 1
+                  ? 'Show 1 product'
+                  : 'Show ' + n + ' products'
+                : 'No matches'}
           </button>
         </div>
       }

@@ -193,6 +193,18 @@ export default function Store() {
       </button>
     );
   }
+  // Make a category opened from Garden AI visible in the horizontal list.
+  const categoriesRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const strip = categoriesRef.current;
+    const selected = strip?.querySelector<HTMLButtonElement>('button[aria-pressed="true"]');
+    if (!strip || !selected) return;
+    const offset = selected.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+    if (offset < 0 || offset + selected.offsetWidth > strip.clientWidth - 16) {
+      strip.scrollLeft += offset - (strip.clientWidth - selected.offsetWidth) / 2;
+    }
+  }, [filter.category]);
+
   const source = savedOnly ? products.filter((p) => saved.includes(p.slug)) : products;
   const rows = results(source, filter, query, sort, chosen);
   const pack = detail?.packs.find((a) => a.sku === chosen[detail.slug]) || detail?.packs[0];
@@ -330,7 +342,7 @@ export default function Store() {
             <div className="title">
               <h2 id="heading">{title}</h2>
               <span role="status" id="total">
-                {ready ? rows.length + ' products' : 'Loading…'}
+                {!ready ? 'Loading…' : rows.length === 1 ? '1 product' : rows.length + ' products'}
               </span>
             </div>
             <div className="refine">
@@ -360,7 +372,7 @@ export default function Store() {
               </label>
             </div>
           </div>
-          <div className="categories" role="group" aria-label="Product categories">
+          <div ref={categoriesRef} className="categories" role="group" aria-label="Product categories">
             {Object.entries(categories).map(([category, label], i) => {
               const Icon = icons[i] || Leaf;
               return (
