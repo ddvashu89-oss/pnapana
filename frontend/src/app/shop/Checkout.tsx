@@ -100,7 +100,9 @@ export default function Checkout({ start, close, cart, products, update, preview
   };
   const payload = { cart, wrap: !!wrapping, note, coupon, address };
   const unavailable = lines.some((l) => l.n > l.a.stock);
-  const needsAccount = !signed && !preview;
+  // A published catalogue can still demonstrate UPI without creating an order.
+  const simulateLocally = preview || !mock;
+  const needsAccount = !signed && !simulateLocally;
   const login = (
     <a className="solid wide" href="/login/?return=shop">
       Sign in to continue
@@ -193,16 +195,17 @@ export default function Checkout({ start, close, cart, products, update, preview
     </div>
   );
   async function review() {
-    setBill(preview ? estimate : await shop<Bill>('quote', payload));
+    setBill(simulateLocally ? estimate : await shop<Bill>('quote', payload));
     setKey(crypto.randomUUID());
     setView('review');
   }
   async function place() {
-    if (!preview) setPayment(await shop<Payment>('checkout', { ...payload, key, quoteId: bill?.quoteId }));
+    if (!simulateLocally)
+      setPayment(await shop<Payment>('checkout', { ...payload, key, quoteId: bill?.quoteId }));
     setView('upi');
   }
   async function pay(scenario: string) {
-    const state = preview
+    const state = simulateLocally
       ? scenario === 'success'
         ? 'paid'
         : scenario === 'cancel'
@@ -217,20 +220,18 @@ export default function Checkout({ start, close, cart, products, update, preview
         ).state;
     setOutcome(state);
     setView('done');
-    if (state === 'paid' && !preview && payment?.reference && bill) update({});
+    if (state === 'paid' && !simulateLocally && payment?.reference && bill) update({});
   }
   const action =
     view === 'cart' && lines.length ? (
       <>
-        {(preview || mock) && <Totals bill={estimate} />}
-        {!preview && !mock ? (
-          <p className="notice">Ordering is closed. You can still save your selections.</p>
-        ) : needsAccount ? (
+        <Totals bill={estimate} />
+        {needsAccount ? (
           login
         ) : (
           <button
             className="solid wide"
-            disabled={busy || unavailable || (!preview && !address)}
+            disabled={busy || unavailable || (!simulateLocally && !address)}
             onClick={() => run(review)}
           >
             {preview ? 'Review sample order' : 'Review test order'}
@@ -271,13 +272,11 @@ export default function Checkout({ start, close, cart, products, update, preview
       )}
       {view === 'cart' && !!lines.length && (
         <>
-          {(mock || preview) && (
-            <div className="delivery">
-              <Truck size={20} />
-              {shipping ? 'Add ' + money(79900 - subtotal) + ' for free test delivery' : 'Free test delivery'}
-              <progress max={79900} value={Math.min(subtotal, 79900)} />
-            </div>
-          )}
+          <div className="delivery">
+            <Truck size={20} />
+            {shipping ? 'Add ' + money(79900 - subtotal) + ' for free test delivery' : 'Free test delivery'}
+            <progress max={79900} value={Math.min(subtotal, 79900)} />
+          </div>
           {lines.map(({ p, a, n }) => (
             <div key={a.sku} className="cartline">
               <Picture product={p} />
@@ -301,7 +300,7 @@ export default function Checkout({ start, close, cart, products, update, preview
               <b>{money(a.price * n)}</b>
             </div>
           ))}
-          {(mock || preview) && (eligible || gift) && (
+          {(eligible || gift) && (
             <div className="wrapbox">
               <h4>
                 <Gift size={18} />
@@ -382,7 +381,8 @@ export default function Checkout({ start, close, cart, products, update, preview
               disabled={busy}
               onClick={() =>
                 run(async () => {
-                  if (!preview) setPayment(await shop<Payment>('retry', { reference: payment?.reference }));
+                  if (!simulateLocally)
+                    setPayment(await shop<Payment>('retry', { reference: payment?.reference }));
                   setView('upi');
                 })
               }
@@ -390,7 +390,7 @@ export default function Checkout({ start, close, cart, products, update, preview
               Retry test
             </button>
           )}
-          {!preview && (
+          {!simulateLocally && (
             <button className="border" onClick={() => setView('orders')}>
               My orders
             </button>
@@ -401,11 +401,7 @@ export default function Checkout({ start, close, cart, products, update, preview
         </div>
       )}
       {view === 'offers' && (
-        <p className="notice">
-          {preview || mock
-            ? 'Try free sample delivery from ₹799. Gift sets include packaging.'
-            : 'There are no active store offers.'}
-        </p>
+        <p className="notice">Try free test delivery from ₹799. Gift sets include packaging.</p>
       )}
       {['orders', 'addresses'].includes(view) &&
         (preview ? (

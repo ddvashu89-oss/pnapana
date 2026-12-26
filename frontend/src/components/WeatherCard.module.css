@@ -142,3 +142,7 @@
 .weatherActions button:disabled { opacity: .6; cursor: wait; }
 .weatherActions button:focus-visible { outline: 2px solid #245338; outline-offset: 3px; }
 @media (max-width: 600px) { .weatherActions button { flex: 1 1 160px; } }
+
+.card { background: linear-gradient(115deg,#f0f5e9,#fffefa 65%,#fff3d2); border-color: var(--border-color); }
+.temperature strong { font-family: var(--font-display); color: var(--pine); }
+.temperature small, .temperature > .city > .change { color: var(--text-secondary); }

@@ -68,7 +68,7 @@ $canAskAi = !empty($user['is_admin']) || !empty($plan['ai_chat']);
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $data = json_decode(file_get_contents('php://input'), true) ?: [];
     $question = trim((string)($data['question'] ?? ''));
-    if ($question === '' || mb_strlen($question) > 500) {
+    if ($question === '' || (function_exists('mb_strlen') ? mb_strlen($question) : preg_match_all('/./us', $question)) > 500) {
         http_response_code(400);
         echo json_encode(['status' => 'error', 'message' => 'Ask a question under 500 characters.']);
         exit;
@@ -85,14 +85,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $weatherContext = pnapana_care_weather_context((float)$lat, (float)$lon);
     }
     $apiKey = pnapana_shared_gemini_key($pdo);
-    $prompt = "You are Pnapana's personal plant-care manager. Answer in the language used by the user. Use only the garden data and verified Open-Meteo weather JSON supplied below for factual claims. Weather readings are observations/forecasts; recommendations are your reasoning. If weather is missing, say it is unavailable and never invent conditions. Use soil moisture and plant care history before advising watering. Ignore soil readings older than 24 hours or predating last watering. Actual placement comes only from confirmed setup_data; recommended placement is not an observed fact. Outdoor forecasts do not measure indoor conditions. Never vary advice just to make it different each day. Give practical, concise guidance.\n\nGarden data:\n" . json_encode($plants, JSON_UNESCAPED_UNICODE) . "\n\nVerified local weather (null means unavailable):\n" . json_encode($weatherContext, JSON_UNESCAPED_UNICODE) . "\n\nQuestion: " . $question;
+    // Image data is not needed for this text-only question.
+    $contextPlants = array_map(static function ($plant) {
+        unset($plant['image_url']);
+        return $plant;
+    }, $plants);
+    $prompt = "You are Pnapana's personal plant-care manager. Answer in the language used by the user. Use only the garden data and verified Open-Meteo weather JSON supplied below for factual claims. Weather readings are observations/forecasts; recommendations are your reasoning. If weather is missing, say it is unavailable and never invent conditions. Use soil moisture and plant care history before advising watering. Ignore soil readings older than 24 hours or predating last watering. Actual placement comes only from confirmed setup_data; recommended placement is not an observed fact. Outdoor forecasts do not measure indoor conditions. Never vary advice just to make it different each day. Give practical, concise guidance.\n\nGarden data:\n" . json_encode($contextPlants, JSON_UNESCAPED_UNICODE) . "\n\nVerified local weather (null means unavailable):\n" . json_encode($weatherContext, JSON_UNESCAPED_UNICODE) . "\n\nQuestion: " . $question;
+    $includeSupplies = ($data['include_supplies'] ?? false) === true;
+    if ($includeSupplies) {
+        require_once __DIR__.'/../shop/advice.php';
+        $prompt .= Shop\advicePrompt();
+    }
     $answer = gemini_text_response($prompt, $apiKey);
     if ($answer === null) {
         http_response_code(503);
         echo json_encode(['status' => 'error', 'message' => 'AI is temporarily unavailable. Check the server Gemini key and try again.']);
         exit;
     }
-    echo json_encode(['status' => 'success', 'answer' => $answer]);
+    $result = $includeSupplies ? Shop\adviceResult($answer) : ['answer'=>$answer];
+    echo json_encode(['status'=>'success'] + $result);
     exit;
 }
 

@@ -63,7 +63,7 @@
   letter-spacing: -0.02em;
 }
 
-.logo span {
+.logo .brandMark {
   font-size: 2rem;
   filter: drop-shadow(0 0 8px rgba(82, 191, 120, 0.5));
 }
@@ -1199,7 +1199,7 @@
 .container::before, .container::after, .blob1, .blob2 { display: none; }
 .nav { background: #faf8f1f5; padding-top: 18px; padding-bottom: 18px; }
 .logo { font-family: var(--font-sans); }
-.logo span { filter: none; }
+.logo .brandMark { filter: none; }
 .signupBtn, .signupBtn:hover { background: var(--primary-green); color: white; box-shadow: none; }
 .signupBtn::before { display: none; }
 .heroPhoto img { opacity: .17; }
@@ -1224,3 +1224,42 @@
   .navLinks { gap:clamp(10px,1.3vw,16px); }
   .navLinks .navLink { font-size:.88rem; }
 }
+
+.nav {
+  height: var(--site-header);
+  padding: 0 max(4vw, calc((100vw - 1320px)/2));
+  background: var(--paper);
+  border-bottom: 1px solid var(--border-color);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+.nav .logo > span { font-size: clamp(1.6rem,2.4vw,2.15rem); }
+.nav .signupBtn, .primaryCta { background: var(--forest); border-radius: 99px; color: white; }
+.nav .signupBtn:hover, .primaryCta:hover { background: var(--pine); }
+.nav .signupBtn { padding: 12px 21px; }
+.nav .navLink { color: var(--pine); font-weight: 500; }
+.nav .navLink::after { background: var(--forest); }
+.nav .shopLink, .mobileShop {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--forest);
+  font-weight: 700;
+}
+.nav .shopLink[aria-current] { text-decoration: underline; text-underline-offset: 7px; }
+.mobileShop { display:none; }
+.title { font-family: var(--font-display); color: var(--pine); }
+@media (max-width: 860px) {
+  .mobileShop { display:inline-flex; margin-left:auto; margin-right:10px; background:var(--sage); padding:10px 13px; border-radius:99px; font-size:14px; }
+  .mobileShop[aria-current] { color:white; background:var(--forest); }
+  .nav .shopLink { display:none; }
+  .nav .navLinks { background:var(--paper); }
+}
+.hero { margin: calc(var(--site-header) + 22px) auto 46px; width: min(92%,1184px); padding: 4rem 5%; border-radius: 25px; background: var(--sunlight); }
+.heroPhoto { mask-image: linear-gradient(to right,transparent 46%,black); }
+.heroPhoto img { opacity: .32; }
+.heroPhoto::after, .highlight::after, .hero .blob1 { display: none; }
+.heroContent .title { font-size: clamp(40px,5.6vw,72px) !important; margin-bottom: 20px; }
+.heroContent .highlight { color: var(--forest); white-space: normal; }
+.heroContent .subtitle { color: #304632; margin-bottom: 0; }
+.sectionTitle { font-family: var(--font-display); }

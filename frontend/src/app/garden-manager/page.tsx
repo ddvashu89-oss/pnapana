@@ -1,14 +1,13 @@
 'use client';
 
-import { FormEvent, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowUpRight, Bot, CalendarClock, Droplets, House, Leaf, LoaderCircle, Sun, TriangleAlert } from 'lucide-react';
+import { ArrowUpRight, CalendarClock, Droplets, House, Leaf, Sun, TriangleAlert } from 'lucide-react';
 import { authFetch } from '@/lib/api';
 import Loader from '@/components/Loader';
 import WeatherCard from '@/components/WeatherCard';
-import { useWeather } from '@/lib/hooks/useWeather';
-import { getWeatherSnapshot } from '@/lib/weatherStore';
+import GardenAssistant from '@/components/GardenAssistant';
 import styles from './Manager.module.css';
 
 type Plant = {
@@ -24,12 +23,8 @@ export default function GardenManager() {
   const [plants, setPlants] = useState<Plant[]>([]);
   const [summary, setSummary] = useState<ManagerData | null>(null);
   const [aiAllowed, setAiAllowed] = useState(false);
-  const [question, setQuestion] = useState('');
-  const [answer, setAnswer] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
-  const [asking, setAsking] = useState(false);
-  const { selectedLocation: weatherLocation } = useWeather();
 
   useEffect(() => {
     if (!localStorage.getItem('user')) { router.push('/login'); return; }
@@ -39,31 +34,16 @@ export default function GardenManager() {
     }).catch(() => setError('Could not load your garden overview.')).finally(() => setLoading(false));
   }, [router]);
 
-  useEffect(() => { setAnswer(''); }, [weatherLocation]);
-
-  const askManager = async (event: FormEvent) => {
-    event.preventDefault();
-    if (!question.trim()) return;
-    const requestLocation = getWeatherSnapshot();
-    setAsking(true); setError(''); setAnswer('');
-    try {
-      const response = await authFetch('garden_manager.php', { method: 'POST', body: JSON.stringify({ question: question.trim(), weather_location: requestLocation.selectedLocation }) });
-      const data = await response.json();
-      if (getWeatherSnapshot().revision !== requestLocation.revision) return;
-      if (data.status === 'success') setAnswer(data.answer);
-      else setError(data.message || 'Your manager could not answer right now.');
-    } catch { if (getWeatherSnapshot().revision === requestLocation.revision) setError('Your manager could not answer right now.'); }
-    finally { setAsking(false); }
-  };
-
   if (loading) return <Loader fullScreen label="Loading your garden intelligence…" />;
 
   return <main className={styles.container}>
     <header className={styles.header}>
-      <div><span className={styles.eyebrow}>YOUR GARDEN, UNDERSTOOD</span><h1>Personal AI Plant Manager</h1><p>A clear view of your plants, their care, and what may need attention.</p></div>
+      <div><span className={styles.eyebrow}>PNAPANA AI</span><h1>Garden <em>Manager</em></h1><p>See what needs attention and ask about your plants.</p></div>
       <Link href="/vacation" className={styles.headerLink}><CalendarClock size={17} /> Vacation mode</Link>
     </header>
 
+    <div className={styles.askCard}><GardenAssistant premium={aiAllowed} /></div>
+    {error && <p className={styles.error} role="alert">{error}</p>}
     {summary && <section className={styles.summaryGrid} aria-label="Garden overview">
       <article><span><Leaf size={18} /> Plants</span><strong>{summary.total_plants}</strong><small>in your garden</small></article>
       <article><span><House size={18} /> Indoor</span><strong>{summary.indoor_plants}</strong><small>{summary.outdoor_plants} outdoor · {summary.total_plants - summary.indoor_plants - summary.outdoor_plants} not set</small></article>
@@ -74,16 +54,12 @@ export default function GardenManager() {
     </section>}
 
     <WeatherCard />
-
-    <section className={styles.askCard}>
-      <div className={styles.askHeading}><span className={styles.botIcon}><Bot size={21} /></span><div><h2>Ask about your garden</h2><p>Questions use your saved plant history and, when a GPS or chosen city is available, verified local weather.</p></div></div>
-      {aiAllowed ? <form onSubmit={askManager} className={styles.askForm}>
-        <input maxLength={500} value={question} onChange={event => setQuestion(event.target.value)} placeholder="Which plant needs attention today?" aria-label="Ask your plant manager" />
-        <button type="submit" disabled={asking || !question.trim()}>{asking ? <><LoaderCircle size={17} className={styles.spin} /> Thinking…</> : <>Ask manager <ArrowUpRight size={16} /></>}</button>
-      </form> : <div className={styles.premiumNote}>Garden insights are ready. AI chat is part of Premium. <Link href="/subscription">See plans <ArrowUpRight size={14} /></Link></div>}
-      {answer && <p className={styles.answer} role="status">{answer}</p>}
-      {error && <p className={styles.error} role="alert">{error}</p>}
-    </section>
+    <div className={styles.sectionHeading}><h2>Garden supplies</h2><Link href="/shop/">Shop all <ArrowUpRight size={16} /></Link></div>
+    <div className={styles.supplyLinks}>
+      <Link href="/shop/?category=meters"><Droplets size={18} />Check soil moisture</Link>
+      <Link href="/shop/?category=soil"><Leaf size={18} />Repot a plant</Link>
+      <Link href="/shop/?view=finder"><Sun size={18} />Find supplies for my space</Link>
+    </div>
 
     <div className={styles.sectionHeading}><div><span className={styles.eyebrow}>PLANT-BY-PLANT</span><h2>Your garden profile</h2></div><Link href="/dashboard#collection">Edit garden <ArrowUpRight size={16} /></Link></div>
     {plants.length === 0 ? <div className={styles.empty}><Leaf size={26} /><p>Add plants to build your personal garden profile.</p><Link href="/dashboard">Open garden</Link></div> : <section className={styles.plantGrid}>

@@ -34,6 +34,7 @@ const steps: Record<string, string[]> = {
 };
 
 export default function AdminShop() {
+  const [needsSetup, setNeedsSetup] = useState(false);
   const [data, setData] = useState<Overview>();
   const [orders, setOrders] = useState<Order[]>([]);
   const [tab, setTab] = useState('Catalog');
@@ -64,7 +65,11 @@ export default function AdminShop() {
     }
   }
   useEffect(() => {
-    void run(refresh, false);
+    void run(async () => {
+      const { ready } = await shop<{ ready: boolean }>('catalog');
+      if (ready) await refresh();
+      else setNeedsSetup(true);
+    }, false);
     // Initial load only. Later refreshes follow explicit admin actions.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -81,13 +86,28 @@ export default function AdminShop() {
     <div className={styles.admin}>
       <header>
         <div>
-          <h1>Garden store</h1>
+          <h1>Garden shop</h1>
           <p>Manage supplies and test orders. Live payments are off.</p>
         </div>
         <a href="/shop/">View store ↗</a>
       </header>
       {message && <p role="status">{message}</p>}
       {busy && <p>Working…</p>}
+      {needsSetup && (
+        <article>
+          <div>
+            <h2>Set up your garden shop</h2>
+            <p>Create the shop tables to manage products and inventory. Sample items stay in preview until you publish your first product.</p>
+          </div>
+          <button disabled={busy} onClick={() => {
+            if (!window.confirm('Create shop tables in this database? This will not publish products or enable payments.')) return;
+            void run(async () => {
+              await shop('admin.setup', { confirm: 'install-014' });
+              setNeedsSetup(false);
+            });
+          }}>Set up shop</button>
+        </article>
+      )}
       {data && (
         <>
           <section className={styles.metrics}>

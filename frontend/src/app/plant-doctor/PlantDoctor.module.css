@@ -39,3 +39,12 @@
   .card { padding: 17px; border-radius: 20px; }
   .empty { min-height: 145px; }
 }
+
+.heading { background: url('/landing/first-plant.webp') right 6% bottom / auto 96% no-repeat, var(--sunlight); padding: 33px 25% 33px 28px; border-radius: 24px; color: var(--pine); }
+.headingIcon { border-radius: 50%; background: var(--forest); color: #fff1c6; }
+.heading p { color: #40523c; }
+.photo { background: var(--sage); }
+.photoActions button, .primary { border-radius: 99px; }
+.tools a:first-child { background: #fff3d3; border-color: #f5e2af; }
+@media (min-width: 900px) { .tools { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 710px) { .heading { background: var(--sunlight); padding: 21px 17px; } }

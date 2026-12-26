@@ -1064,11 +1064,11 @@
   font-display: swap;
 }
 .container {
-  --dash-ink: #213b2d;
-  --dash-muted: #647369;
-  --dash-line: #e0e8dc;
-  --dash-paper: #fffefa;
-  --dash-green: #275b3b;
+  --dash-ink: var(--pine);
+  --dash-muted: var(--text-secondary);
+  --dash-line: var(--border-color);
+  --dash-paper: var(--paper);
+  --dash-green: var(--forest);
   max-width: 1240px;
   padding: 28px 32px 36px;
 }
@@ -1081,7 +1081,7 @@
 .healthOverview { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(260px, 1fr); gap: 18px; align-items: stretch; margin-bottom: 34px; }
 .healthHero {
   isolation: isolate; position: relative; overflow: hidden; min-width: 0;
-  background: linear-gradient(90deg, #173826 0%, #173826f5 44%, #173826c7 72%, #17382660 100%), url('/landing/monstera-editorial.webp') center right / cover no-repeat;
+  background: linear-gradient(90deg, #173826 0%, #173826f5 44%, #173826c7 72%, #17382660 100%), url('/plants/monstera.webp') center right / cover no-repeat;
   border-radius: 26px; color: #f9fcf4; box-shadow: 0 8px 24px rgba(21, 50, 30, .10);
 }
 .healthContent { padding: 27px 28px 23px; }
@@ -1186,7 +1186,7 @@
   .dashboardScan { padding: 9px 12px; font-size: 12px; min-height: 42px; gap: 6px; }
   .dashboardScan svg { width: 17px; }
   .healthOverview { grid-template-columns: 1fr; gap: 12px; margin-bottom: 26px; }
-  .healthHero { border-radius: 22px; background-image: linear-gradient(90deg, #173826 0%, #173826e8 60%, #17382691 100%), url('/landing/monstera-editorial.webp'); }
+  .healthHero { border-radius: 22px; background-image: linear-gradient(90deg, #173826 0%, #173826e8 60%, #17382691 100%), url('/plants/monstera.webp'); }
   .healthContent { padding: 20px; }
   .healthTitle { margin-bottom: 11px; }
   .healthHeadline { font-size: clamp(28px, 6vw, 36px); }
@@ -1232,3 +1232,9 @@
 @media (prefers-reduced-motion: reduce) {
   .dashboardScan, .nextCareAction, .plantCardWrapper .plantImage, .plantCardWrapper .plantCard { transition: none; }
 }
+
+.dashboardHeader h1, .healthHeadline, .nextCare h3, .container .sectionHeader h2 { font-family: var(--font-display); }
+.nextCare { background: var(--sunlight); border-color: #f7df9c; box-shadow: none; }
+.nextCare p { color: #435343; }
+.nextCareIcon { background: var(--paper); color: var(--forest); border-radius: 50%; }
+.dashboardScan, .nextCareAction { border-radius: 99px; }

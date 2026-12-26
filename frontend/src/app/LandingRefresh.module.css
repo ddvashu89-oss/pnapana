@@ -186,3 +186,54 @@
   .finalCta { padding: 60px 22px; }
   .finalCta h2 { font-size: 39px; }
 }
+
+/* Garden home */
+.page { --ink: var(--pine); --muted: var(--text-secondary); --paper: var(--bg-primary); --line: var(--border-color); --clay: #855213; }
+.page h1, .page h2, .heroPortrait figcaption strong, .stepTop span { font-family: var(--font-display); }
+.hero { padding-top: calc(var(--site-header) + 10px); }
+.heroTopline { margin-bottom: 10px; }
+.heroGrid { grid-template-columns: 1.14fr 1fr; gap: 0; padding: 0; background: var(--sunlight); border-radius: 26px; overflow: hidden; }
+.heroCopy { padding: clamp(26px,4vw,58px) 0 clamp(26px,4vw,58px) clamp(24px,3.6vw,50px); }
+.hero h1 { font-size: clamp(40px,4.8vw,66px); margin-bottom: 19px; line-height: 1.07; }
+.hero h1 em { color: var(--forest); }
+.heroCopy > p { color: #3d503b; padding-right: 14px; }
+.heroPortrait { align-self: stretch; height: auto; min-height: 400px; background: transparent; border-radius: 0; }
+.heroPortrait > img { position: absolute; inset: 0; }
+.heroPortrait > img, .heroPortrait::after { mask-image: linear-gradient(to right,transparent,black 32%); }
+.heroPortrait figcaption { left: 26%; }
+.primaryCta, .contextButtons button { border-radius: var(--radius-full); }
+.productStrip { border: 0; }
+.gardenLinks { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px; width: min(1184px,100% - 96px); margin: auto; }
+.gardenLinks a { display: flex; align-items: center; gap: 16px; background: var(--sage); color: var(--forest); padding: 21px 25px; border-radius: 18px; font-size: 14px; }
+.gardenLinks a + a { background: #fff2ce; }
+.gardenLinks strong { display: block; font: 600 23px/1.3 var(--font-display); letter-spacing: -.025em; margin-bottom: 3px; }
+.gardenLinks svg:last-child { margin-left: auto; transition: transform .2s; }
+.gardenLinks a:hover svg:last-child { transform: translateX(5px); }
+.stepGrid, .featureGrid { gap: 18px; }
+.step, .feature { padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: white; }
+.step:nth-child(2) { background: #fff6dd; border-color: #f9e7b8; }
+.stepTop span, .feature > svg { color: var(--forest); }
+.intelligence { background: var(--sage); }
+.carePreview, .mission { border-radius: 22px; }
+.mission { background: #fff2ce; }
+.finalCta { background: var(--pine); }
+.finalCta .primaryCta { background: #ffdf8b; }
+@media (max-width:1100px) { .gardenLinks { width: calc(100% - 64px); } }
+@media (max-width:760px) {
+  .hero { padding-inline: 16px; }
+  .heroGrid { grid-template-columns: 1fr; border-radius: 21px; }
+  .heroCopy { padding: 23px 21px 0; }
+  .heroCopy > p { padding: 0; font-size: 16px; }
+  .hero h1 { font-size: clamp(34px,9.4vw,56px); }
+  .heroActions { margin-top: 18px; gap: 5px 16px; }
+  .heroActions :is(a,button) { font-size: 14px; }
+  .heroActions .primaryCta { padding: 11px 17px; min-height: 45px; gap: 8px; }
+  .heroPortrait { min-height: 0; height: clamp(190px,54vw,290px); max-width: none; }
+  .heroPortrait > img, .heroPortrait::after { mask-image: linear-gradient(transparent, black 29%); }
+  .heroPortrait figcaption { left: 21px; bottom: 18px; }
+  .portraitLabel { top: 26%; font-size: 10px; }
+  .gardenLinks { width: calc(100% - 32px); gap: 10px; }
+  .gardenLinks a { padding: 16px; gap: 12px; font-size: 13px; }
+  .gardenLinks strong { font-size: 20px; }
+  .stepGrid, .gardenLinks { grid-template-columns: 1fr; }
+}

@@ -577,3 +577,7 @@
 .metricCard, .tableContainer, .settingsCard { background: white; box-shadow: var(--glass-shadow); border-radius: 24px; }
 .mainContent::before { display: none; }
 .pageTitle { font-weight: 600; }
+
+.sidebar { background: var(--paper); }
+.navItem.active { color: var(--pine); background: #ffe6a4; border-radius: 99px; }
+.logo, .pageTitle { font-family: var(--font-display); color: var(--pine); }

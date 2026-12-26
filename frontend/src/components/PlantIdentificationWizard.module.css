@@ -80,3 +80,10 @@
   .footer { padding: 13px 18px 17px; }
   .primary { flex: 1; }
 }
+
+.wizard { background: var(--paper); color: var(--pine); }
+.header { background: var(--sunlight); }
+.header h2 { font-family: var(--font-display); }
+.brandMark, .slotNumber { background: var(--forest); color: #fff1c6; border-radius: 50%; }
+.primary, .secondary { border-radius: 99px; }
+.primary:not(:disabled) { background: var(--forest); }

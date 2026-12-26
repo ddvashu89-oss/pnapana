@@ -479,3 +479,7 @@
  .attrValue { font-size: 16px; }
  .attrLabel em { font-size: 13px; }
 }
+
+.headerRow { background: var(--sunlight); color: var(--pine); }
+.titleBox h1 { font-family: var(--font-display); }
+.titleBox p { color: #40523c; }

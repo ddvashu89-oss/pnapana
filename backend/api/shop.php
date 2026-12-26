@@ -112,6 +112,11 @@ try {
     $ready = $pdo->query("SHOW TABLES LIKE 'shop_schema'")->fetchColumn() && (int)$pdo->query('SELECT MAX(version) FROM shop_schema')->fetchColumn() === 14;
     if ($public) {
         $out = ['products'=>$ready ? catalog($pdo) : [], 'mock'=>$ready && mockEnabled(),'ready'=>(bool)$ready];
+    } elseif ($action === 'admin.setup') {
+        check(($data['confirm'] ?? null) === 'install-014','Confirm shop setup.');
+        require_once __DIR__.'/../shop/schema.php';
+        installSchema($pdo);
+        $out = ['ready'=>true];
     } else {
         check($ready,'Shop schema 014 must be installed before using this feature.',503);
         if (mockEnabled() && in_array($action,['checkout','orders','admin.orders','pay','retry'],true)) {

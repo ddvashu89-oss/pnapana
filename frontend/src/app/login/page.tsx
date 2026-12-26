@@ -43,8 +43,18 @@ export default function Login() {
       
       if (data.status === 'success') {
         localStorage.setItem('user', JSON.stringify(data.user));
-        const shopReturn = new URLSearchParams(window.location.search).get('return') === 'shop';
-        router.push(shopReturn ? '/shop/?view=cart' : data.user.is_admin ? '/admin' : '/dashboard');
+        const params = new URLSearchParams(window.location.search);
+        const next = params.get('return');
+        if (next === 'manager') {
+          router.push('/garden-manager/');
+        } else if (next === 'shop-ai') {
+          const product = params.get('product');
+          router.push('/shop/?view=ai' + (product ? '&product=' + encodeURIComponent(product) : ''));
+        } else if (next === 'shop') {
+          router.push('/shop/?view=cart');
+        } else {
+          router.push(data.user.is_admin ? '/admin' : '/dashboard');
+        }
       } else {
         setError(data.message || data.error || t('login.genericError'));
       }
@@ -59,7 +69,7 @@ export default function Login() {
   return (
     <div className={styles.container}>
       <div className={styles.photoPanel}>
-        <img src="https://images.unsplash.com/photo-1509223197845-458d87318791?w=1200&q=80" alt="" />
+        <img src="/plants/interior.webp" alt="" />
         <div className={styles.photoQuote}>
           <p>{t('login.quote')}</p>
           <span>{t('login.quoteBrand')}</span>

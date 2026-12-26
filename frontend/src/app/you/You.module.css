@@ -79,3 +79,6 @@
   .menuItem { gap: 9px; padding-inline: 12px; }
   .langOption { padding-inline: 6px; }
 }
+
+.header { background: var(--sunlight); }
+.profileInfo h1 { color: var(--pine); font-family: var(--font-display); }

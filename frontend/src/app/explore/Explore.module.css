@@ -217,3 +217,10 @@
 .featuredContent, .itemOverlay { color: white; }
 .emptyState { background: #f0f5eb; border-color: #cfddc7; }
 @media (max-width: 768px) { .container { padding: 20px; } }
+
+.container { max-width: var(--garden-width); margin-inline: auto; }
+.header { background: url('/landing/first-plant.webp') right 8% bottom / auto 97% no-repeat, var(--sunlight); border-radius: 25px; margin-top: 0; padding: 32px 32% 32px 32px; color: var(--pine); }
+.header h1 { font: 400 clamp(32px,4vw,48px)/1.1 var(--font-display); }
+.searchBar { border-radius: 99px; margin: 0; }
+.catBtn { border-radius: 99px; }
+@media (max-width: 680px) { .header { padding: 22px 18px; background: var(--sunlight); } }

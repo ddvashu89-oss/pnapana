@@ -4,13 +4,8 @@ require __DIR__.'/../db.php';
 require __DIR__.'/orders.php';
 $command = $argv[1] ?? '';
 if ($command === 'migrate') {
-    $exists = $pdo->query("SHOW TABLES LIKE 'shop_schema'")->fetchColumn();
-    if ($exists && (int)$pdo->query('SELECT MAX(version) FROM shop_schema')->fetchColumn() !== 14) {
-        throw new RuntimeException('Unexpected shop schema version.');
-    }
-    foreach (explode(';',file_get_contents(__DIR__.'/../migrations/014_shop.sql')) as $sql) {
-        if (trim($sql) !== '') $pdo->exec($sql);
-    }
+    require_once __DIR__.'/schema.php';
+    Shop\installSchema($pdo);
     echo "Shop schema 14 ready.\n";
 } elseif ($command === 'expire') {
     do {

@@ -1,0 +1,134 @@
+.assistant {
+  padding: clamp(18px, 3vw, 32px);
+  border: 1px solid #dce6d5;
+  border-radius: 23px;
+  background: linear-gradient(120deg, #eaf2e6, #f6f8ee);
+  color: var(--pine);
+}
+.heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+.heading > span {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: var(--forest);
+  color: #ffe7ac;
+}
+.assistant .heading h2 {
+  font: 400 clamp(24px, 3vw, 31px)/1.12 var(--font-display);
+  letter-spacing: -0.04em;
+  color: var(--pine);
+}
+.assistant .heading p,
+.assistant .premium {
+  font-size: 14px;
+  line-height: 1.55;
+  margin-top: 6px;
+  color: var(--text-secondary);
+}
+.assistant .premium {
+  margin-top: 18px;
+}
+.premium a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.examples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.assistant .examples button {
+  background: #fffefa;
+  border: 1px solid #d1dfce;
+  border-radius: 18px;
+  padding: 9px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+}
+.assistant .examples button:hover {
+  background: #fff1cc;
+  border-color: #edcf87;
+}
+.form {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 16px;
+  background: white;
+  border: 1px solid #bccfba;
+  padding: 10px;
+  border-radius: 20px;
+}
+.form:focus-within {
+  outline: 2px solid var(--forest);
+  outline-offset: 2px;
+}
+.assistant .form textarea {
+  padding: 6px 8px;
+  resize: vertical;
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline: 0;
+  background: none;
+  font: 400 16px/1.45 var(--font-sans);
+  color: var(--text-primary);
+}
+.assistant .form button,
+.assistant .answer :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--forest);
+  color: white;
+  padding: 11px 20px;
+  min-height: 44px;
+  white-space: nowrap;
+  border-radius: 30px;
+  font: 700 14px var(--font-sans);
+}
+.assistant .answer {
+  background: var(--paper);
+  padding: 20px;
+  border-radius: 18px;
+  margin-top: 18px;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.answer p {
+  white-space: pre-wrap;
+}
+.assistant .answer :is(a, button) {
+  margin-top: 16px;
+}
+.assistant [role='alert'] {
+  color: #903621;
+  margin-top: 12px;
+}
+@media (max-width: 550px) {
+  .form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .heading {
+    gap: 10px;
+  }
+  .heading > span {
+    width: 34px;
+    height: 34px;
+  }
+  .assistant .form textarea {
+    min-height: 86px;
+  }
+}

@@ -1,4 +1,7 @@
 'use client';
+import Link from 'next/link';
+import GardenAssistant from '@/components/GardenAssistant';
+import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowDownUp,
@@ -18,7 +21,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Sprout,
-  Store as StoreIcon,
+  Package,
   X,
 } from 'lucide-react';
 import {
@@ -48,14 +51,6 @@ const sorting: Record<string, string> = {
 };
 const empty: Basket = { cart: {}, saved: [] };
 const paths = ['cart', 'orders', 'addresses', 'offers'];
-const brand = (
-  <>
-    <svg aria-hidden="true" viewBox="0 0 46 46" fill="#20553c">
-      <path d="M21.9 44C22.9 20 4 32 1.7 10.1c14.4-1.6 22 7 20.3 17Q16.7 21 10 17.2c8.7 6.7 11.4 11.4 12.8 15.3C23 25 28.3 16 36 9.5q-9.6 6.5-12.6 14.2C20.8 8 31 3 44.7 1c-1.3 15.2-6.2 24.3-18 25.4Q23.5 34.2 25.5 44Z" />
-    </svg>
-    Pnapana
-  </>
-);
 function stored(key: string) {
   try {
     return JSON.parse(localStorage.getItem(key) || 'null');
@@ -64,6 +59,8 @@ function stored(key: string) {
   }
 }
 export default function Store() {
+  const { language } = useLanguage();
+  const hi = language === 'hi';
   const [products, setProducts] = useState<Product[]>([]);
   const [ready, setReady] = useState(false);
   const [signed, setSigned] = useState(false);
@@ -143,10 +140,12 @@ export default function Store() {
       const view = params.get('view') || '';
       const cat = params.get('category');
       const product = list.find((p) => p.slug === params.get('product'));
-      if (product) open(product);
-      else if (cat && Object.hasOwn(categories, cat)) browse({ ...defaults, category: cat });
+      if (product) {
+        open(product);
+        if (view === 'ai') show('product-ai');
+      } else if (cat && Object.hasOwn(categories, cat)) browse({ ...defaults, category: cat });
       else if (view === 'saved') browse(defaults, true);
-      else if ([...paths, 'finder'].includes(view)) show(view);
+      else if ([...paths, 'finder', 'ai'].includes(view)) show(view);
     }
     load().catch(() => {
       if (active) setMessage('The store could not load. Please refresh to try again.');
@@ -216,7 +215,7 @@ export default function Store() {
   ].filter(Boolean);
   const cartBadge = <b className="numCart">{count}</b>;
   const savedBadge = !!saved.length && <b className="numSaved">{saved.length}</b>;
-  const giftActive = filter.category === 'gifts';
+
   const related = detail
     ? products.filter((p) => p.slug !== detail.slug && p.category === detail.category).slice(0, 3)
     : [];
@@ -225,42 +224,54 @@ export default function Store() {
       <a className="skip" href="#catalogue">
         Skip to products
       </a>
-      <div className="perks">
-        <button onClick={() => show('info')}>
-          <Leaf />
-          {preview
-            ? 'Store preview · Sample prices'
-            : mock
-              ? 'Test store · Simulated UPI'
-              : 'Garden supplies · Browse the collection'}
-        </button>
-        <span />
-        <button onClick={() => show('orders')}>
-          <ShoppingBag />
-          My orders
-        </button>
-      </div>
-      <header id="head">
-        <div className="wrap head">
-          <button
-            className="brand"
-            onClick={() => location.assign(signed ? '/dashboard/' : '/')}
-            aria-label="Pnapana home"
-          >
-            {brand}
+
+      <div className="wrap">
+        <section className="hero">
+          <div className="hero-art" role="img" aria-label="Garden tools and plant care supplies" />
+          <div className="hero-copy">
+            <h1>
+              {hi ? (
+                <>
+                  बगीचे की <em>दुकान</em>
+                </>
+              ) : (
+                <>
+                  Garden <em>shop</em>
+                </>
+              )}
+            </h1>
+            <p>
+              {hi
+                ? 'घर और बालकनी के लिए खाद, मिट्टी और औज़ार।'
+                : 'Plant food, potting mixes and tools for your space.'}
+            </p>
+            <button className="solid" onClick={() => show('ai')}>
+              <Sparkles size={17} />
+              {hi ? 'AI से पूछें' : 'Ask Garden AI'}
+            </button>
+          </div>
+        </section>
+        <div className="shopContext">
+          <button className="shopMode" onClick={() => show('info')}>
+            <Leaf size={16} />
+            {!ready
+              ? 'Garden supplies'
+              : preview
+                ? 'Sample products · Test UPI'
+                : 'Test checkout · No real payments'}
           </button>
-          <nav className="desktop-nav" aria-label="Store">
-            <button className={!giftActive && !savedOnly ? 'active' : ''} onClick={() => browse()}>
-              Shop
-            </button>
-            <button className={giftActive ? 'active' : ''} onClick={gifts}>
-              Gift sets
-            </button>
+          <div className="shortcuts">
             <button onClick={() => show('finder')}>
-              Care finder
               <Sparkles size={16} />
+              Care finder
             </button>
-          </nav>
+            <button onClick={() => show('orders')}>
+              <Package size={16} />
+              My orders
+            </button>
+          </div>
+        </div>
+        <div className="shopTools">
           <form
             className="search"
             role="search"
@@ -277,7 +288,7 @@ export default function Store() {
               aria-label="Search products"
               list="suggestions"
               autoComplete="off"
-              placeholder="Search products"
+              placeholder={hi ? 'सामान खोजें' : 'Search products'}
               maxLength={90}
               value={query}
               onChange={(e) => {
@@ -296,7 +307,8 @@ export default function Store() {
             <button
               className="plain saved-nav"
               aria-label="Saved items"
-              onClick={() => browse(defaults, true)}
+              aria-pressed={savedOnly}
+              onClick={() => browse(defaults, !savedOnly)}
             >
               <Heart size={25} />
               {savedBadge}
@@ -307,29 +319,6 @@ export default function Store() {
             </button>
           </div>
         </div>
-      </header>
-      <div className="wrap">
-        <section className="hero">
-          <div
-            className="hero-art"
-            role="img"
-            aria-label="Plant food and neem spray on a sunny potting bench"
-          />
-          <div className="hero-copy">
-            <h1>
-              Plant care,
-              <br />
-              <em>made simple.</em>
-            </h1>
-            <p>Garden essentials for indoors and out.</p>
-            <button
-              className="solid"
-              onClick={() => browse({ ...defaults, essential: products.some((p) => p.essential) })}
-            >
-              Shop essentials
-            </button>
-          </div>
-        </section>
         <section id="catalogue" aria-labelledby="heading">
           {message && (
             <div role="alert" className="notice">
@@ -380,7 +369,13 @@ export default function Store() {
                   key={category}
                   aria-pressed={category === filter.category}
                   onClick={() => {
-                    setFilter({ ...filter, category, task: -1 });
+                    setFilter(
+                      category === 'all' ? defaults : { ...filter, category, task: -1, essential: false },
+                    );
+                    if (category === 'all') {
+                      setSavedOnly(false);
+                      search('');
+                    }
                     setLimit(12);
                   }}
                 >
@@ -499,68 +494,65 @@ export default function Store() {
             </div>
           </div>
         )}
-        <section className="gifting">
-          <div className="gift-photo" role="img" aria-label="Botanical gift boxes with satin ribbons" />
-          <div>
-            <div className="eyebrow">
+
+        <aside className="shopLinks" aria-label="More from Pnapana">
+          {products.some((p) => p.category === 'gifts') && (
+            <button onClick={gifts}>
               <Gift size={17} />
-              Pnapana gifting
-            </div>
-            <h2>
-              For the gardener <br />
-              in your life.
-            </h2>
-            <p>Explore gift sets for a sunny windowsill, a balcony or a garden.</p>
-            <button className="solid" onClick={gifts}>
-              Explore gift sets
+              Gift sets
             </button>
-          </div>
-        </section>
-      </div>
-      <footer>
-        <div className="wrap foot">
-          <button className="brand" onClick={() => location.assign('/')}>
-            {brand}
-          </button>
-          <button onClick={() => show('finder')}>Care finder</button>
-          <button onClick={() => show('orders')}>My orders</button>
+          )}
+          <Link href="/care-guide/">
+            <Leaf size={17} />
+            Care guide
+          </Link>
           <button onClick={() => show('info')}>Delivery &amp; gifts</button>
-          <a href="/care-guide/">Care guide</a>
-          <button onClick={() => window.scrollTo(0, 0)}>Back to top</button>
-        </div>
-        <p className="wrap footnote">
-          {preview ? 'Store preview · Sample products and prices. ' : ''}Real orders and payments are
-          disabled.
-        </p>
-      </footer>
-      <nav id="mobile-nav" aria-label="Mobile store">
-        <button className={!giftActive && !savedOnly ? 'active' : ''} onClick={() => browse()}>
-          <StoreIcon />
-          Shop
-        </button>
-        <button onClick={() => show('finder')}>
-          <Sparkles />
-          Care finder
-        </button>
-        <button className={giftActive ? 'active' : ''} onClick={gifts}>
-          <Gift />
-          Gift sets
-        </button>
-        <button className={savedOnly ? 'active' : ''} onClick={() => browse(defaults, true)}>
-          <span>
-            <Heart />
-            {savedBadge}
-          </span>
-          Saved
-        </button>
-        <button onClick={() => show('cart')}>
-          <span>
-            <ShoppingBag />
-            {cartBadge}
-          </span>
-          Cart
-        </button>
-      </nav>
+          <button onClick={() => window.scrollTo(0, 0)}>Back to top ↑</button>
+        </aside>
+      </div>
+      {(panel === 'ai' || panel === 'product-ai') && (
+        <Sheet
+          kind="advice"
+          title={panel === 'product-ai' ? detail?.name || 'Garden AI' : 'Garden AI'}
+          close={() => show(panel === 'product-ai' ? 'details' : '')}
+        >
+          {signed ? (
+            <GardenAssistant
+              product={panel === 'product-ai' ? detail?.name : undefined}
+              available={products.filter((p) => p.packs.some((a) => a.stock > 0)).map((p) => p.category)}
+              onCategory={(category) => browse({ ...defaults, category, available: true })}
+            />
+          ) : (
+            <div className="aiWelcome">
+              <Sparkles size={28} />
+              <h3>Ask about your plants</h3>
+              <p>
+                Sign in to use your saved garden and weather with Garden AI. Personal chat is included with
+                Premium.
+              </p>
+              <Link
+                className="solid"
+                href={
+                  '/login/?return=shop-ai' +
+                  (panel === 'product-ai' && detail ? '&product=' + encodeURIComponent(detail.slug) : '')
+                }
+              >
+                Sign in to Pnapana
+              </Link>
+            </div>
+          )}
+          <div className="choices">
+            <button className="border" onClick={() => show('finder')}>
+              Free care finder
+            </button>
+            {signed && (
+              <Link className="border" href="/garden-manager/">
+                Garden Manager ↗
+              </Link>
+            )}
+          </div>
+        </Sheet>
+      )}
       {['finder', 'filters'].includes(panel) && (
         <Filters
           finder={panel === 'finder'}
@@ -617,6 +609,10 @@ export default function Store() {
                 <span>{pack.label}</span>
               </div>
               <p>{detail.description}</p>
+              <button className="soft" onClick={() => show('product-ai')}>
+                <Sparkles size={17} />
+                Ask AI about this item
+              </button>
               {detail.contents && <p>{detail.contents.split('|').join(' · ')}</p>}
               <div className="choices">
                 {detail.packs.map((a) => (

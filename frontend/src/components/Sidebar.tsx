@@ -2,7 +2,10 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Sprout, HeartPulse, Users, UserRound, Compass } from 'lucide-react';
+import Brand from './Brand';
+import MarketingNav from './MarketingNav';
+import { useShopSession } from '@/lib/hooks/useShopSession';
+import { ShoppingBag, Home, Sprout, HeartPulse, Users, UserRound, Compass } from 'lucide-react';
 import { isAppShellRoute } from '@/lib/routePolicy';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { authFetch } from '@/lib/api';
@@ -10,10 +13,12 @@ import styles from './Sidebar.module.css';
 
 export default function Sidebar() {
   const pathname = usePathname().replace(/\/+$/, '') || '/';
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const shop = pathname === '/shop';
+  const signed = useShopSession();
   const [hash, setHash] = useState('');
   const [rewards, setRewards] = useState({ streak_days: 0, coins: 0 });
-  const inApp = isAppShellRoute(pathname);
+  const inApp = isAppShellRoute(pathname) || (shop && signed);
 
   useEffect(() => {
     document.body.classList.toggle('has-sidebar', inApp);
@@ -38,6 +43,7 @@ export default function Sidebar() {
     return () => window.removeEventListener('pnapana:rewards', refresh);
   }, [inApp]);
 
+  if (shop && !signed) return <div className={styles.guestHeader}><MarketingNav /></div>;
   if (!inApp) return null;
   const gardenActive = pathname === '/plant' || (pathname === '/dashboard' && ['#garden', '#collection'].includes(hash));
   const links = [
@@ -66,10 +72,12 @@ export default function Sidebar() {
     <>
       <header className={styles.topbar}>
         <Link href="/dashboard" className={styles.brand} aria-label="Pnapana home" onNavigate={event => navigateDashboard('/dashboard', () => event.preventDefault())}>
-          <span className={styles.brandMark}><img src="/brand/pnapana-mark.png" alt="" /></span>
-          <span>Pnapana</span>
+          <Brand />
         </Link>
         <div className={styles.headerActions}>
+          <Link href="/shop/" className={styles.shop} aria-current={shop ? 'page' : undefined} aria-label="Garden shop">
+            <ShoppingBag size={18} /><span>{language === 'hi' ? 'दुकान' : 'Shop'}</span>
+          </Link>
           <Link href="/rewards" className={styles.streak} aria-label={`${rewards.streak_days} day watering streak`}><span className={styles.flameEmoji} aria-hidden="true">🔥</span> {rewards.streak_days}</Link>
           <Link href="/rewards" className={styles.coins} aria-label={`${rewards.coins} coins and rewards`}><span className={styles.coinEmblem} aria-hidden="true"><Sprout size={13} strokeWidth={2.2} /></span> {rewards.coins}</Link>
           <Link href="/you" className={`${styles.profile} ${pathname === '/you' ? styles.profileActive : ''}`} aria-label={t('nav.profile')} aria-current={pathname === '/you' ? 'page' : undefined}><UserRound size={23} strokeWidth={1.7} aria-hidden="true" /></Link>

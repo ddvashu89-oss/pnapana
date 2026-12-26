@@ -59,3 +59,43 @@
   .headerActions { gap: 4px; }
   .streak, .coins { min-width: 40px; padding: 6px; }
 }
+
+.guestHeader, .topbar { height: var(--site-header); }
+.topbar {
+  padding-inline: max(4vw, calc((100vw - 1320px)/2));
+  background: var(--paper);
+  backdrop-filter: none;
+  border-color:var(--border-color);
+}
+.shop {
+  display: inline-flex;
+  align-items: center;
+  justify-content:center;
+  gap:7px;
+  padding: 0 16px;
+  min-height:40px;
+  border-radius:99px;
+  font-weight:700;
+  font-size:14px;
+  color:var(--forest);
+  background:var(--sage);
+}
+.shop:hover, .shop[aria-current] { color:white; background:var(--forest); }
+.bottomNav { background:var(--paper); border-color:var(--border-color); }
+.navItem { color:var(--text-secondary); }
+.active { color:var(--forest); }
+.active .icon { color:#fff; background:var(--forest); border-radius:30px; }
+.label { text-transform:none; letter-spacing:0; font-size:1.08em; }
+@media(max-width:540px) {
+  .topbar {padding-inline:12px}
+  .shop { min-width:36px; min-height:36px; padding:0; }
+  .shop span { display:none; }
+  .streak,.coins {min-width:0;padding:6px;gap:3px}
+  .headerActions {gap:5px}
+}
+@media(max-width:360px) {
+  .topbar { padding-inline:7px; }
+  .streak,.coins { font-size:11px; padding:4px; }
+  .headerActions {gap:3px}
+  .profile,.shop {width:32px;min-width:32px;height:32px;min-height:32px}
+}

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ArrowRight, BookOpen, Camera, Check, ChevronDown, CloudSun, Droplets, Flower2, Leaf, MapPin, MessageCircle, ScanLine, Sprout, Sun, Users } from 'lucide-react';
+import { ArrowDown, ShoppingBag, Sparkles, ArrowRight, BookOpen, Camera, Check, ChevronDown, CloudSun, Droplets, Flower2, Leaf, MapPin, MessageCircle, ScanLine, Sprout, Sun, Users } from 'lucide-react';
 import MarketingNav from '@/components/MarketingNav';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import styles from './LandingRefresh.module.css';
@@ -75,6 +75,21 @@ export default function LandingPage() {
           </div>
           <div className={styles.productStrip}><span>{copy('A HOME FOR YOUR WHOLE PLANT JOURNEY', 'पौधे के पूरे सफर के लिए एक जगह')}</span><p><Camera size={17} aria-hidden="true" /> {copy('Identify', 'पहचानें')} <i aria-hidden="true">/</i><Sun size={17} aria-hidden="true" /> {copy('Understand', 'समझें')} <i aria-hidden="true">/</i><Sprout size={17} aria-hidden="true" /> {copy('Care & grow', 'देखभाल और बढ़त')}</p></div>
         </section>
+
+        <nav className={styles.gardenLinks} aria-label={copy('Garden tools', 'बगीचे के साधन')}>
+          <Link href={isLoggedIn ? '/garden-manager/' : '/login/?return=manager'}>
+            <Sparkles aria-hidden="true" />
+            <span><strong>{copy('Garden AI', 'गार्डन AI')}</strong>
+              {copy('Ask about your plants and their care', 'अपने पौधों की देखभाल के बारे में पूछें')}</span>
+            <ArrowRight aria-hidden="true" />
+          </Link>
+          <Link href="/shop/">
+            <ShoppingBag aria-hidden="true" />
+            <span><strong>{copy('Garden shop', 'बगीचे की दुकान')}</strong>
+              {copy('Find plant food, soil and tools', 'खाद, मिट्टी और औज़ार देखें')}</span>
+            <ArrowRight aria-hidden="true" />
+          </Link>
+        </nav>
 
         <section id="how-it-works" className={styles.section} aria-labelledby="steps-title">
           <div className={styles.sectionHeading}><span className={styles.eyebrow}>{copy('01 / FROM SCAN TO ROUTINE', '01 / स्कैन से दिनचर्या तक')}</span><h2 id="steps-title">{copy('A good beginning.\nA better everyday.', 'अच्छी शुरुआत। बेहतर दिनचर्या।')}</h2><p>{copy('You don’t need to know everything about plants. Start by getting to know yours.', 'पौधों के बारे में सब कुछ जानना जरूरी नहीं। शुरुआत अपने पौधे को समझने से करें।')}</p></div>

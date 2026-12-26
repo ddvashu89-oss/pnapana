@@ -43,3 +43,14 @@ test('guest merge is idempotent, drops unpublished SKUs and preserves the larger
   assert.deepEqual({ ...m.cart }, { [sku]: 2 });
   assert.deepEqual(merge(products, m, guest), m);
 });
+
+test('Garden AI supply suggestions resolve to known categories with sample items', () => {
+  const advice = readFileSync('../backend/shop/advice.php', 'utf8');
+  const keys = advice.match(/const ADVICE_CATEGORIES = \[(.*?)\]/)[1].match(/[a-z]+/g);
+  assert.ok(keys.length > 0);
+  for (const category of keys) {
+    assert.ok(Object.hasOwn(categories, category));
+    assert.ok(search({ category, available: true }).length, category);
+    assert.ok(!['all', 'protection', 'remedies'].includes(category));
+  }
+});

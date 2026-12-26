@@ -98,3 +98,9 @@
   .actionChoices { width: 100%; justify-content: flex-end; }
   .primary { width: auto; }
 }
+
+.shell { background: var(--paper); color: var(--pine); }
+.brand, .formPane h1, .identity strong, .careChecklist h2 { font-family: var(--font-display); }
+.identity { background: var(--sunlight); }
+.back, .primary { border-radius: 99px; }
+.primary { background: var(--forest); }
