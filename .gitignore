@@ -14,3 +14,7 @@ db_recovery_backup/
 
 # Customer payment proofs are uploaded at runtime and are private.
 backend/storage/payment_screenshots/
+
+# Runtime files written by the API: shop product photos and the status cache.
+backend/uploads/shop/
+backend/storage/site_status_cache.json

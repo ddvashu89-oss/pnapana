@@ -2,13 +2,15 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowDown, ShoppingBag, Sparkles, ArrowRight, BookOpen, Camera, Check, ChevronDown, CloudSun, Droplets, Flower2, Leaf, MapPin, MessageCircle, ScanLine, Sprout, Sun, Users } from 'lucide-react';
+import { ShoppingBag, Sparkles, ArrowRight, BookOpen, Check, ChevronDown, CloudSun, Droplets, Flower2, Leaf, MapPin, MessageCircle, ScanLine, Sprout, Sun, Users } from 'lucide-react';
 import MarketingNav from '@/components/MarketingNav';
+import ScrollLandingIntro from '@/components/ScrollLandingIntro';
+import ScrollProgress from '@/components/motion/ScrollProgress';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import styles from './LandingRefresh.module.css';
 
 export default function LandingPage() {
-  const { language, setLanguage, t } = useLanguage();
+  const { language, t } = useLanguage();
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [careContext, setCareContext] = useState(0);
   useEffect(() => setIsLoggedIn(Boolean(localStorage.getItem('user'))), []);
@@ -44,37 +46,12 @@ export default function LandingPage() {
   const selected = contexts[careContext];
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-landing>
       <a href="#home-content" className={styles.skipLink}>{copy('Skip to content', 'मुख्य जानकारी पर जाएँ')}</a>
+      <ScrollProgress />
       <MarketingNav labels={{ explore: t('nav.explore'), about: t('nav.about'), careGuide: t('nav.careGuide'), contact: t('nav.contact'), signIn: t('nav.signIn'), getStarted: copy('Get Started', 'शुरू करें'), dashboard: t('nav.dashboard') }} />
       <div id="home-content" tabIndex={-1}>
-        <section className={styles.hero} aria-labelledby="landing-title">
-          <div className={styles.heroTopline}>
-            <span className={styles.eyebrow}><Sprout size={16} aria-hidden="true" /> {copy('A LITTLE KNOWLEDGE. A GREENER HOME.', 'थोड़ी समझ। हरा-भरा घर।')}</span>
-            <div className={styles.languageSwitch} role="group" aria-label="Language / भाषा">
-              <button type="button" aria-pressed={!hi} onClick={() => setLanguage('en')} lang="en">EN</button>
-              <span aria-hidden="true">/</span>
-              <button type="button" aria-pressed={hi} onClick={() => setLanguage('hi')} lang="hi">हिन्दी</button>
-            </div>
-          </div>
-          <div className={styles.heroGrid}>
-            <div className={styles.heroCopy}>
-              <h1 id="landing-title">{hi ? <>अपने पौधे को जानें।<br /><em>साथ बढ़ें।</em></> : <>Know your plant.<br /><em>Grow together.</em></>}</h1>
-              <p>{copy('From “what plant is this?” to “what does it need today?” Scan your plant, find its growing spot and build a care routine informed by your local weather.', '“यह कौन-सा पौधा है?” से “आज इसे क्या चाहिए?” तक। पौधा स्कैन करें, उसकी जगह तय करें और स्थानीय मौसम को ध्यान में रखकर देखभाल की दिनचर्या बनाएँ।')}</p>
-              <div className={styles.heroActions}>
-                <Link href={startHref} className={styles.primaryCta}>{startLabel} <ArrowRight size={19} aria-hidden="true" /></Link>
-                <a href="#how-it-works" className={styles.textLink}>{copy('See how it works', 'देखें कैसे काम करता है')} <ArrowDown size={17} aria-hidden="true" /></a>
-              </div>
-              <p className={styles.heroNote}><Check size={16} aria-hidden="true" /> {copy('Your plant. Your space. A more informed next step.', 'आपका पौधा। आपकी जगह। सोच-समझकर अगला कदम।')}</p>
-            </div>
-            <figure className={styles.heroPortrait}>
-              <img src="/plants/monstera.webp" alt={copy('A Monstera with large, split green leaves', 'बड़ी हरी और कटी हुई पत्तियों वाला मॉन्स्टेरा')} width="720" height="900" fetchPriority="high" />
-              <div className={styles.portraitLabel}><ScanLine size={19} aria-hidden="true" /> {copy('A new leaf starts here', 'एक नई शुरुआत यहाँ से')}</div>
-              <figcaption><div><span>{copy('MEET MONSTERA', 'मिलिए मॉन्स्टेरा से')}</span><strong>Monstera deliciosa</strong></div><Leaf size={30} strokeWidth={1.3} aria-hidden="true" /></figcaption>
-            </figure>
-          </div>
-          <div className={styles.productStrip}><span>{copy('A HOME FOR YOUR WHOLE PLANT JOURNEY', 'पौधे के पूरे सफर के लिए एक जगह')}</span><p><Camera size={17} aria-hidden="true" /> {copy('Identify', 'पहचानें')} <i aria-hidden="true">/</i><Sun size={17} aria-hidden="true" /> {copy('Understand', 'समझें')} <i aria-hidden="true">/</i><Sprout size={17} aria-hidden="true" /> {copy('Care & grow', 'देखभाल और बढ़त')}</p></div>
-        </section>
+        <ScrollLandingIntro startHref={startHref} startLabel={startLabel} />
 
         <nav className={styles.gardenLinks} aria-label={copy('Garden tools', 'बगीचे के साधन')}>
           <Link href={isLoggedIn ? '/garden-manager/' : '/login/?return=manager'}>
@@ -111,6 +88,28 @@ export default function LandingPage() {
         <section className={styles.section} aria-labelledby="features-title">
           <div className={styles.sectionHeading}><span className={styles.eyebrow}>{copy('03 / MORE THAN A PLANT SCANNER', '03 / पौधे की पहचान से आगे')}</span><h2 id="features-title">{copy('For every chapter\nof plant parenthood.', 'पौधों के साथ हर सफर में।')}</h2><p>{copy('The first scan is just the start. Keep the little details that make your garden yours.', 'पहला स्कैन सिर्फ शुरुआत है। अपने बगीचे की छोटी-छोटी बातें एक जगह सहेजें।')}</p></div>
           <div className={styles.featureGrid}>{features.map(({ icon: Icon, title, text }) => <article className={styles.feature} key={title}><Icon size={26} strokeWidth={1.5} aria-hidden="true" /><h3>{title}</h3><p>{text}</p></article>)}</div>
+        </section>
+
+        <section className={`${styles.section} ${styles.shopIntro}`} aria-labelledby="shop-title">
+          <div className={styles.sectionHeading}><span className={styles.eyebrow}>{copy('04 / CARE FIRST, THEN SUPPLIES', '04 / पहले देखभाल, फिर सामान')}</span><h2 id="shop-title">{copy('A garden shop that\nknows your plants.', 'एक दुकान जो आपके\nपौधों को जानती है।')}</h2><p>{copy('Garden AI and Plant Doctor explain what is going on first. When a supply genuinely helps, you can view it and add it to your cart in one tap.', 'गार्डन AI और प्लांट डॉक्टर पहले कारण समझाते हैं। जब कोई सामान सच में मदद करे, तभी उसे देखें और कार्ट में जोड़ें।')}</p></div>
+          <div className={styles.shopGrid}>
+            {[
+              ['fertilisers', copy('Plant food', 'खाद'), Sprout],
+              ['soil', copy('Soil & potting mix', 'मिट्टी'), Leaf],
+              ['tools', copy('Tools', 'औज़ार'), Flower2],
+              ['watering', copy('Watering', 'सिंचाई'), Droplets],
+              ['meters', copy('Meters & sensors', 'मीटर'), Sun],
+              ['kits', copy('Starter kits', 'किट'), ShoppingBag],
+            ].map(([slug, label, Icon]) => {
+              const Glyph = Icon as typeof Leaf;
+              return <Link key={slug as string} href={`/shop/?category=${slug}`} className={styles.shopTile}><Glyph size={24} strokeWidth={1.5} aria-hidden="true" /><span>{label as string}</span><ArrowRight size={16} aria-hidden="true" /></Link>;
+            })}
+          </div>
+          <div className={styles.shopActions}>
+            <Link href="/shop/" className={styles.primaryCta}>{copy('Visit the garden shop', 'दुकान देखें')}<ArrowRight size={19} aria-hidden="true" /></Link>
+            <Link href="/shop/?view=finder" className={styles.textLink}>{copy('Try the free care finder', 'मुफ़्त केयर फ़ाइंडर')} <ArrowRight size={17} aria-hidden="true" /></Link>
+          </div>
+          <p className={styles.exampleNote}>{copy('Supplies only: no live plants or seeds. Checkout currently runs in test mode with no real payments.', 'केवल सामान: जीवित पौधे या बीज नहीं। चेकआउट अभी टेस्ट मोड में है, कोई असली भुगतान नहीं।')}</p>
         </section>
 
         <section className={styles.mission} aria-labelledby="mission-title"><img src="/plants/interior.webp" width="1100" height="820" loading="lazy" alt={copy('Houseplants growing together by a window', 'खिड़की के पास रखे घर के पौधे')} /><div className={styles.missionCopy}><span className={styles.eyebrow}>{copy('WHY PNAPANA EXISTS', 'PNAPANA का उद्देश्य')}</span><h2 id="mission-title">{copy('Less guesswork.\nMore growing.', 'कम अंदाज़े। बेहतर देखभाल।')}</h2><p>{copy('A new leaf is a small thing that can make your whole day. We’re building Pnapana to make those moments easier to nurture—with plant knowledge, local weather and your own observations in one place.', 'एक नई पत्ती आपका पूरा दिन अच्छा बना सकती है। Pnapana ऐसे पलों की देखभाल आसान बनाने के लिए है—पौधों की जानकारी, स्थानीय मौसम और आपकी जाँच एक जगह।')}</p><p>{copy('Whether it’s one pot by the window or a balcony full of green, there’s room to start where you are.', 'खिड़की पर एक गमला हो या हरी-भरी बालकनी, शुरुआत वहीं से करें जहाँ आप हैं।')}</p><Link href="/about" className={styles.textLink}>{copy('Get to know Pnapana', 'Pnapana को जानें')} <ArrowRight size={17} aria-hidden="true" /></Link></div></section>

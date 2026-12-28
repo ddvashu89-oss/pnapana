@@ -2,6 +2,8 @@
 namespace Shop;
 require_once __DIR__.'/catalog.php';
 
+require_once __DIR__.'/payments.php';
+
 function mockEnabled(): bool {
     return in_array(getenv('APP_ENV'),['test','development','staging'],true) && getenv('SHOP_MOCK_UPI') === '1';
 }
@@ -38,9 +40,10 @@ function quote($db, $input, $reserve = false): array {
         check($percent,'Offer unavailable.');
         $discount = intdiv($subtotal * $percent,100);
     }
-    $wrap = $eligible && ($input['wrap'] ?? false) === true ? 7900 : 0;
+    $rules = settings($db);
+    $wrap = $eligible && ($input['wrap'] ?? false) === true ? $rules['wrap_fee'] : 0;
     $note = $wrap || $gift ? field($input['note'] ?? '',640,true) : '';
-    $shipping = $subtotal >= 79900 ? 0 : 6900;
+    $shipping = $subtotal >= $rules['free_from'] ? 0 : $rules['delivery_fee'];
     $total = $subtotal + $shipping + $wrap - $discount;
     $currency = 'INR';
     return compact('lines','subtotal','code','discount','wrap','note','shipping','total','currency');
@@ -61,7 +64,12 @@ function attempt($db, $order) {
     return ['reference'=>$order['reference'],'attempt'=>$attempt,'total'=>$order['total'],'state'=>'pending'];
 }
 
-function adjust($db,$uid,$snapshot,$direction) {
+function adjust($db,$uid,$snapshot,$direction,$test = false) {
+    // Test orders reserve nothing: real stock and coupon allowances stay untouched.
+    if ($test) {
+        audit($db,$uid,'test-order',$direction > 0 ? 'test release' : 'test reserve',0);
+        return;
+    }
     foreach ($snapshot['lines'] as $line) {
         $delta = $direction * $line['qty'];
         $stmt = query($db,'UPDATE shop_variants SET stock=stock+? WHERE sku=? AND stock>=?',[$delta,$line['sku'],max(0,-$delta)]);
@@ -85,10 +93,13 @@ function checkout($db, $uid, $input) {
     $bill = quote($db,$input,true);
     check(hash_equals(hash('sha256',json_encode($bill)), $input['quoteId'] ?? ''),'Your quote changed. Review again.',409);
     $bill['address'] = json_decode($address,true);
-    adjust($db,$uid,$bill,-1);
+    $bill['delivery'] = deliveryEstimate((string)($bill['address']['pin'] ?? ''));
+    $provider = paymentProvider();
+    $test = $provider['test'];
+    adjust($db,$uid,$bill,-1,$test);
     $ref = ref();
-    query($db,"INSERT INTO shop_orders(reference,user_id,request_key,snapshot,total,state,expires) VALUES (?,?,?,?,?,'pending',?)",
-        [$ref,$uid,$key,json_encode($bill),$bill['total'],time()+900]);
+    query($db,"INSERT INTO shop_orders(reference,user_id,request_key,snapshot,total,state,provider,is_test,expires) VALUES (?,?,?,?,?,'pending',?,?,?)",
+        [$ref,$uid,$key,json_encode($bill),$bill['total'],$provider['name'],(int)$test,time()+900]);
     audit($db,$uid,$ref,'created');
     return attempt($db,['reference'=>$ref,'total'=>$bill['total']]);
 }
@@ -101,7 +112,7 @@ function transition($db,$uid,$order,$state,$tracking = '') {
         'shipped'=>['delivered'],'delivered'=>['refund requested'],'refund requested'=>['refunded']];
     check(in_array($state,$allowed[$order['state']] ?? [],true),'Order status changed. Refresh orders.',409);
     if (in_array($state,['cancelled','expired','refunded'],true)) {
-        adjust($db,$uid,json_decode($order['snapshot'],true),1);
+        adjust($db,$uid,json_decode($order['snapshot'],true),1,!empty($order['is_test']));
         query($db,"UPDATE shop_attempts SET state=? WHERE order_ref=? AND state='pending'",[$state,$ref]);
     }
     query($db,'UPDATE shop_orders SET state=?,tracking=? WHERE reference=?',[$state,$tracking ?: $order['tracking'],$ref]);
@@ -122,9 +133,38 @@ function payment($db,$uid,$data) {
     if ($a['state'] !== 'pending') return ['state'=>$a['state']];
     check($order['state']==='pending' && $order['expires'] > time(),'Reservation expired.',409);
     // Only the explicitly enabled sandbox adapter can issue a simulated result.
-    $result = ['success'=>'paid','failure'=>'failed','cancel'=>'cancelled'][$data['scenario'] ?? ''] ?? null;
+    $result = ['success'=>'paid','failure'=>'failed','cancel'=>'cancelled','pending'=>'pending'][$data['scenario'] ?? ''] ?? null;
     check($result,'Invalid test scenario.');
+    // A pending bank response leaves the attempt open until a later simulated result.
+    if ($result === 'pending') return ['state'=>'pending','reference'=>$order['reference'],'attempt'=>$a['attempt'],'total'=>(int)$order['total']];
     query($db,'UPDATE shop_attempts SET state=? WHERE attempt=?',[$result,$a['attempt']]);
     transition($db,$uid,$order,$result);
     return ['state'=>$result];
+}
+
+const RETURN_REASONS = ['damaged','wrong-item','missing-item','not-as-described','no-longer-needed'];
+
+/** A return can be requested once per delivered order within seven days of delivery. */
+function requestReturn($db,$uid,$data) {
+    $order = findOrder($db,$uid,$data['reference'] ?? '');
+    check($order['state'] === 'delivered','Returns open once an order is delivered.');
+    $delivered = query($db,"SELECT MAX(created_at) FROM shop_events WHERE entity=? AND event='delivered'",[$order['reference']])->fetchColumn();
+    check(!$delivered || strtotime($delivered) >= time() - 7 * 86400,'The 7-day return window has closed.');
+    $reason = $data['reason'] ?? '';
+    check(in_array($reason,RETURN_REASONS,true),'Choose a return reason.');
+    query($db,'INSERT INTO shop_returns(order_ref,user_id,reason,details) VALUES (?,?,?,?)',[$order['reference'],$uid,$reason,field($data['details'] ?? '',500,true)]);
+    transition($db,$uid,$order,'refund requested');
+}
+
+/** Admin decision on a return: approval refunds the order, rejection restores it to delivered. */
+function resolveReturn($db,$uid,$data) {
+    $row = query($db,"SELECT * FROM shop_returns WHERE id=? AND state='requested'".lockRows($db),[$data['id'] ?? 0])->fetch();
+    check($row,'Return request unavailable.',404);
+    $approve = ($data['decision'] ?? '') === 'approve';
+    check($approve || ($data['decision'] ?? '') === 'reject','Choose approve or reject.');
+    $order = findOrder($db,$uid,$row['order_ref'],true);
+    if ($approve) transition($db,$uid,$order,'refunded');
+    else query($db,"UPDATE shop_orders SET state='delivered' WHERE reference=? AND state='refund requested'",[$order['reference']]);
+    query($db,'UPDATE shop_returns SET state=? WHERE id=?',[$approve ? 'approved' : 'rejected',$row['id']]);
+    audit($db,$uid,$order['reference'],$approve ? 'return approved' : 'return rejected');
 }

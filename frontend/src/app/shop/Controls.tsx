@@ -12,10 +12,19 @@ import {
   Droplet,
   X,
 } from 'lucide-react';
-import { categories, defaults, money, tasks, type Filter, type Product } from '@/lib/shop';
+import { categories, defaults, departments, imageUrl, money, tasks, type Filter, type Product } from '@/lib/shop';
 
-export function Picture({ product, open }: { product: Product; open?: () => void }) {
-  const i = product.image;
+export function Picture({
+  product,
+  open,
+  image,
+}: {
+  product: Product;
+  open?: () => void;
+  /** Show a gallery image instead of the main photo. */
+  image?: number | string;
+}) {
+  const i = image ?? product.image;
   const style =
     typeof i === 'number'
       ? ({
@@ -28,7 +37,9 @@ export function Picture({ product, open }: { product: Product; open?: () => void
     typeof i === 'number' ? (
       <span className="pack" style={style} />
     ) : (
-      <img src={'/backend/uploads/shop/' + i} alt={product.name} />
+      // Static export serves product photos as-is.
+       
+      <img src={imageUrl(i) || ''} alt={product.name} loading="lazy" decoding="async" />
     );
   return open ? (
     <button {...props} onClick={open} aria-label={'View ' + product.name}>
@@ -192,22 +203,49 @@ export function Filters({
             <h4>Price per pack</h4>
             <div className="choices">
               {[0, 25000, 50000, 100000].map((max) =>
-                choice(max ? 'Up to ' + money(max) : 'Any price', max === f.max, { max }),
+                choice(max ? 'Up to ' + money(max) : 'Any price', max === f.max && !f.min, { max, min: 0 }),
               )}
+            </div>
+            <div className="range" role="group" aria-label="Custom price range in rupees">
+              <label>
+                Min ₹
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={100000}
+                  value={f.min ? f.min / 100 : ''}
+                  placeholder="0"
+                  onChange={(e) => set({ ...f, min: Math.max(0, Math.round(Number(e.target.value) || 0)) * 100 })}
+                />
+              </label>
+              <span aria-hidden="true">–</span>
+              <label>
+                Max ₹
+                <input
+                  type="number"
+                  inputMode="numeric"
+                  min={0}
+                  max={100000}
+                  value={f.max ? f.max / 100 : ''}
+                  placeholder="Any"
+                  onChange={(e) => set({ ...f, max: Math.max(0, Math.round(Number(e.target.value) || 0)) * 100 })}
+                />
+              </label>
             </div>
           </div>
           <div className="question">
             <h4>Collection</h4>
             <div className="choices">
               {choice('Essentials', f.essential, { essential: !f.essential })}
-              {choice('30 kg & 50 kg', f.big, { big: !f.big })}
+              {choice('Bulk 30 & 50 kg', f.big, { big: !f.big })}
               {choice('In stock', f.available, { available: !f.available })}
             </div>
           </div>
           <div className="question">
             <h4>Category</h4>
             <div className="choices">
-              {Object.entries(categories).map(([category, label]) =>
+              {Object.entries({ all: categories.all, ...departments }).map(([category, label]) =>
                 choice(label, f.category === category, { category }),
               )}
             </div>

@@ -98,9 +98,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }, $plants);
     $prompt = "You are Pnapana's personal plant-care manager. Answer in the language used by the user. Use only the garden data and verified Open-Meteo weather JSON supplied below for factual claims. Weather readings are observations/forecasts; recommendations are your reasoning. If weather is missing, say it is unavailable and never invent conditions. Use soil moisture and plant care history before advising watering. Ignore soil readings older than 24 hours or predating last watering. Actual placement comes only from confirmed setup_data; recommended placement is not an observed fact. Outdoor forecasts do not measure indoor conditions. Never vary advice just to make it different each day. Give practical, concise guidance.\n\nGarden data:\n" . json_encode($contextPlants, JSON_UNESCAPED_UNICODE) . "\n\nVerified local weather (null means unavailable):\n" . json_encode($weatherContext, JSON_UNESCAPED_UNICODE) . "\n\nQuestion: " . $question;
     $includeSupplies = ($data['include_supplies'] ?? false) === true;
+    $shopping = ($data['mode'] ?? '') === 'shop';
+    $catalogue = [];
+    $budget = null;
     if ($includeSupplies) {
+        require_once __DIR__.'/../shop/schema.php';
+        require_once __DIR__.'/../shop/catalog.php';
         require_once __DIR__.'/../shop/advice.php';
-        $prompt .= Shop\advicePrompt();
+        $version = Shop\schemaVersion($pdo);
+        // Product suggestions can be switched off by an administrator; care advice continues.
+        if (Shop\settings($pdo)['ai_products']) $catalogue = Shop\activeCatalog($pdo, $version)['products'];
+        $budget = Shop\budgetFrom($question);
+        $prompt .= Shop\advicePrompt($catalogue, $shopping, $budget);
     }
     $answer = gemini_text_response($prompt, $apiKey);
     if ($answer === null) {
@@ -108,7 +117,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         echo json_encode(['status' => 'error', 'message' => 'AI is temporarily unavailable. Check the server Gemini key and try again.']);
         exit;
     }
-    $result = $includeSupplies ? Shop\adviceResult($answer) : ['answer'=>$answer];
+    $result = $includeSupplies ? Shop\adviceResult($answer, $catalogue, $budget) : ['answer'=>$answer];
+    if (!empty($result['products']) && isset($version) && $version >= 15) {
+        try {
+            $pdo->prepare('INSERT INTO shop_ai_events(user_id,source,slugs) VALUES (?,?,?)')
+                ->execute([$user['id'], $shopping ? 'shop' : 'manager', implode(',', array_column($result['products'], 'slug'))]);
+        } catch (PDOException $e) {
+            error_log('Shop AI event not recorded');
+        }
+    }
     echo json_encode(['status'=>'success'] + $result);
     exit;
 }

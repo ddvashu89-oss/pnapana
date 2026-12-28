@@ -1,0 +1,2232 @@
+{
+ "sample": true,
+ "notice": "Sample catalogue with sample prices for testing. Not available for purchase.",
+ "coupons": [
+  {
+   "code": "TESTLEAF10",
+   "percent": 10,
+   "note": "Test coupon · 10% off"
+  },
+  {
+   "code": "TESTGROW15",
+   "percent": 15,
+   "note": "Test coupon · 15% off above ₹999",
+   "min": 99900
+  }
+ ],
+ "products": [
+  {
+   "slug": "everyday-plant-food",
+   "name": "Everyday Plant Food",
+   "space": "both",
+   "category": "fertilisers",
+   "description": "A granular everyday feed for leafy houseplants, balcony containers and garden beds. Choose a smaller pouch for a few pots or stock up for a whole terrace.",
+   "words": "bulk nutrition feed green leaves all purpose universal compost fertiliser khaad खाद",
+   "image": 0,
+   "essential": true,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "everyday-plant-food-0",
+     "label": "500 g",
+     "price": 19900,
+     "stock": 99
+    },
+    {
+     "sku": "everyday-plant-food-1",
+     "label": "30 kg",
+     "price": 449900,
+     "stock": 99
+    },
+    {
+     "sku": "everyday-plant-food-2",
+     "label": "50 kg",
+     "price": 649900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "nutrition",
+    "pale-leaves",
+    "indoor",
+    "balcony",
+    "beginner"
+   ],
+   "pairs": [
+    "organic-vermicompost",
+    "long-spout-watering-can"
+   ],
+   "care": "Feed during active growth only. Skip feeding a plant that is wilting, waterlogged or freshly repotted.",
+   "featured": false
+  },
+  {
+   "slug": "neem-care-spray",
+   "name": "Neem Care Spray",
+   "space": "both",
+   "category": "protection",
+   "description": "A neem-based plant care spray in an amber trigger bottle. The smaller size is easy to store beside your indoor plant tools.",
+   "words": "neem oil natural pest control insect bugs aphids leaves medicine नीम",
+   "image": 1,
+   "essential": true,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "neem-care-spray-0",
+     "label": "250 ml",
+     "price": 24900,
+     "stock": 99
+    },
+    {
+     "sku": "neem-care-spray-1",
+     "label": "500 ml",
+     "price": 39900,
+     "stock": 99
+    },
+    {
+     "sku": "neem-care-spray-2",
+     "label": "1 L",
+     "price": 69900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "pests",
+    "sticky-leaves",
+    "indoor",
+    "balcony"
+   ],
+   "pairs": [
+    "butterfly-sticky-traps",
+    "plant-leaf-wipes"
+   ],
+   "care": "Test on a few leaves first and follow the label. Confirm the pest before spraying.",
+   "featured": false
+  },
+  {
+   "slug": "bypass-pruning-shears",
+   "name": "Bypass Pruning Shears",
+   "space": "both",
+   "category": "tools",
+   "description": "Curved steel blades and a cushioned green grip for trimming stems, tidying balcony pots and shaping shrubs. A locking catch keeps the blades closed in storage.",
+   "words": "pruner cutters scissors secateurs cutting trim equipment tools",
+   "image": 2,
+   "essential": true,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "bypass-pruning-shears-0",
+     "label": "1 pair",
+     "price": 44900,
+     "stock": 5
+    }
+   ],
+   "tags": [
+    "pruning",
+    "yellow-leaves",
+    "balcony",
+    "beginner"
+   ],
+   "pairs": [
+    "suede-garden-gloves",
+    "canvas-tool-caddy"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "potting-soil-mix",
+   "name": "Potting Soil Mix",
+   "space": "both",
+   "category": "soil",
+   "description": "A ready-blended potting medium with coir, compost and mineral particles. A useful starting point for repotting houseplants and refreshing balcony containers.",
+   "words": "soil garden mitti compost repotting substrate pot mix मिट्टी",
+   "image": 3,
+   "essential": true,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "potting-soil-mix-0",
+     "label": "2 kg",
+     "price": 17900,
+     "stock": 99
+    },
+    {
+     "sku": "potting-soil-mix-1",
+     "label": "5 kg",
+     "price": 35900,
+     "stock": 99
+    },
+    {
+     "sku": "potting-soil-mix-2",
+     "label": "10 kg",
+     "price": 59900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "repot",
+    "drainage",
+    "beginner",
+    "indoor",
+    "balcony",
+    "overwatering"
+   ],
+   "pairs": [
+    "horticultural-perlite",
+    "ribbed-clay-planter",
+    "foldable-potting-mat"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "long-spout-watering-can",
+   "name": "Long-Spout Watering Can",
+   "space": "both",
+   "category": "watering",
+   "description": "A warm ochre metal watering can with a long, slim spout that reaches between crowded pots. The rounded handle makes it easy to carry from tap to shelf.",
+   "words": "irrigation water jug equipment metal yellow",
+   "image": 4,
+   "essential": true,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "long-spout-watering-can-0",
+     "label": "1 L",
+     "price": 59900,
+     "stock": 99
+    },
+    {
+     "sku": "long-spout-watering-can-1",
+     "label": "2 L",
+     "price": 84900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "watering",
+    "dry-soil",
+    "indoor",
+    "beginner"
+   ],
+   "pairs": [
+    "soil-moisture-meter",
+    "ribbed-glass-mister"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "the-starter-gift-box",
+   "name": "Beginner Gardening Kit",
+   "space": "both",
+   "category": "kits",
+   "description": "A first set of gardening staples for a new home garden, packed in a botanical box. A practical starting point before you buy individual tools.",
+   "words": "kit bundle housewarming gift hamper birthday beginner",
+   "image": 5,
+   "essential": true,
+   "contents": "Everyday Plant Food 500 g|Oak Hand Trowel|Suede Garden Gloves",
+   "packs": [
+    {
+     "sku": "the-starter-gift-box-0",
+     "label": "3 pieces",
+     "price": 89900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "beginner",
+    "balcony",
+    "budget"
+   ],
+   "pairs": [
+    "soil-moisture-meter"
+   ],
+   "care": "",
+   "featured": true
+  },
+  {
+   "slug": "liquid-seaweed-feed",
+   "name": "Liquid Seaweed Feed",
+   "space": "both",
+   "category": "fertilisers",
+   "description": "A compact bottle of seaweed-based liquid feed. The screw cap keeps the concentrate easy to store between plant-care days.",
+   "words": "kelp fertilizer liquid nutrition plant tonic food",
+   "image": 6,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "liquid-seaweed-feed-0",
+     "label": "100 ml",
+     "price": 18900,
+     "stock": 99
+    },
+    {
+     "sku": "liquid-seaweed-feed-1",
+     "label": "250 ml",
+     "price": 34900,
+     "stock": 99
+    },
+    {
+     "sku": "liquid-seaweed-feed-2",
+     "label": "500 ml",
+     "price": 59900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "nutrition",
+    "pale-leaves",
+    "indoor",
+    "balcony",
+    "monsoon"
+   ],
+   "pairs": [
+    "ribbed-glass-mister"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "oak-hand-trowel",
+   "name": "Oak Hand Trowel",
+   "space": "both",
+   "category": "tools",
+   "description": "A stainless steel scoop with a rounded oak handle and hanging loop. Its narrow profile fits between stems and inside small pots.",
+   "words": "shovel digging gardening hand tools soil repotting",
+   "image": 7,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "oak-hand-trowel-0",
+     "label": "1 piece",
+     "price": 29900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "repot",
+    "beginner",
+    "balcony"
+   ],
+   "pairs": [
+    "three-tine-hand-fork",
+    "potting-soil-mix"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "ribbed-clay-planter",
+   "name": "Ribbed Clay Planter",
+   "space": "both",
+   "category": "planters",
+   "description": "A ribbed terracotta pot with a drainage hole and matching saucer. The selected size is the diameter across the rim.",
+   "words": "terracotta pot earthen clay planter saucer container gamala गमला",
+   "image": 8,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "ribbed-clay-planter-0",
+     "label": "12 cm",
+     "price": 34900,
+     "stock": 99
+    },
+    {
+     "sku": "ribbed-clay-planter-1",
+     "label": "16 cm",
+     "price": 49900,
+     "stock": 99
+    },
+    {
+     "sku": "ribbed-clay-planter-2",
+     "label": "20 cm",
+     "price": 74900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "repot",
+    "drainage",
+    "overwatering",
+    "indoor",
+    "succulent"
+   ],
+   "pairs": [
+    "potting-soil-mix",
+    "pot-saucer-trays"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "organic-vermicompost",
+   "name": "Organic Vermicompost",
+   "space": "both",
+   "category": "fertilisers",
+   "description": "Worm compost for containers and garden beds. Choose a small pouch for home use or a 30 or 50 kg sack for a community garden or nursery.",
+   "words": "bulk compost khaad manure worm soil food fertiliser fertilizer खाद",
+   "image": 9,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "organic-vermicompost-0",
+     "label": "1 kg",
+     "price": 14900,
+     "stock": 99
+    },
+    {
+     "sku": "organic-vermicompost-1",
+     "label": "30 kg",
+     "price": 129900,
+     "stock": 99
+    },
+    {
+     "sku": "organic-vermicompost-2",
+     "label": "50 kg",
+     "price": 199900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "nutrition",
+    "pale-leaves",
+    "repot",
+    "vegetables",
+    "balcony",
+    "beginner"
+   ],
+   "pairs": [
+    "potting-soil-mix",
+    "everyday-plant-food"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "ribbed-glass-mister",
+   "name": "Ribbed Glass Mister",
+   "space": "indoor",
+   "category": "watering",
+   "description": "A ribbed green glass bottle with a brass pump and a fine mist nozzle. Sized to sit on a windowsill or a small potting bench.",
+   "words": "sprayer mister water spray humidity equipment vintage",
+   "image": 10,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "ribbed-glass-mister-0",
+     "label": "250 ml",
+     "price": 39900,
+     "stock": 3
+    }
+   ],
+   "tags": [
+    "humidity",
+    "dry-air",
+    "indoor",
+    "winter",
+    "summer"
+   ],
+   "pairs": [
+    "thermo-hygrometer",
+    "plant-leaf-wipes"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "suede-garden-gloves",
+   "name": "Suede Garden Gloves",
+   "space": "outdoor",
+   "category": "tools",
+   "description": "A pair of tan suede gardening gloves with sturdy canvas cuffs. Designed for handling pots, garden tools and bags of soil.",
+   "words": "safety hand gear outdoor equipment gloves",
+   "image": 11,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "suede-garden-gloves-0",
+     "label": "Small",
+     "price": 34900,
+     "stock": 99
+    },
+    {
+     "sku": "suede-garden-gloves-1",
+     "label": "Medium",
+     "price": 34900,
+     "stock": 99
+    },
+    {
+     "sku": "suede-garden-gloves-2",
+     "label": "Large",
+     "price": 34900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "repot",
+    "pruning",
+    "balcony",
+    "beginner"
+   ],
+   "pairs": [
+    "bypass-pruning-shears"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "bloom-flower-food",
+   "name": "Bloom Flower Food",
+   "space": "both",
+   "category": "fertilisers",
+   "description": "A granular feed for flowering plants, from windowsill blooms to larger patio containers. Sold in a resealable pouch.",
+   "words": "flowering fertiliser fertilizer blossom nutrition bloom food",
+   "image": 12,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "bloom-flower-food-0",
+     "label": "250 g",
+     "price": 17900,
+     "stock": 99
+    },
+    {
+     "sku": "bloom-flower-food-1",
+     "label": "500 g",
+     "price": 29900,
+     "stock": 99
+    },
+    {
+     "sku": "bloom-flower-food-2",
+     "label": "1 kg",
+     "price": 49900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "flowering",
+    "nutrition",
+    "balcony"
+   ],
+   "pairs": [
+    "liquid-seaweed-feed"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "cocopeat-brick",
+   "name": "Cocopeat Brick",
+   "space": "both",
+   "category": "soil",
+   "description": "Compressed coconut fibre in an easy-to-store brick. A compact option for gardeners mixing their own potting medium.",
+   "words": "coco coir peat soil fibre potting mix substrate repot",
+   "image": 13,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "cocopeat-brick-0",
+     "label": "650 g",
+     "price": 12900,
+     "stock": 99
+    },
+    {
+     "sku": "cocopeat-brick-1",
+     "label": "5 kg",
+     "price": 49900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "repot",
+    "dry-soil",
+    "summer",
+    "budget"
+   ],
+   "pairs": [
+    "horticultural-perlite",
+    "organic-vermicompost"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "leaf-cleansing-mist",
+   "name": "Leaf Cleansing Mist",
+   "space": "indoor",
+   "category": "protection",
+   "description": "A fine mist for routine leaf cleaning on suitable indoor foliage. The slim pump bottle fits into a small care kit.",
+   "words": "clean dust shine foliage leaf spray treatment medicine care",
+   "image": 14,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "leaf-cleansing-mist-0",
+     "label": "100 ml",
+     "price": 16900,
+     "stock": 99
+    },
+    {
+     "sku": "leaf-cleansing-mist-1",
+     "label": "250 ml",
+     "price": 29900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "dusty-leaves",
+    "indoor",
+    "low-light"
+   ],
+   "pairs": [
+    "plant-leaf-wipes"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "three-tine-hand-fork",
+   "name": "Three-Tine Hand Fork",
+   "space": "outdoor",
+   "category": "tools",
+   "description": "A small steel fork for loosening soil in pots and working around established plants. The rounded wooden handle has a loop for hanging.",
+   "words": "soil hand tools digging cultivating rake equipment",
+   "image": 15,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "three-tine-hand-fork-0",
+     "label": "1 piece",
+     "price": 32900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "repot",
+    "compacted-soil",
+    "balcony"
+   ],
+   "pairs": [
+    "oak-hand-trowel"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "the-windowsill-gift-box",
+   "name": "Indoor Plant-Care Kit",
+   "space": "indoor",
+   "category": "kits",
+   "description": "A compact kit for an indoor collection. Pairs a glass mister with leaf wipes and fine snips in a lavender box.",
+   "words": "kit bundle gift hamper home present ribbon birthday",
+   "image": 16,
+   "essential": false,
+   "contents": "Ribbed Glass Mister 250 ml|Plant Leaf Wipes, 20 count|Precision Garden Snips",
+   "packs": [
+    {
+     "sku": "the-windowsill-gift-box-0",
+     "label": "3 pieces",
+     "price": 99900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "indoor",
+    "beginner",
+    "dusty-leaves",
+    "humidity"
+   ],
+   "pairs": [
+    "soil-moisture-meter"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "butterfly-sticky-traps",
+   "name": "Butterfly Sticky Traps",
+   "space": "both",
+   "category": "protection",
+   "description": "Bright yellow butterfly-shaped sticky cards with narrow stakes for placing beside pots. A way to monitor small flying insects around a plant collection.",
+   "words": "gnats pest fly yellow sticky traps bugs insect control remedy",
+   "image": 17,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "butterfly-sticky-traps-0",
+     "label": "6 pack",
+     "price": 12900,
+     "stock": 99
+    },
+    {
+     "sku": "butterfly-sticky-traps-1",
+     "label": "12 pack",
+     "price": 22900,
+     "stock": 99
+    },
+    {
+     "sku": "butterfly-sticky-traps-2",
+     "label": "24 pack",
+     "price": 39900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "pests",
+    "fungus-gnats",
+    "indoor",
+    "monsoon",
+    "budget"
+   ],
+   "pairs": [
+    "neem-care-spray"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "soil-moisture-meter",
+   "name": "Soil Moisture Meter",
+   "space": "both",
+   "category": "meters",
+   "description": "A single-probe analogue meter with a simple dial for checking the moisture in individual pots. No charging cable or app required.",
+   "words": "meter water sensor tester irrigation indicator equipment",
+   "image": 18,
+   "essential": true,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "soil-moisture-meter-0",
+     "label": "1 piece",
+     "price": 49900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "monitoring",
+    "overwatering",
+    "dry-soil",
+    "yellow-leaves",
+    "beginner",
+    "indoor"
+   ],
+   "pairs": [
+    "long-spout-watering-can"
+   ],
+   "care": "Push the probe to root depth and wipe it dry after each reading. Readings are a guide; check the soil with a finger too.",
+   "featured": true
+  },
+  {
+   "slug": "clay-watering-spikes",
+   "name": "Clay Watering Spikes",
+   "space": "both",
+   "category": "watering",
+   "description": "Tapered terracotta spikes for pairing with a water reservoir. A compact choice for setting up a watering routine while away.",
+   "words": "vacation slow drip water irrigation travel self watering",
+   "image": 19,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "clay-watering-spikes-0",
+     "label": "2 pack",
+     "price": 24900,
+     "stock": 99
+    },
+    {
+     "sku": "clay-watering-spikes-1",
+     "label": "4 pack",
+     "price": 44900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "watering",
+    "vacation",
+    "dry-soil",
+    "summer"
+   ],
+   "pairs": [
+    "self-watering-wicks"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "horticultural-perlite",
+   "name": "Horticultural Perlite",
+   "space": "both",
+   "category": "soil",
+   "description": "Lightweight mineral granules for blending with potting soil. Supplied in a resealable pouch for small or large mixing jobs.",
+   "words": "soil drainage aeration cactus succulent potting amendment",
+   "image": 20,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "horticultural-perlite-0",
+     "label": "500 g",
+     "price": 19900,
+     "stock": 99
+    },
+    {
+     "sku": "horticultural-perlite-1",
+     "label": "1 kg",
+     "price": 32900,
+     "stock": 99
+    },
+    {
+     "sku": "horticultural-perlite-2",
+     "label": "3 kg",
+     "price": 79900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "drainage",
+    "overwatering",
+    "repot",
+    "succulent"
+   ],
+   "pairs": [
+    "potting-soil-mix"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "coir-climbing-poles",
+   "name": "Coir Moss Poles",
+   "space": "both",
+   "category": "planters",
+   "description": "A pair of coconut fibre poles with jute binding and a wooden stake. Give climbing stems a vertical support in taller pots.",
+   "words": "moss stake trellis climbing pothos money plant support",
+   "image": 21,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "coir-climbing-poles-0",
+     "label": "45 cm",
+     "price": 24900,
+     "stock": 99
+    },
+    {
+     "sku": "coir-climbing-poles-1",
+     "label": "75 cm",
+     "price": 34900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "climbers",
+    "indoor",
+    "support"
+   ],
+   "pairs": [
+    "bamboo-stakes"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "macram-hanging-pot",
+   "name": "Macramé Hanging Planter",
+   "space": "indoor",
+   "category": "planters",
+   "description": "A warm white ceramic pot in a knotted cotton hanger. The set includes the cord cradle and planter, ready for a favourite bright corner.",
+   "words": "basket hanging planter pot indoor decor macrame",
+   "image": 22,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "macram-hanging-pot-0",
+     "label": "12 cm",
+     "price": 54900,
+     "stock": 99
+    },
+    {
+     "sku": "macram-hanging-pot-1",
+     "label": "16 cm",
+     "price": 69900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "indoor",
+    "decor",
+    "low-light"
+   ],
+   "pairs": [],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "insect-care-soap",
+   "name": "Insect Care Soap",
+   "space": "both",
+   "category": "protection",
+   "description": "A bottled plant wash for a pest-care routine. Check the product label for the specific plant, pest and setting before use.",
+   "words": "pest insect aphids mealybugs remedy treatment plant medicine spray",
+   "image": 23,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "insect-care-soap-0",
+     "label": "250 ml",
+     "price": 27900,
+     "stock": 99
+    },
+    {
+     "sku": "insect-care-soap-1",
+     "label": "500 ml",
+     "price": 44900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "pests",
+    "sticky-leaves",
+    "balcony"
+   ],
+   "pairs": [
+    "neem-care-spray"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "rose-plant-food",
+   "name": "Rose Plant Food",
+   "space": "outdoor",
+   "category": "fertilisers",
+   "description": "A granular rose feed for outdoor containers and beds. Available in a small pouch or a larger pack for a collection of roses.",
+   "words": "rose flowering fertiliser fertilizer food gulab nutrition",
+   "image": 24,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "rose-plant-food-0",
+     "label": "500 g",
+     "price": 24900,
+     "stock": 99
+    },
+    {
+     "sku": "rose-plant-food-1",
+     "label": "1 kg",
+     "price": 39900,
+     "stock": 99
+    },
+    {
+     "sku": "rose-plant-food-2",
+     "label": "5 kg",
+     "price": 159900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "flowering",
+    "roses",
+    "nutrition"
+   ],
+   "pairs": [
+    "bypass-pruning-shears"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "precision-garden-snips",
+   "name": "Precision Garden Snips",
+   "space": "both",
+   "category": "tools",
+   "description": "A fine-point pair of snips for light trimming, flower stems and tight spaces. Bright red handles are easy to spot on the bench.",
+   "words": "pruning trimming scissors small cutting secateurs equipment",
+   "image": 25,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "precision-garden-snips-0",
+     "label": "1 pair",
+     "price": 28900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "pruning",
+    "yellow-leaves",
+    "indoor"
+   ],
+   "pairs": [
+    "plant-leaf-wipes"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "self-watering-planter",
+   "name": "Self-Watering Planter",
+   "space": "both",
+   "category": "planters",
+   "description": "A two-part sage planter with a translucent reservoir and a water level indicator. The inner pot lifts out for cleaning.",
+   "words": "self watering water pot vacation reservoir planter irrigation",
+   "image": 26,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "self-watering-planter-0",
+     "label": "14 cm",
+     "price": 54900,
+     "stock": 99
+    },
+    {
+     "sku": "self-watering-planter-1",
+     "label": "18 cm",
+     "price": 79900,
+     "stock": 99
+    },
+    {
+     "sku": "self-watering-planter-2",
+     "label": "24 cm",
+     "price": 114900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "watering",
+    "vacation",
+    "indoor",
+    "dry-soil"
+   ],
+   "pairs": [
+    "potting-soil-mix"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "foldable-potting-mat",
+   "name": "Foldable Potting Mat",
+   "space": "both",
+   "category": "tools",
+   "description": "A wipe-clean mat with snap-up corners that form a shallow tray. Fold it flat after repotting to tuck it away behind a shelf.",
+   "words": "soil tray bench indoor equipment tools mat repotting",
+   "image": 27,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "foldable-potting-mat-0",
+     "label": "60 cm",
+     "price": 39900,
+     "stock": 99
+    },
+    {
+     "sku": "foldable-potting-mat-1",
+     "label": "90 cm",
+     "price": 59900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "repot",
+    "indoor",
+    "beginner"
+   ],
+   "pairs": [
+    "potting-soil-mix",
+    "oak-hand-trowel"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "plant-leaf-wipes",
+   "name": "Plant Leaf Wipes",
+   "space": "indoor",
+   "category": "protection",
+   "description": "Pre-moistened wipes for clearing dust from suitable smooth leaves. The lidded tub stores easily beside an indoor collection.",
+   "words": "cleaning leaf dust foliage care shine treatment",
+   "image": 28,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "plant-leaf-wipes-0",
+     "label": "20 wipes",
+     "price": 14900,
+     "stock": 99
+    },
+    {
+     "sku": "plant-leaf-wipes-1",
+     "label": "40 wipes",
+     "price": 24900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "dusty-leaves",
+    "indoor",
+    "low-light"
+   ],
+   "pairs": [
+    "leaf-cleansing-mist"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "orchid-liquid-food",
+   "name": "Orchid Liquid Food",
+   "space": "indoor",
+   "category": "fertilisers",
+   "description": "A liquid feed in a small screw-top bottle, designed for a collection of indoor orchids. The two sizes suit a single shelf or a larger display.",
+   "words": "orchid flowering nutrition liquid feed fertilizer",
+   "image": 29,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "orchid-liquid-food-0",
+     "label": "100 ml",
+     "price": 21900,
+     "stock": 99
+    },
+    {
+     "sku": "orchid-liquid-food-1",
+     "label": "250 ml",
+     "price": 39900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "orchid",
+    "nutrition",
+    "indoor",
+    "flowering"
+   ],
+   "pairs": [
+    "pine-bark-chips"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "balcony-drip-kit",
+   "name": "Balcony Drip Kit",
+   "space": "outdoor",
+   "category": "watering",
+   "description": "A set of flexible tubing, connectors and drip heads for linking balcony pots to a water source. Choose the set by the number of pots you have.",
+   "words": "irrigation water hose equipment drip sprinkler travel holiday",
+   "image": 30,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "balcony-drip-kit-0",
+     "label": "6 pots",
+     "price": 64900,
+     "stock": 99
+    },
+    {
+     "sku": "balcony-drip-kit-1",
+     "label": "12 pots",
+     "price": 99900,
+     "stock": 99
+    },
+    {
+     "sku": "balcony-drip-kit-2",
+     "label": "24 pots",
+     "price": 159900,
+     "stock": 0
+    }
+   ],
+   "tags": [
+    "watering",
+    "vacation",
+    "balcony",
+    "summer"
+   ],
+   "pairs": [
+    "garden-shade-net"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "fungus-care-spray",
+   "name": "Fungus Care Spray",
+   "space": "outdoor",
+   "category": "protection",
+   "description": "A garden spray for a plant disease-care kit. Match the condition and the plant to the approved label before choosing a treatment.",
+   "words": "fungal plant disease treatment fungicide medicine remedy mildew fungus",
+   "image": 31,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "fungus-care-spray-0",
+     "label": "250 ml",
+     "price": 29900,
+     "stock": 99
+    },
+    {
+     "sku": "fungus-care-spray-1",
+     "label": "500 ml",
+     "price": 49900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "fungus",
+    "leaf-spots",
+    "balcony"
+   ],
+   "pairs": [
+    "bypass-pruning-shears"
+   ],
+   "care": "Use only after a disease is confirmed. Remove badly affected leaves first and follow the label.",
+   "featured": false
+  },
+  {
+   "slug": "pine-bark-chips",
+   "name": "Orchid Bark Chips",
+   "space": "both",
+   "category": "soil",
+   "description": "Chunky pieces of pine bark for textured potting mixes or a decorative surface layer in large containers.",
+   "words": "mulch chips orchid soil repotting potting mix bark",
+   "image": 32,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "pine-bark-chips-0",
+     "label": "1 kg",
+     "price": 21900,
+     "stock": 99
+    },
+    {
+     "sku": "pine-bark-chips-1",
+     "label": "3 kg",
+     "price": 49900,
+     "stock": 99
+    },
+    {
+     "sku": "pine-bark-chips-2",
+     "label": "5 kg",
+     "price": 74900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "orchid",
+    "drainage",
+    "repot"
+   ],
+   "pairs": [
+    "orchid-liquid-food"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "canvas-tool-caddy",
+   "name": "Canvas Tool Caddy",
+   "space": "outdoor",
+   "category": "tools",
+   "description": "A sturdy olive canvas tote with two carry handles and easy-access outside pockets. Sold empty so you can build your own kit.",
+   "words": "storage bag basket organizer gardening equipment gear",
+   "image": 33,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "canvas-tool-caddy-0",
+     "label": "1 bag",
+     "price": 79900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "storage",
+    "balcony"
+   ],
+   "pairs": [
+    "bypass-pruning-shears"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "garden-work-apron",
+   "name": "Garden Work Apron",
+   "space": "outdoor",
+   "category": "tools",
+   "description": "A warm tan apron with an adjustable neck strap and a large front pocket. Keep small tools within reach when working at the potting bench.",
+   "words": "gear equipment clothing apron gardening outdoor",
+   "image": 34,
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "garden-work-apron-0",
+     "label": "One size",
+     "price": 69900,
+     "stock": 99
+    }
+   ],
+   "tags": [
+    "repot",
+    "balcony"
+   ],
+   "pairs": [
+    "canvas-tool-caddy"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "the-gardener-s-gift-box",
+   "name": "Balcony Gardening Kit",
+   "space": "outdoor",
+   "category": "kits",
+   "description": "A sturdy set for weekend balcony and terrace gardening, packed in a botanical box.",
+   "words": "kit hamper gift birthday premium bundle tools gardener present",
+   "image": 35,
+   "essential": false,
+   "contents": "Bypass Pruning Shears|Oak Hand Trowel|Three-Tine Hand Fork|Garden Work Apron",
+   "packs": [
+    {
+     "sku": "the-gardener-s-gift-box-0",
+     "label": "4 pieces",
+     "price": 149900,
+     "stock": 4
+    }
+   ],
+   "tags": [
+    "balcony",
+    "pruning",
+    "repot"
+   ],
+   "pairs": [
+    "balcony-drip-kit"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "npk-19-19-19",
+   "name": "NPK 19:19:19 Water-Soluble Feed",
+   "space": "both",
+   "category": "fertilisers",
+   "description": "A balanced water-soluble fertiliser for foliage and flowering plants in active growth. Dissolve at the label rate and water into moist soil.",
+   "words": "npk fertiliser balanced water soluble khad यूरिया",
+   "image": "products/npk-19-19-19.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "npk-19-19-19-0",
+     "label": "250 g",
+     "price": 19900,
+     "stock": 40
+    },
+    {
+     "sku": "npk-19-19-19-1",
+     "label": "500 g",
+     "price": 32900,
+     "stock": 25
+    }
+   ],
+   "tags": [
+    "nutrition",
+    "pale-leaves",
+    "vegetables",
+    "flowering"
+   ],
+   "pairs": [
+    "soil-moisture-meter"
+   ],
+   "care": "Dissolve fully and apply to moist soil. More feed is not better; follow the label rate.",
+   "featured": false
+  },
+  {
+   "slug": "bone-meal",
+   "name": "Steamed Bone Meal",
+   "space": "outdoor",
+   "category": "fertilisers",
+   "description": "A slow-release, phosphorus-rich organic soil amendment for flowering and fruiting containers. Mix into the top layer of soil.",
+   "words": "bone meal phosphorus organic flowering haddi khad",
+   "image": "products/bone-meal.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "bone-meal-0",
+     "label": "500 g",
+     "price": 17900,
+     "stock": 30
+    },
+    {
+     "sku": "bone-meal-1",
+     "label": "1 kg",
+     "price": 29900,
+     "stock": 4
+    }
+   ],
+   "tags": [
+    "nutrition",
+    "flowering",
+    "vegetables",
+    "roses"
+   ],
+   "pairs": [
+    "organic-vermicompost"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "neem-cake",
+   "name": "Neem Cake Powder",
+   "space": "both",
+   "category": "fertilisers",
+   "description": "De-oiled neem seed cake for mixing into potting soil as an organic amendment. Has a strong natural smell.",
+   "words": "neem khali cake organic manure नीम खली",
+   "image": "products/neem-cake.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "neem-cake-0",
+     "label": "500 g",
+     "price": 14900,
+     "stock": 50
+    },
+    {
+     "sku": "neem-cake-1",
+     "label": "1 kg",
+     "price": 24900,
+     "stock": 35
+    }
+   ],
+   "tags": [
+    "nutrition",
+    "repot",
+    "balcony",
+    "monsoon"
+   ],
+   "pairs": [
+    "organic-vermicompost"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "mustard-cake",
+   "name": "Mustard Cake Fertiliser",
+   "space": "outdoor",
+   "category": "fertilisers",
+   "description": "Traditional mustard seed cake for outdoor containers and beds. Usually soaked and diluted before use; follow the pack directions.",
+   "words": "sarson khali mustard cake organic सरसों खली",
+   "image": "products/mustard-cake.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "mustard-cake-0",
+     "label": "500 g",
+     "price": 13900,
+     "stock": 40
+    },
+    {
+     "sku": "mustard-cake-1",
+     "label": "1 kg",
+     "price": 22900,
+     "stock": 0
+    }
+   ],
+   "tags": [
+    "nutrition",
+    "flowering",
+    "balcony"
+   ],
+   "pairs": [
+    "bone-meal"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "micronutrient-mix",
+   "name": "Plant Micronutrient Mix",
+   "space": "both",
+   "category": "fertilisers",
+   "description": "A liquid micronutrient concentrate for containers. Useful only when a deficiency is likely; it does not replace regular feeding.",
+   "words": "micronutrients iron zinc magnesium chelated deficiency",
+   "image": "products/micronutrient-mix.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "micronutrient-mix-0",
+     "label": "100 ml",
+     "price": 22900,
+     "stock": 20
+    },
+    {
+     "sku": "micronutrient-mix-1",
+     "label": "250 ml",
+     "price": 41900,
+     "stock": 12
+    }
+   ],
+   "tags": [
+    "nutrition",
+    "pale-leaves"
+   ],
+   "pairs": [
+    "liquid-seaweed-feed"
+   ],
+   "care": "Use at the label dilution. Yellowing has many causes; rule out watering problems first.",
+   "featured": false
+  },
+  {
+   "slug": "indoor-plant-feed",
+   "name": "Indoor Plant Liquid Feed",
+   "space": "indoor",
+   "category": "fertilisers",
+   "description": "A gentle liquid feed for houseplants. Add to your watering can at the label rate during the growing season.",
+   "words": "indoor houseplant liquid fertiliser feed money plant snake plant",
+   "image": "products/indoor-plant-feed.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "indoor-plant-feed-0",
+     "label": "100 ml",
+     "price": 18900,
+     "stock": 30
+    },
+    {
+     "sku": "indoor-plant-feed-1",
+     "label": "250 ml",
+     "price": 32900,
+     "stock": 30
+    }
+   ],
+   "tags": [
+    "nutrition",
+    "indoor",
+    "pale-leaves",
+    "low-light"
+   ],
+   "pairs": [
+    "long-spout-watering-can"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "vermiculite",
+   "name": "Horticultural Vermiculite",
+   "space": "both",
+   "category": "soil",
+   "description": "Lightweight mineral flakes that hold moisture and air in seed-free potting blends. Mix with potting soil for moisture-loving plants.",
+   "words": "vermiculite potting mix additive moisture",
+   "image": "products/vermiculite.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "vermiculite-0",
+     "label": "500 g",
+     "price": 18900,
+     "stock": 25
+    },
+    {
+     "sku": "vermiculite-1",
+     "label": "1 kg",
+     "price": 29900,
+     "stock": 15
+    }
+   ],
+   "tags": [
+    "repot",
+    "dry-soil"
+   ],
+   "pairs": [
+    "potting-soil-mix"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "garden-compost",
+   "name": "Garden Compost",
+   "space": "outdoor",
+   "category": "soil",
+   "description": "Screened compost for refreshing the top layer of containers and preparing balcony beds.",
+   "words": "compost organic matter soil conditioner khad",
+   "image": "products/garden-compost.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "garden-compost-0",
+     "label": "5 kg",
+     "price": 29900,
+     "stock": 30
+    },
+    {
+     "sku": "garden-compost-1",
+     "label": "10 kg",
+     "price": 49900,
+     "stock": 10
+    }
+   ],
+   "tags": [
+    "repot",
+    "nutrition",
+    "vegetables",
+    "balcony"
+   ],
+   "pairs": [
+    "three-tine-hand-fork"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "drainage-pebbles",
+   "name": "Drainage Pebbles",
+   "space": "both",
+   "category": "soil",
+   "description": "Washed river pebbles for top dressing and for lining saucers to raise pots above standing water. Choose pots with drainage holes as well.",
+   "words": "pebbles stones drainage gravel saucer top dressing",
+   "image": "products/drainage-pebbles.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "drainage-pebbles-0",
+     "label": "1 kg",
+     "price": 14900,
+     "stock": 40
+    },
+    {
+     "sku": "drainage-pebbles-1",
+     "label": "3 kg",
+     "price": 34900,
+     "stock": 20
+    }
+   ],
+   "tags": [
+    "drainage",
+    "overwatering",
+    "succulent"
+   ],
+   "pairs": [
+    "pot-saucer-trays"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "cactus-succulent-mix",
+   "name": "Cactus & Succulent Mix",
+   "space": "both",
+   "category": "soil",
+   "description": "A gritty, fast-draining potting mix for cacti, succulents and snake plants.",
+   "words": "cactus succulent snake plant gritty soil mix fast draining",
+   "image": "products/cactus-succulent-mix.webp",
+   "essential": true,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "cactus-succulent-mix-0",
+     "label": "2 kg",
+     "price": 21900,
+     "stock": 30
+    },
+    {
+     "sku": "cactus-succulent-mix-1",
+     "label": "5 kg",
+     "price": 42900,
+     "stock": 15
+    }
+   ],
+   "tags": [
+    "succulent",
+    "drainage",
+    "overwatering",
+    "repot"
+   ],
+   "pairs": [
+    "ribbed-clay-planter"
+   ],
+   "care": "",
+   "featured": true
+  },
+  {
+   "slug": "soil-cultivator",
+   "name": "Hand Soil Cultivator",
+   "space": "both",
+   "category": "tools",
+   "description": "A three-prong hand cultivator for loosening compacted topsoil and mixing in compost around established plants.",
+   "words": "cultivator rake soil loosen aerate tool",
+   "image": "products/soil-cultivator.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "soil-cultivator-0",
+     "label": "1 piece",
+     "price": 27900,
+     "stock": 30
+    }
+   ],
+   "tags": [
+    "compacted-soil",
+    "repot",
+    "balcony"
+   ],
+   "pairs": [
+    "garden-compost"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "essential-tool-kit",
+   "name": "Essential Garden Tool Roll",
+   "space": "both",
+   "category": "tools",
+   "description": "A canvas tool roll with a trowel, transplanter, hand fork and pruner. A tidy starter set for balcony and terrace gardens.",
+   "words": "tool kit set roll trowel pruner fork",
+   "image": "products/essential-tool-kit.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "essential-tool-kit-0",
+     "label": "4 tools",
+     "price": 99900,
+     "stock": 12
+    }
+   ],
+   "tags": [
+    "beginner",
+    "balcony",
+    "repot",
+    "pruning"
+   ],
+   "pairs": [
+    "suede-garden-gloves"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "pressure-spray-bottle",
+   "name": "Pressure Spray Bottle",
+   "space": "both",
+   "category": "watering",
+   "description": "A 1.5 L pump sprayer with an adjustable nozzle for misting, watering seed-free trays or applying diluted feeds.",
+   "words": "sprayer pump spray bottle mist nozzle",
+   "image": "products/pressure-spray-bottle.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "pressure-spray-bottle-0",
+     "label": "1.5 L",
+     "price": 39900,
+     "stock": 25
+    }
+   ],
+   "tags": [
+    "humidity",
+    "watering",
+    "balcony"
+   ],
+   "pairs": [
+    "liquid-seaweed-feed"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "self-watering-wicks",
+   "name": "Wick Watering Kit",
+   "space": "indoor",
+   "category": "watering",
+   "description": "Cotton wicks and reservoir clips for drawing water from a jar into a pot while you are away. Test the setup for a week before travelling.",
+   "words": "wick self watering vacation reservoir",
+   "image": "products/self-watering-wicks.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "self-watering-wicks-0",
+     "label": "4 wicks",
+     "price": 19900,
+     "stock": 40
+    },
+    {
+     "sku": "self-watering-wicks-1",
+     "label": "10 wicks",
+     "price": 34900,
+     "stock": 20
+    }
+   ],
+   "tags": [
+    "watering",
+    "vacation",
+    "dry-soil"
+   ],
+   "pairs": [
+    "clay-watering-spikes"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "soil-ph-meter",
+   "name": "Soil pH Meter",
+   "space": "both",
+   "category": "meters",
+   "description": "An analogue probe meter for a quick indication of soil pH in pots and beds. Calibrate expectations: home meters give approximate readings.",
+   "words": "ph meter soil acidity alkaline test",
+   "image": "products/soil-ph-meter.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "soil-ph-meter-0",
+     "label": "1 piece",
+     "price": 59900,
+     "stock": 15
+    }
+   ],
+   "tags": [
+    "monitoring",
+    "pale-leaves"
+   ],
+   "pairs": [
+    "soil-moisture-meter"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "light-meter",
+   "name": "Digital Light Meter",
+   "space": "indoor",
+   "category": "meters",
+   "description": "A handheld lux meter for comparing light levels across windowsills and rooms before choosing a spot for a plant.",
+   "words": "lux light meter sunlight measure low light",
+   "image": "products/light-meter.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "light-meter-0",
+     "label": "1 piece",
+     "price": 89900,
+     "stock": 8
+    }
+   ],
+   "tags": [
+    "monitoring",
+    "low-light",
+    "leggy",
+    "indoor"
+   ],
+   "pairs": [
+    "wooden-plant-stand"
+   ],
+   "care": "",
+   "featured": true
+  },
+  {
+   "slug": "thermo-hygrometer",
+   "name": "Digital Thermo-Hygrometer",
+   "space": "indoor",
+   "category": "meters",
+   "description": "A small display that shows room temperature and relative humidity. Helpful for tracking dry air near AC units and heaters.",
+   "words": "temperature humidity hygrometer thermometer sensor",
+   "image": "products/thermo-hygrometer.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "thermo-hygrometer-0",
+     "label": "1 piece",
+     "price": 44900,
+     "stock": 20
+    }
+   ],
+   "tags": [
+    "monitoring",
+    "humidity",
+    "dry-air",
+    "winter",
+    "summer"
+   ],
+   "pairs": [
+    "ribbed-glass-mister"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "three-in-one-soil-tester",
+   "name": "3-in-1 Soil Tester",
+   "space": "both",
+   "category": "meters",
+   "description": "A dual-probe meter with moisture, light and pH scales. A simple way to compare pots; readings are indicative only.",
+   "words": "3 in 1 soil tester moisture light ph meter",
+   "image": "products/three-in-one-soil-tester.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "three-in-one-soil-tester-0",
+     "label": "1 piece",
+     "price": 54900,
+     "stock": 0
+    }
+   ],
+   "tags": [
+    "monitoring",
+    "overwatering",
+    "low-light"
+   ],
+   "pairs": [
+    "soil-moisture-meter"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "neem-oil",
+   "name": "Cold-Pressed Neem Oil",
+   "space": "both",
+   "category": "protection",
+   "description": "Pure neem oil for preparing a diluted leaf spray with a mild soap emulsifier. Always patch-test and follow the label.",
+   "words": "neem oil cold pressed pest नीम तेल",
+   "image": "products/neem-oil.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "neem-oil-0",
+     "label": "100 ml",
+     "price": 19900,
+     "stock": 30
+    },
+    {
+     "sku": "neem-oil-1",
+     "label": "250 ml",
+     "price": 34900,
+     "stock": 20
+    }
+   ],
+   "tags": [
+    "pests",
+    "sticky-leaves"
+   ],
+   "pairs": [
+    "pressure-spray-bottle"
+   ],
+   "care": "Dilute before use, spray in the evening and patch-test first. Confirm the pest before treating.",
+   "featured": false
+  },
+  {
+   "slug": "garden-shade-net",
+   "name": "Garden Shade Net",
+   "space": "outdoor",
+   "category": "protection",
+   "description": "A 50% green shade net for shielding balcony plants from harsh afternoon sun. Cut to size and tie to railings.",
+   "words": "shade net green sun protection summer heat",
+   "image": "products/garden-shade-net.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "garden-shade-net-0",
+     "label": "2 × 3 m",
+     "price": 49900,
+     "stock": 15
+    },
+    {
+     "sku": "garden-shade-net-1",
+     "label": "3 × 5 m",
+     "price": 89900,
+     "stock": 6
+    }
+   ],
+   "tags": [
+    "scorch",
+    "summer",
+    "balcony"
+   ],
+   "pairs": [
+    "balcony-drip-kit"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "glazed-ceramic-pot",
+   "name": "Glazed Ceramic Pot",
+   "space": "indoor",
+   "category": "planters",
+   "description": "A forest-green glazed ceramic pot with a drainage hole and saucer. Measure across the rim to choose a size.",
+   "words": "ceramic pot glazed planter indoor drainage",
+   "image": "products/glazed-ceramic-pot.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "glazed-ceramic-pot-0",
+     "label": "15 cm",
+     "price": 64900,
+     "stock": 20
+    },
+    {
+     "sku": "glazed-ceramic-pot-1",
+     "label": "20 cm",
+     "price": 89900,
+     "stock": 10
+    }
+   ],
+   "tags": [
+    "repot",
+    "indoor",
+    "decor"
+   ],
+   "pairs": [
+    "potting-soil-mix"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "wooden-plant-stand",
+   "name": "Wooden Plant Stand",
+   "space": "indoor",
+   "category": "planters",
+   "description": "A mid-century style plant stand that lifts a pot closer to window light. Fits pots up to the listed width.",
+   "words": "plant stand wooden raise pot decor",
+   "image": "products/wooden-plant-stand.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "wooden-plant-stand-0",
+     "label": "Fits 20 cm",
+     "price": 79900,
+     "stock": 10
+    },
+    {
+     "sku": "wooden-plant-stand-1",
+     "label": "Fits 25 cm",
+     "price": 99900,
+     "stock": 5
+    }
+   ],
+   "tags": [
+    "low-light",
+    "leggy",
+    "decor",
+    "indoor"
+   ],
+   "pairs": [
+    "light-meter"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "pot-saucer-trays",
+   "name": "Terracotta Saucer Trays",
+   "space": "both",
+   "category": "planters",
+   "description": "Round terracotta saucers that catch drainage water. Empty them after watering so roots do not sit in water.",
+   "words": "saucer tray plate drip terracotta",
+   "image": "products/pot-saucer-trays.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "pot-saucer-trays-0",
+     "label": "3 × 15 cm",
+     "price": 19900,
+     "stock": 30
+    },
+    {
+     "sku": "pot-saucer-trays-1",
+     "label": "3 × 20 cm",
+     "price": 27900,
+     "stock": 20
+    }
+   ],
+   "tags": [
+    "drainage",
+    "overwatering",
+    "indoor"
+   ],
+   "pairs": [
+    "drainage-pebbles"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "plant-labels",
+   "name": "Wooden Plant Labels",
+   "space": "both",
+   "category": "planters",
+   "description": "Reusable wooden labels with a waterproof marker for naming pots and noting care dates.",
+   "words": "labels markers tags names pots",
+   "image": "products/plant-labels.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "plant-labels-0",
+     "label": "25 labels",
+     "price": 9900,
+     "stock": 60
+    },
+    {
+     "sku": "plant-labels-1",
+     "label": "50 labels",
+     "price": 16900,
+     "stock": 40
+    }
+   ],
+   "tags": [
+    "beginner",
+    "budget",
+    "vegetables"
+   ],
+   "pairs": [],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "bamboo-stakes",
+   "name": "Bamboo Stakes & Ties",
+   "space": "both",
+   "category": "planters",
+   "description": "Bamboo support stakes with soft plant ties for steadying tall or leaning stems.",
+   "words": "bamboo sticks stakes support ties",
+   "image": "products/bamboo-stakes.webp",
+   "essential": false,
+   "contents": "",
+   "packs": [
+    {
+     "sku": "bamboo-stakes-0",
+     "label": "10 × 60 cm",
+     "price": 14900,
+     "stock": 40
+    },
+    {
+     "sku": "bamboo-stakes-1",
+     "label": "10 × 90 cm",
+     "price": 21900,
+     "stock": 25
+    }
+   ],
+   "tags": [
+    "support",
+    "climbers",
+    "leggy",
+    "vegetables"
+   ],
+   "pairs": [
+    "coir-climbing-poles"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "repotting-kit",
+   "name": "Repotting Kit",
+   "space": "both",
+   "category": "kits",
+   "description": "Everything for one repotting session: potting mix, a trowel and a fold-flat mat, packed together.",
+   "words": "repotting kit set soil trowel mat",
+   "image": "products/repotting-kit.webp",
+   "essential": false,
+   "contents": "Potting Soil Mix 2 kg|Oak Hand Trowel|Foldable Potting Mat 60 cm",
+   "packs": [
+    {
+     "sku": "repotting-kit-0",
+     "label": "Kit",
+     "price": 79900,
+     "stock": 10
+    }
+   ],
+   "tags": [
+    "repot",
+    "beginner",
+    "overwatering"
+   ],
+   "pairs": [
+    "ribbed-clay-planter"
+   ],
+   "care": "",
+   "featured": false
+  },
+  {
+   "slug": "plant-maintenance-kit",
+   "name": "Plant Maintenance Kit",
+   "space": "indoor",
+   "category": "kits",
+   "description": "A weekly care set for houseplants with snips, a mister and leaf wipes.",
+   "words": "maintenance kit care set indoor",
+   "image": "products/plant-maintenance-kit.webp",
+   "essential": false,
+   "contents": "Precision Garden Snips|Pressure Spray Bottle|Plant Leaf Wipes, 20 count",
+   "packs": [
+    {
+     "sku": "plant-maintenance-kit-0",
+     "label": "Kit",
+     "price": 69900,
+     "stock": 10
+    }
+   ],
+   "tags": [
+    "indoor",
+    "dusty-leaves",
+    "pruning"
+   ],
+   "pairs": [
+    "soil-moisture-meter"
+   ],
+   "care": "",
+   "featured": false
+  }
+ ]
+}

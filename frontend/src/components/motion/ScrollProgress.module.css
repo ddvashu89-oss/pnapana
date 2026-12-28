@@ -4,7 +4,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background: var(--grad-premium);
+  background: #fa5338;
   transform-origin: 0 50%;
   /* Above the marketing nav (100) and its mobile drawer/overlay (150). */
   z-index: 300;

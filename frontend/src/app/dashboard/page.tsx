@@ -9,6 +9,7 @@ import { useWeather } from '@/lib/hooks/useWeather';
 import { getWeatherSnapshot } from '@/lib/weatherStore';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import Loader from '@/components/Loader';
+import ShopPicks from '@/components/ShopPicks';
 import PlantSetupWizard, { PlantSetupValues, SetupPlant } from '@/components/PlantSetupWizard';
 import PlantIdentificationWizard, { ConfirmedPlantIdentification } from '@/components/PlantIdentificationWizard';
 import { authFetch } from '@/lib/api';
@@ -865,6 +866,16 @@ export default function Home() {
 
       <section className={styles.weatherSection}><div className={styles.sectionHeader}><div><h2>{copy('Your local weather', 'स्थानीय मौसम')}</h2><p>{copy('Plan care around today’s conditions.', 'आज के मौसम के अनुसार देखभाल करें।')}</p></div></div><WeatherCard /></section>
 
+      {plants.length > 0 && (
+        <ShopPicks
+          title={copy('Supplies for your garden this season', 'इस मौसम के लिए बगीचे का सामान')}
+          note={copy('Matched to where your plants live and the season. Care first, shopping only if needed.', 'आपके पौधों की जगह और मौसम के अनुसार। पहले देखभाल, ज़रूरत हो तभी खरीदें।')}
+          tags={plants.some((p) => p.placement === 'indoor') ? ['indoor'] : ['balcony']}
+          season
+          limit={4}
+          more="/shop/"
+        />
+      )}
       <section className={styles.toolSection}><div className={styles.sectionHeader}><h2>{copy('More ways to care', 'देखभाल के अन्य तरीके')}</h2></div><div className={styles.shortcuts} aria-label={language === 'hi' ? 'और विकल्प' : 'More ways to care'}>
         <Link href={priorityPlant?.needsSoil || (shopWeather?.temp ?? 0) >= 35 ? '/shop/?category=meters' : '/shop/'}>
           <span className={styles.shortcutGreen}><Sprout size={25} strokeWidth={1.6} /></span>

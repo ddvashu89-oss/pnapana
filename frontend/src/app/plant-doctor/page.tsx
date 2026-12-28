@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, Camera, HeartPulse, ImagePlus, ScanLine, Sprout } from 'lucide-react';
 import Loader from '@/components/Loader';
+import ShopPicks from '@/components/ShopPicks';
 import { authFetch } from '@/lib/api';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import styles from './PlantDoctor.module.css';
@@ -150,6 +151,14 @@ export default function PlantDoctor() {
               <p>{result.identification?.species ? `${result.identification.species}${typeof result.identification.photo_match === 'number' ? ` (${Math.round(result.identification.photo_match * 100)}% photo match)` : ''}` : (hi ? 'इस फ़ोटो से पुष्टि नहीं हुई।' : 'Not confirmed from this photo.')}</p>
               {result.placement && <><h4>{hi ? 'कहाँ रखें' : 'Placement guidance'}</h4><p>{result.placement}</p></>}
               <p className={styles.note}>{hi ? 'फ़ोटो आधारित सलाह की पुष्टि पौधे को देखकर करें।' : 'Check your plant in person before relying on a photo-based diagnosis.'}</p>
+              <ShopPicks
+                compact
+                limit={3}
+                title={result.health_status === 'healthy' ? 'Keep it healthy' : 'Supplies that may help'}
+                note="Follow the care steps above first. Only buy what matches what you see on your plant."
+                q={result.health_status === 'healthy' ? 'monitoring routine care' : `${result.diagnosis} ${result.treatment}`}
+                more="/shop/?view=finder"
+              />
             </div>
           ) : <div className={styles.empty}><Sprout size={38} strokeWidth={1.4} /><p>{hi ? 'फ़ोटो की जाँच के बाद परिणाम यहाँ दिखेगा।' : 'Your results will appear here after a health scan.'}</p></div>}
         </section>

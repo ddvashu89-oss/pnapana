@@ -29,6 +29,9 @@ try {
     $stmt->execute([$site_name, $support_email, $allow_signups, $ai_scanning_enabled,
                     $community_enabled, $maintenance_mode, $upi_id, $upi_payee_name]);
 
+    // The public status endpoint caches this row to avoid a query on every page view.
+    @unlink(__DIR__ . '/../storage/site_status_cache.json');
+
     echo json_encode(["status" => "success", "message" => "Settings saved"]);
 } catch (PDOException $e) {
     // Log the detail for the operator; never expose schema internals to the client.

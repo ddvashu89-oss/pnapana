@@ -6,7 +6,7 @@ $command = $argv[1] ?? '';
 if ($command === 'migrate') {
     require_once __DIR__.'/schema.php';
     Shop\installSchema($pdo);
-    echo "Shop schema 14 ready.\n";
+    echo "Shop schema ".Shop\SCHEMA_VERSION." ready.\n";
 } elseif ($command === 'expire') {
     do {
         $pdo->beginTransaction();

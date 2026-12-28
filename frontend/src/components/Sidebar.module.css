@@ -99,3 +99,90 @@
   .headerActions {gap:3px}
   .profile,.shop {width:32px;min-width:32px;height:32px;min-height:32px}
 }
+
+.iconButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 99px;
+  border: 1px solid var(--border-color);
+  background: #fff;
+  color: var(--pine);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+}
+.iconButton:hover, .iconButton[aria-current], .iconButton[aria-expanded=true] { background: var(--sage); color: var(--forest); }
+.ai { color: var(--forest); }
+.ai svg { color: #b47a1d; }
+.badge {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 5px;
+  border-radius: 99px;
+  display: grid;
+  place-items: center;
+  background: #b23f40;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.shop { position: relative; }
+.searchPanel {
+  position: fixed;
+  z-index: 40;
+  top: var(--site-header);
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px max(4vw, calc((100vw - 1320px)/2));
+  background: var(--paper);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 10px 24px rgba(23, 47, 36, .06);
+  color: var(--text-secondary);
+}
+.searchPanel input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 99px;
+  border: 1px solid var(--border-color);
+  background: #f5f6f0;
+  font: 400 16px var(--font-sans);
+  color: var(--text-primary);
+}
+.searchPanel input:focus { outline: 2px solid var(--forest); outline-offset: 1px; background: #fff; }
+.searchPanel button {
+  height: 44px;
+  padding: 0 18px;
+  border-radius: 99px;
+  border: 0;
+  background: var(--forest);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .streak, .coins { display: none; }
+}
+@media (max-width: 540px) {
+  .iconButton { min-width: 36px; height: 36px; padding: 0; }
+  .ai span { display: none; }
+  .searchPanel { padding: 10px 12px; }
+  .searchPanel button { padding: 0 14px; }
+}
+@media (max-width: 360px) {
+  .iconButton { width: 32px; min-width: 32px; height: 32px; }
+}

@@ -247,3 +247,13 @@ Known gaps, not oversights:
   exist nowhere else.
 - **Rate limiting is per-server, file-based.** Fine for one host; it does not
   coordinate across multiple web servers.
+
+
+## Garden shop migration 015
+
+The shop needs migration `backend/migrations/015_shop_growth.sql` on top of 014.
+Back up the database, then either click **Upgrade shop** on /admin/shop/ as an
+administrator or run `php backend/shop/maintenance.php migrate`. The migration only
+adds columns and tables. Until it runs, the shop keeps working with the sample
+catalogue and browser-only test checkout; signed-in cart sync, orders and admin
+analytics need 015. See SHOP.md for details.
