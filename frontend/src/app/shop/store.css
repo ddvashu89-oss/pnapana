@@ -1,4 +1,48 @@
+@font-face {
+  font-family: ShopDM;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/shop-art/dm.ttf') format('truetype');
+}
+@font-face {
+  font-family: ShopDM;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/shop-art/dm-bold.ttf') format('truetype');
+}
+@font-face {
+  font-family: ShopFraunces;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/shop-art/fraunces.ttf') format('truetype');
+}
+@font-face {
+  font-family: ShopFraunces;
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  src: url('/shop-art/fraunces-italic.ttf') format('truetype');
+}
+@font-face {
+  font-family: ShopFraunces;
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/shop-art/fraunces-bold.ttf') format('truetype');
+}
+
 .pna-store {
+  --font-sans: ShopDM, 'Karla', system-ui, sans-serif;
+  --font-display: ShopFraunces, Georgia, serif;
+  --primary-green: #164c34;
+  --pine: #113d2a;
+  --bg-primary: #fffefa;
+  --sage: #eaf2e6;
+  --sunlight: linear-gradient(110deg,#fff2ce 0%,#ffe6a4 58%,#ffdb82);
+  --garden-width: 1240px;
   --paper: var(--bg-primary);
   --white: #fff;
   --ink: #172f24;
@@ -1922,7 +1966,7 @@ html:has(.pna-store dialog[open]) {
   }
 }
 
-/* This page sits below the shared Pnapana header, with the same page width as Today. */
+/* The standalone shop has no site header. */
 .pna-store {
   --gutter: clamp(16px, 3vw, 32px);
   --serif:var(--font-display);
@@ -1941,7 +1985,7 @@ html:has(.pna-store dialog[open]) {
 .pna-store .shopContext {justify-content:space-between;margin-top:12px;color:var(--forest)}
 .pna-store .shopContext button,.pna-store .shopLinks :is(button,a) {min-height:40px;font-size:14px}
 .pna-store .shopContext .shopMode {font-size:13px;font-weight:400;color:var(--muted)}
-.pna-store .shopTools {position:sticky;top:var(--site-header);background:var(--paper);z-index:6;padding:10px 0 14px;box-shadow:0 1px 0 var(--border)}
+.pna-store .shopTools {position:sticky;top:0;background:var(--paper);z-index:6;padding:10px 0 14px;box-shadow:0 1px 0 var(--border)}
 .pna-store .shopTools .search {flex:1;max-width:none;margin:0;height:46px;background:#f5f6f0}
 .pna-store .shopTools .actions {display:flex;gap:12px}
 .pna-store .saved-nav {border:1px solid var(--border);background:white}

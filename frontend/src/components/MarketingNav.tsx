@@ -1,10 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import Brand from './Brand';
-import { usePathname } from 'next/navigation';
-import { useLanguage } from '@/lib/i18n/LanguageContext';
-import { ShoppingBag } from 'lucide-react';
 import CareGuideLink from './CareGuideLink';
 import styles from '@/app/Landing.module.css';
 
@@ -29,9 +25,6 @@ const DEFAULT_LABELS: Required<Labels> = {
 };
 
 export default function MarketingNav({ labels }: { labels?: Labels }) {
-  const shopActive = usePathname().replace(/\/+$/, '') === '/shop';
-  const { language } = useLanguage();
-  const shopLabel = language === 'hi' ? 'दुकान' : 'Shop';
   const l = { ...DEFAULT_LABELS, ...labels };
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -51,12 +44,9 @@ export default function MarketingNav({ labels }: { labels?: Labels }) {
       }
     }}>
       <Link href="/" className={styles.logo}>
-        <Brand />
+        <span className={styles.brandMark}><img src="/brand/pnapana-mark.png" alt="" /></span> Pnapana
       </Link>
 
-      <Link href="/shop/" className={styles.mobileShop} aria-current={shopActive ? 'page' : undefined}>
-        <ShoppingBag size={17} />{shopLabel}
-      </Link>
       <button
         ref={menuButton}
         type="button"
@@ -77,7 +67,6 @@ export default function MarketingNav({ labels }: { labels?: Labels }) {
         if ((event.target as HTMLElement).closest('a')) close();
       }}>
         <Link href={isLoggedIn ? "/explore" : "/login"} className={styles.navLink} onClick={close}>{l.explore}</Link>
-        <Link href="/shop/" aria-current={shopActive ? 'page' : undefined} className={`${styles.navLink} ${styles.shopLink}`} onClick={close}><ShoppingBag size={17} />{shopLabel}</Link>
         <Link href="/about" className={styles.navLink} onClick={close}>{l.about}</Link>
         <CareGuideLink className={styles.navLink}>{l.careGuide}</CareGuideLink>
         <Link href="/contact" className={styles.navLink} onClick={close}>{l.contact}</Link>

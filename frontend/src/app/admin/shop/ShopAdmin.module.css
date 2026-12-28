@@ -81,8 +81,8 @@
   margin: 6px 0;
 }
 
-.admin header { background: var(--sunlight); border-radius: 22px; padding: clamp(20px,3vw,32px); color: var(--pine); }
-.admin h1 { margin-bottom: 8px; font: 400 clamp(32px,4vw,45px)/1.1 var(--font-display); }
+.admin header { background: linear-gradient(110deg,#fff2ce 0%,#ffe6a4 58%,#ffdb82); border-radius: 22px; padding: clamp(20px,3vw,32px); color: #113d2a; }
+.admin h1 { margin-bottom: 8px; font: 400 clamp(32px,4vw,45px)/1.1 Georgia, serif; }
 .testNote {
   background: #fff6d8;
   border: 1px solid #f0dc9c;

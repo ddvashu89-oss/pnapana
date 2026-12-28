@@ -1,7 +1,5 @@
 'use client';
-import Brand from './Brand';
 import Link from 'next/link';
-import { useShopSession } from '@/lib/hooks/useShopSession';
 import { usePathname } from 'next/navigation';
 import { isPublicMarketingRoute } from '@/lib/routePolicy';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
@@ -12,9 +10,7 @@ export default function Footer() {
   const { t } = useLanguage();
 
   // Only show the marketing footer on public marketing routes
-  const signed = useShopSession();
-  const publicShop = pathname.replace(/\/+$/, '') === '/shop' && !signed;
-  if (!publicShop && !isPublicMarketingRoute(pathname)) {
+  if (!isPublicMarketingRoute(pathname)) {
     return null;
   }
 
@@ -22,14 +18,13 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={styles.footerContainer}>
         <div className={styles.footerBrand}>
-          <Link href="/"><Brand /></Link>
+          <h2>Pnapana</h2>
           <p>{t('footer.tagline')}</p>
         </div>
 
         <div className={styles.footerLinks}>
           <div className={styles.linkColumn}>
             <h4>{t('footer.company')}</h4>
-            <Link href="/shop/">Garden shop</Link>
             <Link href="/about">{t('footer.aboutUs')}</Link>
             <Link href="/contact">{t('footer.contact')}</Link>
           </div>

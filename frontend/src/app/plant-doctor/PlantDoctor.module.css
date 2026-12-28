@@ -6,7 +6,7 @@
 .workspace, .tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
 .card { min-width: 0; padding: 22px; background: white; border: var(--glass-border); border-radius: 24px; box-shadow: var(--glass-shadow); }
 .card h2 { font-size: 21px; letter-spacing: -.3px; margin-bottom: 17px; }
-.photo { width: 100%; min-width: 0; height: clamp(205px, 21vw, 270px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; border-radius: 16px; background: #f3f7f1; border: 1px dashed #c2d4c4; color: var(--primary-green); text-align: center; overflow: hidden; }
+.photo { width: 100%; min-height: 205px; aspect-ratio: 2 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; padding: 16px; border-radius: 16px; background: #f3f7f1; border: 1px dashed #c2d4c4; color: var(--primary-green); text-align: center; overflow: hidden; }
 .photo img { max-height: 270px; width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
 .photo p, .empty p { font-size: 14px; line-height: 1.5; color: var(--text-secondary); max-width: 260px; }
 .photoActions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin: 14px 0; }
@@ -35,16 +35,7 @@
   .heading { align-items: flex-start; gap: 12px; margin-bottom: 20px; }
   .headingIcon { flex-basis: 48px; height: 48px; border-radius: 16px; }
   .heading p { font-size: 14px; }
-  .workspace, .tools { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .workspace, .tools { grid-template-columns: 1fr; gap: 12px; }
   .card { padding: 17px; border-radius: 20px; }
   .empty { min-height: 145px; }
 }
-
-.heading { background: url('/landing/first-plant.webp') right 6% bottom / auto 96% no-repeat, var(--sunlight); padding: 33px 25% 33px 28px; border-radius: 24px; color: var(--pine); }
-.headingIcon { border-radius: 50%; background: var(--forest); color: #fff1c6; }
-.heading p { color: #40523c; }
-.photo { background: var(--sage); }
-.photoActions button, .primary { border-radius: 99px; }
-.tools a:first-child { background: #fff3d3; border-color: #f5e2af; }
-@media (min-width: 900px) { .tools { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 710px) { .heading { background: var(--sunlight); padding: 21px 17px; } }

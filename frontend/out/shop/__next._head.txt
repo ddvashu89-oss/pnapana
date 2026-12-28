@@ -1,6 +1,6 @@
 1:"$Sreact.fragment"
-2:I[90484,[],"ViewportBoundary"]
-3:I[90484,[],"MetadataBoundary"]
+2:I[6526,[],"ViewportBoundary"]
+3:I[6526,[],"MetadataBoundary"]
 4:"$Sreact.suspense"
-5:I[86869,[],"IconMark"]
-0:{"rsc":["$","$1","h",{"children":[null,["$","$L2",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L3",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Pnapana Store · Garden essentials"}],["$","meta","1",{"name":"description","content":"Browse plant food, garden tools, potting supplies and gifts for indoors and out."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?1874839be030ffdf","type":"image/x-icon","sizes":"16x16"}],["$","link","3",{"rel":"icon","href":"/favicon.ico"}],["$","link","4",{"rel":"apple-touch-icon","href":"/brand/pnapana-apple-touch-icon.png"}],["$","$L5","5",{}]]}]}]}],null]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"omcoEqOHNFEPkeq844pIU"}
+5:I[1291,[],"IconMark"]
+0:{"rsc":["$","$1","h",{"children":[null,["$","$L2",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}]]}],["$","div",null,{"hidden":true,"children":["$","$L3",null,{"children":["$","$4",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Pnapana Store · Garden essentials"}],["$","meta","1",{"name":"description","content":"Browse plant food, garden tools, potting supplies and gifts for indoors and out."}],["$","link","2",{"rel":"icon","href":"/favicon.ico?1874839be030ffdf","type":"image/x-icon","sizes":"16x16"}],["$","link","3",{"rel":"icon","href":"/favicon.ico"}],["$","link","4",{"rel":"apple-touch-icon","href":"/brand/pnapana-apple-touch-icon.png"}],["$","$L5","5",{}]]}]}]}],null]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"flFPeCsqZAIoIKJm4H-i6"}
