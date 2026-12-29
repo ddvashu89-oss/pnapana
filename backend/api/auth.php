@@ -24,9 +24,9 @@ function authenticate($conn) {
     $token = '';
     if (!empty($headers['authorization'])) {
         $token = trim(preg_replace('/^\s*Bearer\s+/i', '', $headers['authorization']));
-    } elseif (isset($_GET['token'])) {
-        $token = $_GET['token'];
     } else {
+        // Never read it from the query string: URLs end up in server logs and
+        // browser history.
         $data = json_decode(file_get_contents('php://input'), true);
         if (isset($data['token'])) {
             $token = $data['token'];
