@@ -5,12 +5,10 @@
  */
 
 function check_rate_limit(string $action, int $maxRequests = 10, int $decaySeconds = 60): bool {
-    // Get client IP address
+    // Only the connecting address counts. X-Forwarded-For is sent by the caller,
+    // so trusting it would give anyone a fresh limit on every request. If a proxy
+    // or CDN is ever put in front, have the web server restore REMOTE_ADDR.
     $ip = $_SERVER['REMOTE_ADDR'] ?? '127.0.0.1';
-    if (!empty($_SERVER['HTTP_X_FORWARDED_FOR'])) {
-        $forwarded = explode(',', $_SERVER['HTTP_X_FORWARDED_FOR']);
-        $ip = trim($forwarded[0]);
-    }
 
     $hash = md5($ip . '_' . $action);
     $storageDir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'pnapana_ratelimits';

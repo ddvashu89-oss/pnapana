@@ -37,6 +37,10 @@ ErrorDocument 404 /404.html
     RewriteEngine On
     RewriteBase /
 
+    # Never serve hidden folders (.git, .claude, ...). The FilesMatch above only
+    # checks file names. .well-known stays open for SSL certificate renewal.
+    RewriteRule (^|/)\.(?!well-known(/|$)) - [F]
+
     # In a local /pnapana subdirectory, an empty per-directory path must map
     # to this project's index. Without this, the generic rule below resolves
     # it as /index.html at Apache's document root and returns a 404.
