@@ -12,6 +12,7 @@ require_once __DIR__ . '/../botanical_catalog.php';
 require_once __DIR__ . '/../gemini_helper.php';
 require_once __DIR__ . '/../growth_schema.php';
 require_once __DIR__ . '/../rate_limiter.php';
+require_once __DIR__ . '/../scratch_cards_helper.php';
 require_once __DIR__ . '/auth.php';
 
 $user = authenticate($pdo);
@@ -61,6 +62,7 @@ if (!empty($healthResponse['ok'])) {
         }
     }
     log_diagnosis_usage($pdo, (int)$user['id'], 'kindwise', true);
+    pnapana_grant_scratch_card($pdo, (int)$user['id'], 'diagnosis');
     echo json_encode([
         'status' => 'success',
         'diagnosis' => $summary['diagnosis'],
@@ -84,6 +86,7 @@ if ($activeKey !== '') {
     }
     if (is_array($result) && isset($result['diagnosis'])) {
         log_diagnosis_usage($pdo, (int)$user['id'], 'gemini', true);
+        pnapana_grant_scratch_card($pdo, (int)$user['id'], 'diagnosis');
         echo json_encode([
             'status' => 'success',
             'diagnosis' => (string) $result['diagnosis'],

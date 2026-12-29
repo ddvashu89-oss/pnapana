@@ -4,6 +4,7 @@ pnapana_cors('POST, OPTIONS');
 header('Content-Type: application/json');
 
 require_once '../db.php';
+require_once __DIR__ . '/../scratch_cards_helper.php';
 require_once 'auth.php';
 
 $user = authenticate($pdo);
@@ -56,6 +57,7 @@ try {
     $coinsStmt->execute([$user_id]);
     $coins = (int)$coinsStmt->fetchColumn();
 
+    pnapana_grant_scratch_card($pdo, (int)$user['id'], 'post');
     echo json_encode([
         "status" => "success",
         "message" => "Post shared successfully",

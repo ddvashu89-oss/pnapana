@@ -4,6 +4,7 @@ pnapana_cors('POST, OPTIONS');
 header('Content-Type: application/json');
 
 require_once '../db.php';
+require_once __DIR__ . '/../scratch_cards_helper.php';
 require_once 'auth.php';
 
 $user = authenticate($pdo);
@@ -32,6 +33,7 @@ try {
     $eventStmt = $pdo->prepare("INSERT INTO care_events (user_id, plant_id, event_type, details) VALUES (?, ?, 'water', ?)");
     $eventStmt->execute([$user_id, $plant_id, null]);
 
+    pnapana_grant_scratch_card($pdo, (int)$user['id'], 'water_plant');
     echo json_encode([
         "status" => "success",
         "message" => "Plant watered successfully!"

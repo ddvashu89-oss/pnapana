@@ -14,6 +14,7 @@ import Sidebar from "@/components/Sidebar";
 import Footer from "@/components/Footer";
 import MaintenanceGate from "@/components/MaintenanceGate";
 import PlantSetupGate from "@/components/PlantSetupGate";
+import ScratchCards from "@/components/ScratchCards";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
 
 export default function RootLayout({
@@ -27,6 +28,7 @@ export default function RootLayout({
         <LanguageProvider>
           <MaintenanceGate>
             <PlantSetupGate />
+            <ScratchCards />
             <div className="app-layout">
               <Sidebar />
               <main className="main-content">

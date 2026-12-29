@@ -30,6 +30,9 @@ export function getApiUrl(endpoint: string): string {
   return `${base}/${cleanEndpoint}`;
 }
 
+// Activities that can earn a scratch card (the server decides whether they do).
+const REWARD_ACTIVITY = /\/(add_plant|water_plant|log_fertilizer|analyze_plant|diagnose_plant|identify_plant|identify_plant_multi|plant_journal|create_post)\.php/;
+
 export async function authFetch(endpoint: string, options: RequestInit = {}): Promise<Response> {
   const url = endpoint.startsWith('http') ? endpoint : getApiUrl(endpoint);
   let token = '';
@@ -73,6 +76,10 @@ export async function authFetch(endpoint: string, options: RequestInit = {}): Pr
     if (!window.location.pathname.includes('/login')) {
       window.location.href = '/login';
     }
+  }
+
+  if (res.ok && typeof window !== 'undefined' && options.method === 'POST' && REWARD_ACTIVITY.test(url)) {
+    window.dispatchEvent(new Event('pnapana:activity'));
   }
 
   return res;

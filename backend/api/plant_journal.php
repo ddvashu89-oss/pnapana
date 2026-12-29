@@ -6,6 +6,7 @@ header('Cache-Control: no-store');
 require_once __DIR__ . '/../db.php';
 require_once __DIR__ . '/../growth_schema.php';
 require_once __DIR__ . '/../rate_limiter.php';
+require_once __DIR__ . '/../scratch_cards_helper.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/feature_upload.php';
 
@@ -62,6 +63,7 @@ try {
     $stmt->execute([$user['id'], $plantId, $type, $title, $notes ?: null, $image, $height === '' ? null : (float)$height, $compareId ?: null]);
     $pdo->prepare("INSERT INTO analytics_events (user_id, event_name, metadata) VALUES (?, 'journal_entry_created', ?)")->execute([$user['id'], json_encode(['plant_id' => $plantId, 'type' => $type])]);
     http_response_code(201);
+    pnapana_grant_scratch_card($pdo, (int)$user['id'], 'journal');
     echo json_encode(['status' => 'success', 'id' => (int)$pdo->lastInsertId(), 'message' => 'Journal entry added.']);
 } catch (InvalidArgumentException $e) {
     http_response_code(422); echo json_encode(['status' => 'error', 'message' => $e->getMessage()]);

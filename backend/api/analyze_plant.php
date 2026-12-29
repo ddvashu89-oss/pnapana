@@ -9,6 +9,7 @@ require_once __DIR__ . '/../kindwise_helper.php';
 require_once __DIR__ . '/../gemini_helper.php';
 require_once __DIR__ . '/../growth_schema.php';
 require_once __DIR__ . '/../rate_limiter.php';
+require_once __DIR__ . '/../scratch_cards_helper.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/feature_upload.php';
 
@@ -154,6 +155,7 @@ try {
         }
     }
 
+    pnapana_grant_scratch_card($pdo, (int)$user['id'], 'health_scan');
     echo json_encode([
         "status" => "success",
         "scan" => [

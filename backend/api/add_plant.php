@@ -12,6 +12,7 @@ require_once '../activity_logger.php';
 require_once '../botanical_catalog.php';
 require_once '../plant_care_plan_helper.php';
 require_once '../kindwise_helper.php';
+require_once __DIR__ . '/../scratch_cards_helper.php';
 require_once 'auth.php';
 
 // Authenticate user using token
@@ -123,6 +124,7 @@ try {
     $pdo->commit();
     pnapana_log_user_activity($pdo, (int)$user_id, $weatherAvailable ? 'weather_aware_care_plan_created' : 'baseline_care_plan_created', ['plant_id' => (int)$plant_id, 'weather_city' => $city]);
 
+    pnapana_grant_scratch_card($pdo, (int)$user['id'], 'add_plant');
     echo json_encode([
         "status" => "success", 
         "message" => "Plant added successfully",
