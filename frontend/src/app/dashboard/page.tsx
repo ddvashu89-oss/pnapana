@@ -571,7 +571,7 @@ export default function Home() {
 
               {isIdentifying && (
                 <div className={styles.identifyingState} style={{marginBottom: '1rem'}}>
-                  <div className={styles.scanSpinner}></div>
+                  <Loader />
                   <p>{cameraMode === 'identify' ? t('dashboard.analyzingFeatures') : t('dashboard.validatingImage')}</p>
                 </div>
               )}
@@ -670,7 +670,7 @@ export default function Home() {
             {isIdentifying && cameraMode === 'diagnose' && (
               <div className={styles.identifyingState} style={{marginTop: '2rem'}}>
                 <div className={styles.scanLine}></div>
-                <div className={styles.scanSpinner}></div>
+                <Loader />
                 <p>{t('dashboard.diagnosing')}</p>
               </div>
             )}

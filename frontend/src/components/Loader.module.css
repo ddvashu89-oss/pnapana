@@ -1,51 +1,58 @@
-.fullScreen {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 100vh;
-  width: 100%;
-}
+.fullScreen { display: flex; align-items: center; justify-content: center; min-height: 100vh; width: 100%; }
+.wrap { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.9rem; }
+.scene { display: block; flex-shrink: 0; overflow: visible; }
+.sky { fill: var(--accent-green-dim, #e3f1e8); }
 
-.wrap {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.9rem;
-}
+/* Every part shares one 2.8s clock, so the story stays in step. */
+.sun, .stem, .leaf, .flower, .drop, .ripple { animation-duration: 2.8s; animation-iteration-count: infinite; }
+.sun { transform-origin: 40px 40px; animation-name: orbit; animation-timing-function: linear; }
+.stem { fill: none; stroke: #3f8f56; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1 1; animation-name: climb; }
+.leaf { animation-name: unfurl; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
+.leafLeft { fill: #4ea866; transform-origin: 39.3px 42px; }
+.leafRight { fill: #66bd76; transform-origin: 39.3px 35px; animation-name: unfurlLate; }
+.flower { transform-origin: 40px 24px; animation-name: bloom; animation-timing-function: cubic-bezier(.3, 1.6, .5, 1); }
+.drop { fill: #58a9cf; transform-origin: 40px 19px; animation-name: fall; animation-timing-function: ease-in; }
+.ripple { fill: none; stroke: #58a9cf; stroke-width: 1.4; opacity: 0; transform-origin: 40px 51px; animation-name: ripple; }
 
-.ring {
-  position: relative;
-  border-style: solid;
-  border-color: rgba(82, 191, 120, 0.15);
-  border-top-color: var(--accent-green, #52bf78);
-  border-radius: 50%;
-  animation: spin 0.85s linear infinite;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-}
+.label { margin: 0; color: var(--text-secondary); font-size: 0.9rem; font-weight: 500; text-align: center; animation: breathe 1.8s ease-in-out infinite; }
 
-.sprout {
-  display: inline-block;
-  animation: pulse 1.6s ease-in-out infinite;
-  line-height: 1;
+@keyframes orbit { to { transform: rotate(360deg); } }
+@keyframes fall {
+  0% { opacity: 0; transform: translateY(-8px) scale(.6); }
+  6% { opacity: 1; transform: translateY(-4px) scale(1); }
+  22% { opacity: 1; transform: translateY(30px) scale(.9); }
+  25%, 100% { opacity: 0; transform: translateY(31px) scale(.2); }
 }
-
-.label {
-  color: var(--text-secondary);
-  font-size: 0.9rem;
-  font-weight: 500;
-  animation: pulse 1.6s ease-in-out infinite;
-  margin: 0;
+@keyframes ripple {
+  0%, 21% { opacity: 0; transform: scale(.2); }
+  23% { opacity: 1; }
+  36%, 100% { opacity: 0; transform: scale(1.5); }
 }
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
+@keyframes climb {
+  0%, 24% { stroke-dashoffset: 1; opacity: 0; }
+  26% { opacity: 1; }
+  48%, 90% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
 }
+@keyframes unfurl {
+  0%, 36% { opacity: 0; transform: scale(0) rotate(35deg); }
+  52%, 90% { opacity: 1; transform: scale(1) rotate(0); }
+  100% { opacity: 0; transform: scale(.85) rotate(-6deg); }
+}
+@keyframes unfurlLate {
+  0%, 46% { opacity: 0; transform: scale(0) rotate(-35deg); }
+  62%, 90% { opacity: 1; transform: scale(1) rotate(0); }
+  100% { opacity: 0; transform: scale(.85) rotate(6deg); }
+}
+@keyframes bloom {
+  0%, 60% { opacity: 0; transform: scale(0) rotate(-90deg); }
+  76%, 90% { opacity: 1; transform: scale(1) rotate(0); }
+  100% { opacity: 0; transform: scale(1.15) rotate(20deg); }
+}
+@keyframes breathe { 50% { opacity: .55; } }
 
-@keyframes pulse {
-  0%, 100% { opacity: 0.55; transform: scale(0.92); }
-  50% { opacity: 1; transform: scale(1); }
+/* Without motion, show the grown plant. */
+@media (prefers-reduced-motion: reduce) {
+  .sun, .stem, .leaf, .flower, .drop, .ripple, .label { animation: none; }
+  .drop, .ripple { display: none; }
 }
