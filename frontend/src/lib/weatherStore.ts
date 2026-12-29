@@ -309,6 +309,43 @@ export async function useDeviceWeatherLocation() {
     if (id === requestId) publish({ loading: false });
   }
 }
+// Someone who chose "current location" expects it to follow them. A manually
+// searched city is never changed.
+const MOVED_DISTANCE_M = 2000;
+const LOCATION_CHECK_MS = 10 * 60 * 1000;
+let lastLocationCheck = 0;
+
+function distanceMetres(a: { lat: number; lon: number }, b: { lat: number; lon: number }) {
+  const rad = Math.PI / 180;
+  const h = Math.sin((b.lat - a.lat) * rad / 2) ** 2
+    + Math.cos(a.lat * rad) * Math.cos(b.lat * rad) * Math.sin((b.lon - a.lon) * rad / 2) ** 2;
+  return 12_742_000 * Math.asin(Math.sqrt(h));
+}
+
+/** Silent check: never prompts for permission and never shows an error. */
+export async function followDeviceLocation() {
+  if (state.locationMode !== 'device' || !state.selectedLocation) return;
+  if (Date.now() - lastLocationCheck < LOCATION_CHECK_MS / 2) return;
+  lastLocationCheck = Date.now();
+  const startedAt = requestId;
+  try {
+    const permission = await navigator.permissions?.query({ name: 'geolocation' });
+    if (permission?.state !== 'granted') return;
+    const current = await requestDeviceLocation({ enableHighAccuracy: false, timeout: 15_000, maximumAge: 300_000 });
+    const saved = state.selectedLocation;
+    // Any newer choice made meanwhile (search, button, clear) wins.
+    if (startedAt !== requestId || !saved) return;
+    if (!validCoordinates(current) || current.accuracy === null || current.accuracy > LOCATION_ACCURACY_LIMIT_M) return;
+    // A move smaller than the reading's own uncertainty is just GPS drift.
+    if (distanceMetres(saved, current) <= Math.max(MOVED_DISTANCE_M, current.accuracy)) return;
+    const place = await reverseGeocode(current);
+    if (startedAt !== requestId || !place.city) return;
+    const id = ++requestId;
+    publish({ loading: true, error: null });
+    await select({ ...current, ...place, city: place.city }, 'device', id);
+  } catch { /* Keep the saved location; the next check will try again. */ }
+}
+
 export function clearWeatherLocation() {
   ++requestId;
   try { localStorage.removeItem(WEATHER_LOCATION_KEY); localStorage.removeItem(WEATHER_LOCATION_MODE_KEY); } catch { /* Session state remains usable. */ }
@@ -333,4 +370,8 @@ export function initializeWeather() {
   window.addEventListener('storage', event => {
     if (event.key === WEATHER_LOCATION_KEY || event.key === null) restore();
   });
+  const check = () => { if (typeof document === 'undefined' || document.visibilityState === 'visible') void followDeviceLocation(); };
+  if (typeof document !== 'undefined') document.addEventListener('visibilitychange', check);
+  setInterval(check, LOCATION_CHECK_MS);
+  check();
 }

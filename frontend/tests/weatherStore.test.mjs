@@ -64,3 +64,18 @@ test('unavailable GPS and offline refresh retain selection with actionable error
  h.context.navigator.onLine=false;const refresh=h.s.refreshWeather();h.calls[1].reject(new Error('Fetch failed'));await refresh;assert.match(h.s.getWeatherSnapshot().error,/offline/);assert.equal(h.s.getWeatherSnapshot().weather.city,'Hisar');
 });
 test('invalid persisted coordinates never reach the backend',()=>{const h=harness({...hisar,lat:120});h.s.initializeWeather();assert.equal(h.calls.length,0);assert.equal(h.s.getWeatherSnapshot().selectedLocation,null);});
+async function following(mode, permission='granted') {
+ const h=harness({...hisar,mode},mode);h.context.navigator.permissions={query:async()=>({state:permission})};
+ h.s.initializeWeather();h.weather(0);await tick();return h;
+}
+const at=(h,latitude,longitude,accuracy=50)=>h.gps[0].ok({coords:{latitude,longitude,accuracy}});
+test('device location follows the user after a real move',async()=>{
+ const h=await following('device');assert.equal(h.gps.length,1);at(h,28.61,77.21);await tick();h.place(1);await tick();h.weather(2,12);await tick();
+ const state=h.s.getWeatherSnapshot();assert.equal(state.selectedLocation.city,'Delhi');assert.equal(state.weather.temp,12);assert.equal(JSON.parse(h.memory.get('pnapana.weatherLocation')).city,'Delhi');
+});
+test('GPS drift and very rough readings keep the saved location',async()=>{
+ for(const [lat,accuracy] of [[29.151,50],[28.61,90000]]){const h=await following('device');at(h,lat,75.72,accuracy);await tick();assert.equal(h.calls.length,1);assert.equal(h.s.getWeatherSnapshot().selectedLocation.city,'Hisar');}
+});
+test('background check never runs for a searched city or without permission',async()=>{
+ assert.equal((await following('manual')).gps.length,0);assert.equal((await following('device','prompt')).gps.length,0);
+});
