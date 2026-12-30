@@ -14,6 +14,7 @@ type Candidate = {
   image_url?: string;
   family?: string;
   providers_agree?: boolean;
+  source?: string;
 };
 
 type ScanResult = {
@@ -260,7 +261,7 @@ export default function PlantIdentificationWizard({ onClose, onConfirmed }: Prop
                   <input type="radio" name="plant-candidate" checked={selectedSpecies === candidate.species && !showCustom} onChange={() => { setSelectedSpecies(candidate.species); setShowCustom(false); }} />
                   <span className={styles.radioMark} />
                   {candidate.image_url ? <img className={styles.candidateImage} src={candidate.image_url} alt="" /> : null}<span className={styles.candidateCopy}><strong>{candidate.common_name || candidate.species}</strong><em>{candidate.species}</em><small>{candidate.family ? `Family: ${candidate.family} · ` : ''}{hi ? 'पत्ते, पैटर्न और तने से मिलाएँ' : 'Compare leaf shape, pattern, and stem'}</small></span>
-                  <span className={styles.confidence}>{formatProbability(candidate.probability)}<small>Plant.id score</small></span>
+                  <span className={styles.confidence}>{formatProbability(candidate.probability)}<small>{candidate.source === 'gemini' ? (hi ? 'AI अनुमान' : 'AI estimate') : 'Plant.id score'}</small></span>
                 </label>
               ))}
               <button type="button" className={`${styles.notListed} ${showCustom ? styles.notListedActive : ''}`} onClick={() => { setShowCustom(true); setSelectedSpecies(''); }}>My plant isn’t listed</button>
