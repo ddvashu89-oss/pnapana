@@ -1219,3 +1219,10 @@
 @media (max-width: 600px) { .hero { min-height: 660px; padding-top: 140px; } .title { font-size: clamp(32px, 8.6vw, 48px); } .heroBadge { font-size: 10px; padding: 9px 14px; } .featureGrid { grid-template-columns: minmax(0, 1fr); } .sectionTitle { font-size: 32px; } }
 
 .brandMark { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--primary-green); color: white; }
+
+/* Six menu items: keep each label on one line down to the mobile menu breakpoint. */
+.navLinks a { white-space: nowrap; }
+@media (min-width: 861px) and (max-width: 1100px) {
+  .nav { padding-inline: 2.5%; }
+  .navLinks { gap: 0.6rem; }
+}

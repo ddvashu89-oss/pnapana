@@ -6,6 +6,7 @@ import styles from '@/app/Landing.module.css';
 
 type Labels = {
   explore?: string;
+  shop?: string;
   about?: string;
   careGuide?: string;
   contact?: string;
@@ -16,6 +17,7 @@ type Labels = {
 
 const DEFAULT_LABELS: Required<Labels> = {
   explore: 'Explore',
+  shop: 'Shop',
   about: 'About',
   careGuide: 'Care Guide',
   contact: 'Contact',
@@ -67,6 +69,7 @@ export default function MarketingNav({ labels }: { labels?: Labels }) {
         if ((event.target as HTMLElement).closest('a')) close();
       }}>
         <Link href={isLoggedIn ? "/explore" : "/login"} className={styles.navLink} onClick={close}>{l.explore}</Link>
+        <Link href="/shop" className={styles.navLink} onClick={close}>{l.shop}</Link>
         <Link href="/about" className={styles.navLink} onClick={close}>{l.about}</Link>
         <CareGuideLink className={styles.navLink}>{l.careGuide}</CareGuideLink>
         <Link href="/contact" className={styles.navLink} onClick={close}>{l.contact}</Link>

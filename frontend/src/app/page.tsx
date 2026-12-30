@@ -46,7 +46,7 @@ export default function LandingPage() {
   return (
     <div className={styles.page}>
       <a href="#home-content" className={styles.skipLink}>{copy('Skip to content', 'मुख्य जानकारी पर जाएँ')}</a>
-      <MarketingNav labels={{ explore: t('nav.explore'), about: t('nav.about'), careGuide: t('nav.careGuide'), contact: t('nav.contact'), signIn: t('nav.signIn'), getStarted: copy('Get Started', 'शुरू करें'), dashboard: t('nav.dashboard') }} />
+      <MarketingNav labels={{ explore: t('nav.explore'), shop: t('nav.shop'), about: t('nav.about'), careGuide: t('nav.careGuide'), contact: t('nav.contact'), signIn: t('nav.signIn'), getStarted: copy('Get Started', 'शुरू करें'), dashboard: t('nav.dashboard') }} />
       <div id="home-content" tabIndex={-1}>
         <section className={styles.hero} aria-labelledby="landing-title">
           <div className={styles.heroTopline}>

@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Sprout, HeartPulse, Users, UserRound, Compass } from 'lucide-react';
+import { Home, Sprout, HeartPulse, Users, UserRound, Compass, ShoppingBag } from 'lucide-react';
 import { isAppShellRoute } from '@/lib/routePolicy';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { authFetch } from '@/lib/api';
@@ -45,6 +45,7 @@ export default function Sidebar() {
     { href: '/dashboard#garden', label: t('nav.myGarden'), icon: Sprout, active: gardenActive },
     { href: '/plant-doctor', label: t('nav.plantDoctor'), icon: HeartPulse, active: pathname === '/plant-doctor' },
     { href: '/community', label: t('nav.community'), icon: Users, active: pathname === '/community' },
+    { href: '/shop', label: t('nav.shop'), icon: ShoppingBag, active: false },
     { href: '/explore', label: t('nav.explore'), icon: Compass, active: pathname === '/explore' },
   ];
 

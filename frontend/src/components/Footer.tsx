@@ -25,6 +25,7 @@ export default function Footer() {
         <div className={styles.footerLinks}>
           <div className={styles.linkColumn}>
             <h4>{t('footer.company')}</h4>
+            <Link href="/shop/">{t('nav.shop')}</Link>
             <Link href="/about">{t('footer.aboutUs')}</Link>
             <Link href="/contact">{t('footer.contact')}</Link>
           </div>

@@ -25,6 +25,7 @@ import {
   Sparkles,
   Sprout,
   X,
+  ArrowLeft,
 } from 'lucide-react';
 import {
   categories,
@@ -517,6 +518,10 @@ export default function Store() {
             {!ready ? 'Garden supplies' : preview ? 'Sample catalogue · Test UPI' : 'Test checkout · No real payments'}
           </button>
           <div className="shortcuts">
+            <Link href={signed ? '/dashboard/' : '/'}>
+              <ArrowLeft size={16} />
+              {signed ? 'My garden' : 'Home'}
+            </Link>
             <button onClick={() => show('finder')}>
               <Sparkles size={16} />
               Care finder

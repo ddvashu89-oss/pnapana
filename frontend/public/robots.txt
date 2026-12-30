@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /backend/
+
+Sitemap: https://pnapana.live/sitemap.xml
+Sitemap: https://pnapana.live/shop/sitemap.xml
