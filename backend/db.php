@@ -40,7 +40,17 @@ if ($isProduction && ($username === 'root' || $password === '' || $password === 
 }
 
 try {
-    $pdo = new PDO("mysql:host=$host;dbname=$db_name;charset=utf8mb4", $username, $password);
+    // Shared hosting can refuse a connection for a moment when a page sends
+    // several requests at once. Wrong credentials are never retried.
+    for ($attempt = 1; ; $attempt++) {
+        try {
+            $pdo = new PDO("mysql:host=$host;dbname=$db_name;charset=utf8mb4", $username, $password);
+            break;
+        } catch (PDOException $e) {
+            if ($attempt >= 3 || in_array((int)$e->getCode(), [1044, 1045, 1049], true)) throw $e;
+            usleep(250000 * $attempt);
+        }
+    }
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $pdo->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
     $pdo->setAttribute(PDO::ATTR_EMULATE_PREPARES, false);

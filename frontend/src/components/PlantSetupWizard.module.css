@@ -59,11 +59,19 @@
 .back, .primary { min-height: 55px; border-radius: var(--radius-md); padding: 0 24px; display: inline-flex; align-items: center; justify-content: center; gap: 10px; font-weight: 700; }
 .back { justify-self: start; border: 1px solid #bcd1bd; color: #2b6842; background: #ffffffb8; }
 .actionChoices { justify-self: end; display: flex; align-items: center; gap: 16px; }
-.detailsLink { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 8px; color: #205d3d; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
+.detailsLink { display: inline-flex; align-items: center; gap: 6px; min-height: 48px; padding: 0 8px; white-space: nowrap; color: #205d3d; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .detailsLink:focus-visible, .back:focus-visible, .primary:focus-visible { outline: 3px solid #3c8d58; outline-offset: 3px; }
 .primary { justify-self: end; min-width: 220px; background: #075c36; color: white; box-shadow: none; }
 .primary:hover { background: #064b2d; transform: translateY(-1px); }
 .error { color: #a1372b; font-weight: 700; font-size: 13px; margin-top: 14px; padding: 11px 14px; border-radius: var(--radius-md); background: #fff0ed; border: 1px solid #f0c9c1; }
+
+.spot { display: grid; gap: 10px; margin-bottom: 16px; padding: 18px; border-radius: 16px; background: #e8f2e7; }
+.spot p { margin: 0; font-size: 15px; line-height: 1.5; }
+.spot small { font-size: 13px; line-height: 1.5; }
+.spotUpload { position: relative; display: inline-flex; align-items: center; gap: 9px; width: fit-content; min-height: 46px; padding: 0 16px; border: 1px solid #cfdccc; border-radius: 12px; background: #fff; color: #164f37; font-weight: 700; cursor: pointer; }
+.spotUpload input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.spotUpload:focus-within { outline: 3px solid #3c8d58; outline-offset: 3px; }
+.spotUpload:has(input:disabled) { opacity: .6; }
 
 @media (max-width: 900px) {
   .topbar { min-height: 88px; padding: 16px 20px; grid-template-columns: auto 1fr; }
@@ -95,6 +103,9 @@
   .careChecklist { padding: 15px; }
   .actions { grid-template-columns: minmax(92px, auto) 1fr; }
   .back, .primary { min-height: 52px; padding: 0 15px; }
-  .actionChoices { width: 100%; justify-content: flex-end; }
-  .primary { width: auto; }
+  .actions { gap: 6px 12px; }
+  .actionChoices { display: contents; }
+  .detailsLink { grid-column: 1 / -1; order: -1; justify-self: center; min-height: 40px; }
+  .primary { width: 100%; white-space: nowrap; }
+  .main { padding-bottom: 170px; }
 }

@@ -1,6 +1,8 @@
 'use client';
 import { useState } from 'react';
+import { Camera } from 'lucide-react';
 import { authFetch } from '@/lib/api';
+import styles from './PlantSetupWizard.module.css';
 
 type Assessment = { placement: 'indoor' | 'outdoor' | 'unknown'; room: string; observations: string; uncertainty: string };
 export default function GrowingSpotAssessment({ onConfirm }: { onConfirm: (value: Assessment) => void }) {
@@ -21,13 +23,13 @@ export default function GrowingSpotAssessment({ onConfirm }: { onConfirm: (value
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Assessment unavailable. Confirm the details below.'); }
     finally { setBusy(false); }
   }
-  return <section aria-label="Growing spot assessment" style={{ padding: 16, background: '#eef7ef', borderRadius: 12, marginBottom: 16 }}>
+  return <section aria-label="Growing spot assessment" className={styles.spot}>
     <strong>Show us where your plant lives</strong>
     <p>Take a wide photo with the pot, window or balcony and nearby shade. Avoid including people or private details. The photo is sent for AI assessment and is not saved as a location photo.</p>
-    <label>Growing spot photo (optional)<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={event => void analyze(event.target.files?.[0])} /></label>
+    <label className={styles.spotUpload}><Camera size={19} aria-hidden="true" /> Add a photo of the spot (optional)<input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={event => void analyze(event.target.files?.[0])} /></label>
     {busy && <p role="status">Assessing visible surroundings…</p>}
     {error && <p role="alert">{error}</p>}
-    {result && <div><p><strong>Photo estimate:</strong> {result.placement} · {result.room}</p><p>{result.observations}</p><p>{result.uncertainty}</p><button type="button" onClick={() => { onConfirm(result); setResult(null); }}>This matches the current spot</button></div>}
+    {result && <div><p><strong>Photo estimate:</strong> {result.placement} · {result.room}</p><p>{result.observations}</p><p>{result.uncertainty}</p><button type="button" className={styles.back} onClick={() => { onConfirm(result); setResult(null); }}>This matches the current spot</button></div>}
     <small>A photo cannot establish daily sunlight hours or soil moisture. Confirm those below. You can also complete setup without a photo.</small>
   </section>;
 }

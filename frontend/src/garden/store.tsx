@@ -152,15 +152,20 @@ export function GardenProvider({ children }: { children: ReactNode }) {
     const res = await authFetch('garden.php', { method: 'POST', body: JSON.stringify({ action, ...data }), keepalive });
     return res.json();
   }, []);
-  /** Sends a removal that was waiting for Undo. */
-  const flush = useCallback(async (leaving = false) => {
+  /** Sends a removal that was waiting for Undo. It finishes even if the page closes. */
+  const flush = useCallback(async () => {
     const waiting = later.current;
     later.current = null;
     if (!waiting) return;
-    try { await send(waiting.action, waiting.data, leaving); } catch { if (!leaving) void load(); }
-  }, [send, load]);
+    for (let attempt = 0; attempt < 2; attempt++) {
+      try { if ((await send(waiting.action, waiting.data, true)).status === 'success') return; } catch { /* try once more */ }
+      await new Promise(next => setTimeout(next, 800));
+    }
+    await load();
+    note('That could not be removed. Please try again.');
+  }, [send, load, note]);
   useEffect(() => {
-    const leave = () => void flush(true);
+    const leave = () => void flush();
     window.addEventListener('pagehide', leave);
     return () => window.removeEventListener('pagehide', leave);
   }, [flush]);
