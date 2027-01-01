@@ -1,12 +1,11 @@
 'use client';
-import MarketingNav from '@/components/MarketingNav';
+import Story from '@/components/Story';
 import styles from '../Landing.module.css';
 
 export default function About() {
   return (
     <div className={styles.container}>
       {/* Navigation */}
-      <MarketingNav />
 
 
       <main className="ui-page">
@@ -20,6 +19,7 @@ export default function About() {
           <p><strong>Whether you have a single resilient Pothos or a sprawling greenhouse, Pnapana is here to help you grow.</strong></p>
         </div></div>
       </main>
+      <Story />
     </div>
   );
 }

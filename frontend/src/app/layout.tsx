@@ -27,11 +27,11 @@ export default function RootLayout({
       <body>
         <LanguageProvider>
           <MaintenanceGate>
-            <PlantSetupGate />
             <ScratchCards />
             <div className="app-layout">
               <Sidebar />
               <main className="main-content">
+                <PlantSetupGate />
                 {children}
                 <Footer />
               </main>

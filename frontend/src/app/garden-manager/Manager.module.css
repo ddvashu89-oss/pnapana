@@ -1,7 +1,7 @@
 .container { max-width: var(--app-page-width); padding: 38px 34px 120px; margin: 0 auto; color: var(--text-primary); }
 .header { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin: 10px 0 26px; }
 .eyebrow { color: var(--primary-green); font-size: 11px; font-weight: 700; letter-spacing: 2px; }
-.header h1 { margin: 8px 0; font: 600 32px/1.15 var(--font-display); letter-spacing: -.02em; }
+.header h1 { margin: 8px 0; font: 400 32px/1.15 var(--font-display); letter-spacing: -.02em; }
 .header p, .askHeading p { margin: 0; color: var(--text-muted); }
 .headerLink, .sectionHeading > a, .detailsLink { display: inline-flex; align-items: center; gap: 7px; color: var(--primary-green); font-weight: 600; }
 .headerLink { padding: 11px 14px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--glass-bg); white-space: nowrap; }

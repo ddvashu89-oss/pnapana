@@ -78,7 +78,7 @@
 .titleBox h1 {
   font-family: var(--font-display);
   font-size: 34px;
-  font-weight: 500;
+  font-weight: 400;
   margin-bottom: 0.2rem;
 }
 
@@ -489,7 +489,7 @@
 .identity .imageSection .plantImage { width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; border-radius: 0; }
 .identityBody { padding: 18px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 .identityBody > * { margin: 0; min-width: 0; }
-.identityBody .titleBox h1 { font: 600 34px/1.1 var(--font-display); }
+.identityBody .titleBox h1 { font: 400 34px/1.1 var(--font-display); }
 .identityBody .plantStats { box-shadow: none; border: 0; background: var(--bg-tertiary); border-radius: var(--radius-md); }
 .identityBody .purchaseDateForm { background: none; border: 0; padding: 14px 0 0; border-top: 1px solid var(--border-color); border-radius: 0; }
 .container .content .careItem { background: var(--sun-soft); border: 1px solid #f3dc9c; border-radius: var(--radius-lg); padding: 20px; margin-top: 0; }

@@ -1,12 +1,10 @@
 'use client';
-import MarketingNav from '@/components/MarketingNav';
 import styles from '../Landing.module.css';
 
 export default function TermsOfService() {
   return (
     <div className={styles.container}>
       {/* Navigation */}
-      <MarketingNav />
 
 
       {/* Content */}

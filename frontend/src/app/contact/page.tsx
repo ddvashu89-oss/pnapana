@@ -2,7 +2,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { AtSign, Mail } from 'lucide-react';
-import MarketingNav from '@/components/MarketingNav';
 import { getApiUrl } from '@/lib/api';
 import styles from '../Landing.module.css';
 
@@ -53,7 +52,6 @@ export default function Contact() {
   return (
     <div className={styles.container}>
       {/* Navigation */}
-      <MarketingNav />
 
 
       {/* Content */}

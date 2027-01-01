@@ -1,125 +1,102 @@
 'use client';
-import { useState, useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Sprout, HeartPulse, Users, UserRound, Compass, ShoppingBag, Droplets, NotebookPen, Bot, Sun, Cross, Sparkles, Trophy, Settings, Flame } from 'lucide-react';
-import { isAppShellRoute } from '@/lib/routePolicy';
+import { BookOpen, Flame, Flower2, House, Menu, Sprout, UserRound, X } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { authFetch } from '@/lib/api';
 import styles from './Sidebar.module.css';
 
+const HIDDEN = ['/admin', '/login', '/forgot-password', '/reset-password'];
+
 export default function Sidebar() {
   const pathname = usePathname().replace(/\/+$/, '') || '/';
-  const { t, language } = useLanguage();
-  const [hash, setHash] = useState('');
-  const [rewards, setRewards] = useState({ streak_days: 0, coins: 0 });
-  const inApp = isAppShellRoute(pathname);
+  const { language, setLanguage } = useLanguage();
+  const [signedIn, setSignedIn] = useState(false);
+  const [more, setMore] = useState(false);
+  const [streak, setStreak] = useState(0);
+  const visible = !HIDDEN.some(p => pathname === p || pathname.startsWith(p + '/'));
+  const hi = language === 'hi';
+  const tr = (en: string, hindi: string) => (hi ? hindi : en);
 
   useEffect(() => {
-    document.body.classList.toggle('has-sidebar', inApp);
-    const syncHash = () => setHash(window.location.hash);
-    syncHash();
-    window.addEventListener('hashchange', syncHash);
-    window.addEventListener('popstate', syncHash);
-    return () => {
-      document.body.classList.remove('has-sidebar');
-      window.removeEventListener('hashchange', syncHash);
-      window.removeEventListener('popstate', syncHash);
-    };
-  }, [pathname, inApp]);
+    setMore(false);
+    setSignedIn(!!localStorage.getItem('user'));
+    document.body.classList.toggle('has-sidebar', visible);
+    return () => document.body.classList.remove('has-sidebar');
+  }, [pathname, visible]);
 
   useEffect(() => {
-    if (!inApp || !localStorage.getItem('user')) return;
+    if (!visible || !signedIn) return;
     const refresh = () => authFetch('get_gamification.php').then(r => r.json()).then(data => {
-      if (data.status === 'success') setRewards(data);
+      if (data.status === 'success') setStreak(data.streak_days || 0);
     }).catch(() => {});
     refresh();
     window.addEventListener('pnapana:rewards', refresh);
     return () => window.removeEventListener('pnapana:rewards', refresh);
-  }, [inApp]);
+  }, [visible, signedIn]);
 
-  if (!inApp) return null;
-  const gardenActive = pathname === '/plant' || (pathname === '/dashboard' && ['#garden', '#collection'].includes(hash));
-  const links = [
-    { href: '/dashboard', label: t('nav.today'), icon: Home, active: pathname === '/dashboard' && !gardenActive },
-    { href: '/dashboard#garden', label: t('nav.myGarden'), icon: Sprout, active: gardenActive },
-    { href: '/plant-doctor', label: t('nav.plantDoctor'), icon: HeartPulse, active: pathname === '/plant-doctor' },
-    { href: '/community', label: t('nav.community'), icon: Users, active: pathname === '/community' },
-    { href: '/shop', label: t('nav.shop'), icon: ShoppingBag, active: false },
-    { href: '/explore', label: t('nav.explore'), icon: Compass, active: pathname === '/explore' },
+  if (!visible) return null;
+
+  const home = signedIn ? '/dashboard' : '/';
+  const tabs = [
+    { href: home, label: tr('Today', 'आज'), icon: House, active: pathname === home },
+    { href: '/my-plants', label: tr('My plants', 'मेरे पौधे'), icon: Sprout, active: pathname === '/my-plants' || pathname === '/plant' },
+    { href: '/pause', label: tr('Pause', 'सुकून'), icon: Flower2, active: pathname === '/pause' },
+    { href: '/journal', label: tr('Journal', 'डायरी'), icon: BookOpen, active: pathname === '/journal' },
   ];
-
-  const hi = language === 'hi';
-  // The desktop rail has room for the tools that mobile reaches through the profile page.
-  const tools = [
-    { href: '/care', label: t('nav.care'), icon: Droplets },
-    { href: '/journal', label: hi ? 'ग्रोथ जर्नल' : 'Journal', icon: NotebookPen },
-    { href: '/garden-manager', label: hi ? 'प्लांट मैनेजर' : 'Plant Manager', icon: Bot },
-    { href: '/space', label: hi ? 'जगह के लिए पौधे' : 'Plants for your space', icon: Sun },
-    { href: '/remedies', label: hi ? 'घरेलू उपाय' : 'Remedies', icon: Cross },
-    { href: '/rituals', label: t('nav.rituals'), icon: Sparkles },
-    { href: '/rewards', label: hi ? 'इनाम' : 'Rewards', icon: Trophy },
-    { href: '/settings', label: hi ? 'सेटिंग्स' : 'Settings', icon: Settings },
+  const everyone: [string, string][] = [
+    ['/shop', tr('Shop', 'दुकान')],
+    ['/care-guide', tr('Care guide', 'देखभाल गाइड')],
+    ['/about', tr('About', 'हमारे बारे में')],
+    ['/contact', tr('Contact', 'संपर्क')],
   ];
-
-  // Today and My Garden share the dashboard. Handle same-page tab changes
-  // explicitly so selecting an already-open tab still scrolls to its section.
-  const navigateDashboard = (href: string, preventDefault: () => void) => {
-    const targetHash = href.includes('#') ? '#' + href.split('#')[1] : '';
-    setHash(targetHash);
-    if (pathname !== '/dashboard') return;
-    preventDefault();
-    if (window.location.hash !== targetHash || window.location.search) {
-      window.history.pushState(null, '', `/dashboard/${targetHash}`);
-    }
-    if (targetHash) document.getElementById(targetHash.slice(1))?.scrollIntoView();
-    else window.scrollTo({ top: 0, behavior: 'instant' });
-  };
+  const members: [string, string][] = [
+    ['/plant-doctor', tr('Plant Doctor', 'प्लांट डॉक्टर')],
+    ['/community', tr('Community', 'समुदाय')],
+    ['/explore', tr('Explore', 'खोजें')],
+    ['/space', tr('Plants for your space', 'जगह के लिए पौधे')],
+    ['/care', tr('Care schedule', 'देखभाल')],
+    ['/garden-manager', tr('Plant Manager', 'प्लांट मैनेजर')],
+    ['/remedies', tr('Remedies', 'घरेलू उपाय')],
+    ['/rituals', tr('Rituals', 'दिनचर्या')],
+    ['/vacation', tr('Vacation mode', 'छुट्टी मोड')],
+    ['/rewards', tr('Rewards', 'इनाम')],
+    ['/subscription', tr('Your plan', 'आपका प्लान')],
+    ['/settings', tr('Settings', 'सेटिंग्स')],
+  ];
+  const links = signedIn ? [...members, ...everyone] : everyone;
 
   return (
     <>
       <header className={styles.topbar}>
-        <Link href="/dashboard" className={styles.brand} aria-label="Pnapana home" onNavigate={event => navigateDashboard('/dashboard', () => event.preventDefault())}>
-          <span className={styles.brandMark}><img src="/brand/pnapana-mark.png" alt="" /></span>
-          <span>Pnapana</span>
-        </Link>
-        <div className={styles.headerActions}>
-          <Link href="/rewards" className={styles.streak} aria-label={`${rewards.streak_days} day watering streak`}><Flame size={15} aria-hidden="true" className={styles.flame} /> {rewards.streak_days}</Link>
-          <Link href="/rewards" className={styles.coins} aria-label={`${rewards.coins} coins and rewards`}><span className={styles.coinEmblem} aria-hidden="true"><Sprout size={13} strokeWidth={2.2} /></span> {rewards.coins}</Link>
-          <Link href="/you" className={`${styles.profile} ${pathname === '/you' ? styles.profileActive : ''}`} aria-label={t('nav.profile')} aria-current={pathname === '/you' ? 'page' : undefined}><UserRound size={23} strokeWidth={1.7} aria-hidden="true" /></Link>
+        <div className={styles.bar}>
+          <Link href={home} className={styles.brand}><img src="/art/mark.webp" alt="" />Pnapana</Link>
+          <nav className={styles.tabs} aria-label={tr('Main', 'मुख्य')}>
+            {tabs.map(({ href, label, icon: Icon, active }) => (
+              <Link key={label} href={href} className={active ? styles.active : ''} aria-current={active ? 'page' : undefined}><Icon size={18} strokeWidth={1.8} aria-hidden="true" />{label}</Link>
+            ))}
+            <button type="button" className={more ? styles.active : ''} aria-expanded={more} aria-controls="more-menu" onClick={() => setMore(v => !v)}><Menu size={18} strokeWidth={1.8} aria-hidden="true" />{tr('More', 'और')}</button>
+          </nav>
+          <div className={styles.right}>
+            <button type="button" className={styles.lang} onClick={() => setLanguage(hi ? 'en' : 'hi')}>{hi ? 'EN' : 'हिन्दी'}</button>
+            {signedIn && streak > 0 && <Link href="/rewards" className={styles.streak} aria-label={`${streak} ${tr('day streak', 'दिन लगातार')}`}><Flame size={16} aria-hidden="true" />{streak}</Link>}
+            <Link href={signedIn ? '/you' : '/login'} className={styles.round} aria-label={signedIn ? tr('Profile', 'प्रोफ़ाइल') : tr('Sign in', 'साइन इन')}><UserRound size={20} strokeWidth={1.7} aria-hidden="true" /></Link>
+          </div>
         </div>
       </header>
-      <nav className={styles.bottomNav} aria-label="Main navigation">
-        <Link href="/dashboard" className={styles.railBrand} onNavigate={event => navigateDashboard('/dashboard', () => event.preventDefault())}>
-          <img src="/brand/pnapana-mark.png" alt="" />
-          Pnapana
-        </Link>
-        <div className={styles.navLinks}>
-          {links.map(({ href, label, icon: Icon, active }) => (
-            <Link
-              key={href}
-              href={href}
-              onNavigate={event => {
-                if (href.startsWith('/dashboard')) navigateDashboard(href, () => event.preventDefault());
-                else setHash('');
-              }}
-              className={`${styles.navItem} ${active ? styles.active : ''}`}
-              aria-current={active ? 'page' : undefined}
-            >
-              <span className={styles.icon}><Icon size={23} strokeWidth={active ? 2 : 1.7} aria-hidden="true" /></span>
-              <span className={styles.label}>{label}</span>
-            </Link>
-          ))}
+      {more && (
+        <div className={styles.scrim} onClick={() => setMore(false)} onKeyDown={e => { if (e.key === 'Escape') setMore(false); }}>
+          <div id="more-menu" className={styles.sheet} onClick={e => e.stopPropagation()}>
+            <div className={styles.sheetHead}><h2>{tr('More', 'और')}</h2><button type="button" autoFocus className={styles.round} onClick={() => setMore(false)} aria-label={tr('Close', 'बंद करें')}><X size={20} aria-hidden="true" /></button></div>
+            <ul>
+              {links.map(([href, label]) => <li key={href}><Link href={href} aria-current={pathname === href ? 'page' : undefined} onClick={() => setMore(false)}>{label}</Link></li>)}
+              {!signedIn && <li><Link href="/login" onClick={() => setMore(false)}>{tr('Sign in', 'साइन इन')}</Link></li>}
+              {!signedIn && <li><Link href="/login?mode=signup" onClick={() => setMore(false)}>{tr('Create account', 'खाता बनाएँ')}</Link></li>}
+            </ul>
+          </div>
         </div>
-        <div className={styles.railTools}>
-          {tools.map(({ href, label, icon: Icon }) => (
-            <Link key={href} href={href} onNavigate={() => setHash('')} className={`${styles.railItem} ${pathname === href ? styles.active : ''}`} aria-current={pathname === href ? 'page' : undefined}>
-              <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
-              {label}
-            </Link>
-          ))}
-        </div>
-      </nav>
+      )}
     </>
   );
 }

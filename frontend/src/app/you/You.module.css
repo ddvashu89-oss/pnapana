@@ -91,3 +91,7 @@
   .menuList { grid-column: 2; grid-row: 1 / span 4; margin: 0; }
   .logoutBtn { grid-column: 1; grid-row: 3; margin: 0; }
 }
+
+/* Light surfaces to match the reference look. */
+.header { background: #e5eedf; color: var(--text-primary); }
+.header h1, .header p { color: var(--text-primary); }

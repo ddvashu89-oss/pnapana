@@ -1,10 +1,11 @@
 'use client';
+import { useRouter } from 'next/navigation';
 
 import { FormEvent, useCallback, useEffect, useMemo, useState } from 'react';
-import { useRouter } from 'next/navigation';
 import { ArrowRight, Check, CircleAlert, Clock3, Droplets, FlaskConical, ImagePlus, Leaf, NotebookPen, Plane, Plus, RefreshCw, Scale, Sprout, SunMedium, Users, X } from 'lucide-react';
 import { authFetch } from '@/lib/api';
 import Loader from '@/components/Loader';
+import Reflections from '@/components/daily/Reflections';
 import styles from './Journal.module.css';
 
 type Plant = { id: number; name: string; species: string; image_url?: string };
@@ -30,7 +31,6 @@ async function result(response: Response) {
 }
 
 export default function JournalPage() {
-  const router = useRouter();
   const [loading, setLoading] = useState(true); const [busy, setBusy] = useState(false); const [tab, setTab] = useState<Tab>('journal');
   const [plants, setPlants] = useState<Plant[]>([]); const [entries, setEntries] = useState<Entry[]>([]); const [cases, setCases] = useState<Case[]>([]); const [profiles, setProfiles] = useState<Profile[]>([]);
   const [season, setSeason] = useState({ label: 'Seasonal', message: 'Review light, water, and humidity as the season changes.' });
@@ -40,8 +40,10 @@ export default function JournalPage() {
   const [carePlant, setCarePlant] = useState(''); const [care, setCare] = useState({ soil_type: '', pot_size_cm: '', pot_material: 'terracotta', has_drainage: true, last_repotted_on: '', repot_interval_months: '12', fertilizer_name: '', fertilizer_interval_days: '30', last_fertilized_on: '' });
   const [helper, setHelper] = useState({ email: '', starts_on: today, ends_on: plusThree, message: '', plant_id: '', task_type: 'water', instructions: '', due_on: plusThree });
 
+  const router = useRouter();
+  const [guest, setGuest] = useState(false);
   const load = useCallback(async () => {
-    if (!localStorage.getItem('user')) { router.replace('/login'); return; }
+    if (!localStorage.getItem('user')) { setGuest(true); setLoading(false); return; }
     try {
       // Render the workspace as soon as the essential plant list arrives. The
       // secondary timelines can fill in independently instead of blocking the
@@ -60,7 +62,7 @@ export default function JournalPage() {
       setEntries(j.entries || []); setCases(d.cases || []); setProfiles(c.profiles || []); setSeason(c.season || { label: 'Seasonal', message: 'Review light, water, and humidity as the season changes.' }); setInvites(h.sent_invites || []); setTasks(h.assigned_tasks || []);
       if (results.some(item => item.status === 'rejected')) setNotice({ ok: false, text: 'Some Journal details are temporarily unavailable. You can still use the sections that loaded.' });
     } catch (e) { setNotice({ ok: false, text: e instanceof Error ? e.message : 'Could not load the growth workspace.' }); } finally { setLoading(false); }
-  }, [router]);
+  }, []);
   useEffect(() => { load(); }, [load]);
   useEffect(() => { const p = profiles.find(x => String(x.plant_id) === carePlant); setCare(p ? { soil_type: p.soil_type || '', pot_size_cm: p.pot_size_cm || '', pot_material: p.pot_material || 'terracotta', has_drainage: p.has_drainage !== 0, last_repotted_on: p.last_repotted_on || '', repot_interval_months: String(p.repot_interval_months || 12), fertilizer_name: p.fertilizer_name || '', fertilizer_interval_days: String(p.fertilizer_interval_days || 30), last_fertilized_on: p.last_fertilized_on || '' } : { soil_type: '', pot_size_cm: '', pot_material: 'terracotta', has_drainage: true, last_repotted_on: '', repot_interval_months: '12', fertilizer_name: '', fertilizer_interval_days: '30', last_fertilized_on: '' }); }, [carePlant, profiles]);
   const byId = useMemo(() => new Map(entries.map(e => [e.id, e])), [entries]);
@@ -73,9 +75,10 @@ export default function JournalPage() {
   const invite = (e: FormEvent) => { e.preventDefault(); send('caregiver_tasks.php', JSON.stringify({ action: 'invite', email: helper.email, starts_on: helper.starts_on, ends_on: helper.ends_on, message: helper.message, tasks: [{ plant_id: Number(helper.plant_id), task_type: helper.task_type, instructions: helper.instructions, due_on: helper.due_on }] })); };
   const taskAction = (action: string, payload: Record<string, unknown>) => send('caregiver_tasks.php', JSON.stringify({ action, ...payload }));
   if (loading) return <Loader fullScreen label="Opening your plant journal..." />;
+  if (guest) return <Reflections guest />;
 
   const plantOptions = plants.map(p => <option key={p.id} value={p.id}>{p.name} · {p.species}</option>);
-  return <main className={styles.page}>
+  return <><Reflections /><main className={styles.page}>
     <header className="ui-banner" style={{ '--banner-image': "url('/plants/peace.webp')" } as React.CSSProperties}><div><h1>Healthy plants, happier spaces.</h1><p>Capture growth, coordinate care, and follow every plant&apos;s story.</p></div><div className="ui-banner-actions"><button onClick={load}><RefreshCw size={17} />Refresh</button></div></header>
     {notice && <div className={`${styles.notice} ${notice.ok ? styles.success : styles.error}`} role="status">{notice.ok ? <Check size={18} /> : <CircleAlert size={18} />}<span>{notice.text}</span><button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><X size={16} /></button></div>}
     <section className={styles.season}><SunMedium size={28} /><div><span>Seasonal care adjustment</span><h2>{season.label} care is active</h2><p>{season.message}</p></div><ArrowRight size={22} /></section>
@@ -86,7 +89,7 @@ export default function JournalPage() {
       {tab === 'care' && <Layout title="Soil, pot & feeding" icon={<FlaskConical size={24} />} form={<form className={styles.form} onSubmit={saveCare}><Select label="Plant" value={carePlant} onChange={setCarePlant}>{plantOptions}</Select><Field label="Soil mix" value={care.soil_type} onChange={v => setCare(x => ({ ...x, soil_type: v }))} placeholder="Airy aroid mix" /><div className={styles.row}><Field label="Pot size (cm)" type="number" value={care.pot_size_cm} onChange={v => setCare(x => ({ ...x, pot_size_cm: v }))} /><Select label="Pot material" value={care.pot_material} onChange={v => setCare(x => ({ ...x, pot_material: v }))}><option value="terracotta">Terracotta</option><option value="ceramic">Ceramic</option><option value="plastic">Plastic</option><option value="fabric">Fabric</option></Select></div><label className={styles.checkbox}><input type="checkbox" checked={care.has_drainage} onChange={e => setCare(x => ({ ...x, has_drainage: e.target.checked }))} />Pot has drainage</label><div className={styles.row}><Field label="Last repotted" type="date" value={care.last_repotted_on} onChange={v => setCare(x => ({ ...x, last_repotted_on: v }))} /><Field label="Repeat (months)" type="number" value={care.repot_interval_months} onChange={v => setCare(x => ({ ...x, repot_interval_months: v }))} /></div><Field label="Fertilizer" value={care.fertilizer_name} onChange={v => setCare(x => ({ ...x, fertilizer_name: v }))} placeholder="Balanced liquid feed" /><div className={styles.row}><Field label="Last fertilized" type="date" value={care.last_fertilized_on} onChange={v => setCare(x => ({ ...x, last_fertilized_on: v }))} /><Field label="Repeat (days)" type="number" value={care.fertilizer_interval_days} onChange={v => setCare(x => ({ ...x, fertilizer_interval_days: v }))} /></div><Submit busy={busy} text="Save care details" /></form>} content={<>{profiles.map(p => <article className={styles.careCard} key={p.plant_id}><div><Sprout size={22} /><h3>{p.plant_name}</h3><p>{p.species}</p></div><span><Droplets size={17} /><b>Seasonal soil check</b>{p.seasonal_soil_check_days} days</span><span><RefreshCw size={17} /><b>Next repot</b>{fmt(p.next_repot_on)}</span><span><FlaskConical size={17} /><b>Next feed</b>{fmt(p.next_fertilizer_on)}</span></article>)}</>} />}
       {tab === 'caregivers' && <Layout title="Assign a trusted caregiver" icon={<Plane size={24} />} form={<form className={styles.form} onSubmit={invite}><Field label="Registered Pnapana email" type="email" required value={helper.email} onChange={v => setHelper(x => ({ ...x, email: v }))} /><div className={styles.row}><Field label="Trip starts" type="date" value={helper.starts_on} onChange={v => setHelper(x => ({ ...x, starts_on: v }))} /><Field label="Trip ends" type="date" value={helper.ends_on} onChange={v => setHelper(x => ({ ...x, ends_on: v }))} /></div><Select label="Plant" value={helper.plant_id} onChange={v => setHelper(x => ({ ...x, plant_id: v }))}>{plantOptions}</Select><div className={styles.row}><Select label="Task" value={helper.task_type} onChange={v => setHelper(x => ({ ...x, task_type: v }))}><option value="water">Water</option><option value="soil_check">Check soil</option><option value="fertilize">Fertilize</option><option value="rotate">Rotate</option><option value="health_check">Health check</option></Select><Field label="Due on" type="date" value={helper.due_on} onChange={v => setHelper(x => ({ ...x, due_on: v }))} /></div><Area label="Instructions" value={helper.instructions} onChange={v => setHelper(x => ({ ...x, instructions: v }))} /><Field label="Invitation message" value={helper.message} onChange={v => setHelper(x => ({ ...x, message: v }))} /><Submit busy={busy} text="Send assignment" /></form>} content={<>{Array.from(new Map(tasks.filter(t => t.status === 'pending').map(t => [t.invite_id, t])).values()).map(t => <article className={styles.invite} key={t.invite_id}><h3>{t.owner_name} invited you</h3><p>{fmt(t.starts_on)} – {fmt(t.ends_on)}</p><div><button onClick={() => taskAction('respond', { invite_id: t.invite_id, response: 'decline' })}>Decline</button><button onClick={() => taskAction('respond', { invite_id: t.invite_id, response: 'accept' })}>Accept</button></div></article>)}{tasks.filter(t => t.status === 'accepted' && t.task_id).map(t => <article className={styles.task} key={t.task_id}><Sprout size={20} /><div><em>{t.task_type?.replace('_', ' ')}</em><h3>{t.plant_name}</h3><p>{t.instructions}</p><small>Due {fmt(t.due_on)} · from {t.owner_name}</small></div>{t.completed_at ? <b><Check size={16} />Done</b> : <button onClick={() => taskAction('complete', { task_id: t.task_id })}><Check size={16} />Mark done</button>}</article>)}{invites.map(i => <article className={styles.sent} key={i.id}><div><em>{i.status}</em><h3>{i.caregiver_name}</h3><p>{i.caregiver_email}</p></div><strong>{i.completed_count || 0}/{i.task_count || 0}<small>tasks done</small></strong></article>)}</>} />}
     </>}
-  </main>;
+    </main></>;
 }
 
 function Layout({ title, icon, form, content }: { title: string; icon: React.ReactNode; form: React.ReactNode; content: React.ReactNode }) { return <div className={styles.columns}><section className={styles.panel}><header><div><span>Plant care</span><h2>{title}</h2></div>{icon}</header>{form}</section><section className={styles.timeline}>{content}</section></div>; }

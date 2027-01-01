@@ -1,7 +1,6 @@
 'use client';
 import Link from 'next/link';
 import { CloudDrizzle, Droplets, FlaskConical, Sprout, Sun, Thermometer } from 'lucide-react';
-import MarketingNav from '@/components/MarketingNav';
 import styles from '../Landing.module.css';
 
 const TOPICS = [
@@ -40,7 +39,6 @@ const TOPICS = [
 export default function CareGuide() {
   return (
     <div className={styles.container}>
-      <MarketingNav />
 
 
       <main className="ui-page">

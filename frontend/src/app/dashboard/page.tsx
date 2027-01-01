@@ -1,9 +1,11 @@
 'use client';
+import { CareHero, DayLine, MomentsRow, PopularPlants } from '@/components/daily/Today';
+import daily from '@/components/daily/daily.module.css';
 import { useEffect, useState, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { Droplets, Compass, HeartPulse, FlaskConical, ScanLine, Sprout, ArrowUpRight, Globe, Sun, Heart, Sparkles, Plane, BookOpen, ArrowRight, CalendarDays, CircleAlert, CircleCheck, Clock3, RefreshCw, Leaf, ChevronDown, Trash2 } from 'lucide-react';
+import { Droplets, Compass, HeartPulse, FlaskConical, ScanLine, Sprout, ArrowUpRight, Globe, Sun, Heart, Sparkles, Plane, BookOpen, ArrowRight, CircleAlert, CircleCheck, Clock3, RefreshCw, Leaf, ChevronDown, Trash2 } from 'lucide-react';
 import WeatherCard from '@/components/WeatherCard';
 import { useWeather } from '@/lib/hooks/useWeather';
 import { getWeatherSnapshot } from '@/lib/weatherStore';
@@ -11,8 +13,6 @@ import { useLanguage } from '@/lib/i18n/LanguageContext';
 import Loader from '@/components/Loader';
 import PlantSetupWizard, { PlantSetupValues, SetupPlant } from '@/components/PlantSetupWizard';
 import PlantIdentificationWizard, { ConfirmedPlantIdentification } from '@/components/PlantIdentificationWizard';
-import LivingGarden from '@/components/LivingGarden';
-import DailyLeaf from '@/components/DailyLeaf';
 import { authFetch } from '@/lib/api';
 import styles from './Home.module.css';
 import { gardenHealth, type HealthCategory } from './dashboardHealth';
@@ -25,6 +25,12 @@ export default function Home() {
   const [plantsLoading, setPlantsLoading] = useState(true);
   const [plantsError, setPlantsError] = useState(false);
   const plantsRequest = useRef(0);
+  const [showMore, setShowMore] = useState(false);
+  // Links such as /dashboard#garden point inside the folded section.
+  useEffect(() => { if (window.location.hash) setShowMore(true); }, []);
+  useEffect(() => {
+    if (showMore && window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+  }, [showMore]);
   const [showAllCare, setShowAllCare] = useState(false);
   const [thirstyPlants, setThirstyPlants] = useState<number[]>([]);
   const [careReminders, setCareReminders] = useState<any[]>([]);
@@ -136,6 +142,12 @@ export default function Home() {
 
   useEffect(() => {
     const syncNavigation = () => {
+      const add = new URLSearchParams(window.location.search).get('add');
+      if (add) {
+        setNewPlant(current => ({ ...current, name: add, species: add }));
+        setIsAddPlantModalOpen(true);
+        window.history.replaceState(null, '', '/dashboard');
+      }
       if (new URLSearchParams(window.location.search).get('action') === 'scan') {
         setIsIdentificationOpen(true);
         window.history.replaceState(null, '', '/dashboard');
@@ -420,7 +432,7 @@ export default function Home() {
     });
   };
 
-  const handleWaterPlant = async (id: number): Promise<boolean> => {
+  const handleWaterPlant = async (id: number) => {
     try {
       const res = await authFetch('water_plant.php', {
         method: 'POST',
@@ -436,12 +448,10 @@ export default function Home() {
           ? `${plant?.name || 'पौधे'} की देखभाल दर्ज हो गई। अगली बार पानी देने से पहले मिट्टी जाँचें।`
           : `${plant?.name || 'Your plant'}’s watering is recorded. Check the soil again before the next watering.`);
         window.dispatchEvent(new Event('pnapana:rewards'));
-        return true;
       }
     } catch(e) {
       console.error(e);
     }
-    return false;
   };
 
   const toggleFavorite = async (id: number, favorite: boolean) => {
@@ -704,17 +714,23 @@ export default function Home() {
         </motion.div>
       )}
 
-      <header className="ui-banner" style={{ '--banner-image': "url('/plants/interior.webp')" } as React.CSSProperties}>
-        <div>
-          <p className={styles.dashboardDate}><CalendarDays size={15} />{new Date().toLocaleDateString(hi ? 'hi-IN' : 'en-IN', { weekday: 'long', month: 'long', day: 'numeric' })}</p>
-          <h1>{copy('Hello', 'नमस्ते')}, {user.name.split(' ')[0] || copy('gardener', 'माली')}</h1>
-        </div>
-        <div className="ui-banner-actions">
-          <button onClick={() => setIsIdentificationOpen(true)}><ScanLine size={19} />{copy('Scan a plant', 'पौधा स्कैन करें')}</button>
-          <Link href="/plant-doctor"><HeartPulse size={18} />{t('nav.plantDoctor')}</Link>
-        </div>
-      </header>
+      <DayLine name={user.name.split(' ')[0]} />
+      <CareHero
+        title={!plants.length ? (hi ? <>आज आपके पौधे को <em>क्या चाहिए?</em></> : <>What does your plant <em>need today?</em></>)
+          : priorityPlant ? <>{copy('Check on', 'आज देखें')} <em>{priorityPlant.plant.name}</em></>
+          : <>{copy('All caught up', 'आज का काम')} <em>{copy('for today.', 'पूरा हुआ।')}</em></>}
+        line={!plants.length ? copy('Add a plant you already own. Get care tips for its spot, soil and local weather.', 'अपने घर का पौधा जोड़ें। उसकी जगह, मिट्टी और मौसम के हिसाब से देखभाल जानें।')
+          : priorityPlant ? careMessage(priorityPlant) : copy('Take a quiet moment with your plants.', 'अपने पौधों के साथ थोड़ा समय बिताएँ।')}>
+        {priorityPlant
+          ? <Link href="/my-plants" className={daily.primary}><Droplets size={19} />{copy('Check soil', 'मिट्टी देखें')}</Link>
+          : <button type="button" className={daily.primary} onClick={() => setIsIdentificationOpen(true)}><ScanLine size={19} />{copy('Add a plant', 'पौधा जोड़ें')}</button>}
+        <Link href="/plant-doctor" className={daily.link}>{copy('Plant help', 'पौधे की मदद')}</Link>
+      </CareHero>
+      {!plantsLoading && !plants.length && <PopularPlants signedIn />}
+      <MomentsRow />
 
+      <details className={daily.more} open={showMore || Boolean(plantsError)} onToggle={e => setShowMore(e.currentTarget.open)}>
+        <summary>{copy('More about your garden', 'आपके बगीचे के बारे में और')}<ChevronDown size={18} aria-hidden="true" /></summary>
       <div className={styles.dashGrid}>
         <div className={styles.dashMain}>
         <div className={styles.slotToday}>
@@ -742,26 +758,6 @@ export default function Home() {
             {health.entries.length > 4 && <button type="button" className={styles.moreCare} aria-expanded={showAllCare} onClick={() => setShowAllCare(value => !value)}>{showAllCare ? copy('Show less', 'कम दिखाएँ') : copy(`Show all ${health.total} plants`, `सभी ${health.total} पौधे देखें`)} <ChevronDown size={16} className={showAllCare ? styles.rotateIcon : undefined}/></button>}
           </div>}
       </section>
-        </div>
-        <div className={styles.slotPlay}>
-      <LivingGarden
-        hi={hi}
-        loading={plantsLoading}
-        unavailable={gardenUnavailable}
-        onWater={handleWaterPlant}
-        onScan={() => setIsIdentificationOpen(true)}
-        plants={[...health.entries].sort((a, b) => Number(a.plant.id) - Number(b.plant.id)).map(entry => ({
-          id: Number(entry.plant.id),
-          name: entry.plant.name,
-          species: entry.plant.species,
-          image: entry.plant.image_url || '',
-          mood: entry.category,
-          moodLabel: healthLabels[entry.category],
-          message: careMessage(entry),
-          canWater: entry.needsSoil && !entry.needsAttention,
-          needsAttention: entry.needsAttention,
-        }))}
-      />
         </div>
         <div className={styles.slotCollection}>
       {/* --- PLANT COLLECTION --- */}
@@ -938,9 +934,6 @@ export default function Home() {
           </div>
         </section>
         </div>
-        <div className={styles.slotLeaf}>
-      <DailyLeaf key={user.id} userId={user.id} hi={hi} />
-        </div>
         <div className={styles.slotWeather}>
       <section className={styles.weatherSection}><div className={styles.sectionHeader}><div><h2>{copy('Your local weather', 'स्थानीय मौसम')}</h2><p>{copy('Plan care around today’s conditions.', 'आज के मौसम के अनुसार देखभाल करें।')}</p></div></div><WeatherCard /></section>
         </div>
@@ -957,9 +950,7 @@ export default function Home() {
         </aside>
       </div>
 
-      <button className={styles.fabButton} onClick={() => setIsIdentificationOpen(true)} aria-label={copy('Scan a plant', 'पौधा स्कैन करें')} title={copy('Scan a plant', 'पौधा स्कैन करें')}>
-        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-      </button>
+      </details>
 
     </div>
   );

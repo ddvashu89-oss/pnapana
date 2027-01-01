@@ -1,5 +1,5 @@
 .pna-store {
-  --font-sans: 'Karla', system-ui, sans-serif;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
   --font-display: 'Fraunces', Georgia, serif;
   --primary-green: #164c34;
   --pine: #113d2a;
@@ -2690,5 +2690,12 @@ html:has(.pna-store dialog[open]) {
   .pna-store .shelf:nth-of-type(odd) { padding: 14px; }
   .pna-store .card { padding: 6px; }
 }
-.pna-store .shelf-head h2 { font: 600 clamp(1.6rem, 2.8vw, 2.2rem) / 1.15 var(--font-display); }
+.pna-store .shelf-head h2 { font: 400 clamp(1.6rem, 2.8vw, 2.2rem) / 1.15 var(--font-display); }
 @media (max-width: 740px) { .pna-store .hero-art { position: absolute; inset: 0; width: 100%; max-width: 100%; -webkit-mask-image: none; mask-image: none; opacity: 0.35; } }
+
+/* Light surfaces to match the reference look. */
+.pna-store .hero { background: #e5eedf; }
+.pna-store .hero h1 { color: var(--text-primary, #203f31); font-weight: 400; }
+.pna-store .hero h1 em { color: #577451; }
+.pna-store .hero p { color: #4d6050; }
+.pna-store .hero .solid { background: #25543e; color: #fffdf7; border-radius: 50px; }

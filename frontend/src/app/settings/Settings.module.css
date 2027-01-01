@@ -67,7 +67,7 @@
 
 .header h1 {
   font-size: 34px;
-  font-weight: 600;
+  font-weight: 400;
   color: var(--text-primary);
   font-family: var(--font-display);
   letter-spacing: -.02em;
@@ -497,3 +497,7 @@ input:checked + .slider:before { transform: translateX(24px); }
   .settingsContent > :nth-child(2) { grid-column: 1; grid-row: 2 / span 3; }
   .settingsContent > :nth-child(n+6) { grid-column: 1 / -1; }
 }
+
+/* Light surfaces to match the reference look. */
+.settingsContent > :first-child { background: #e5eedf; border-color: #e5eedf; }
+.settingsContent > :first-child h2, .settingsContent > :first-child p { color: var(--text-primary); }

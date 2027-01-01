@@ -1,6 +1,6 @@
 .page { --ink: #203e30; --muted: #58685d; --paper: var(--bg-primary); --line: #d9dfd3; --clay: #995336; background: var(--paper); color: var(--ink); }
 .page svg { flex-shrink: 0; }
-.page h1, .page h2 { font-family: var(--font-display); font-weight: 500; letter-spacing: -.045em; white-space: pre-line; }
+.page h1, .page h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -.045em; white-space: pre-line; }
 .page h2 { font-size: clamp(34px, 3.5vw, 49px); line-height: 1.16; }
 .page p { line-height: 1.65; }
 .page a:focus-visible, .page button:focus-visible, .page summary:focus-visible { outline: 3px solid var(--clay); outline-offset: 5px; }
@@ -184,21 +184,6 @@
   .finalCta h2 { font-size: 39px; }
 }
 
-/* Hero: a forest room with the plant in it. */
-.hero { max-width: none; margin: 0; padding: 20px max(24px, calc((100% - 1184px) / 2)) 0; background: var(--forest-deep); color: #fff; }
-.hero .heroTopline { justify-content: flex-end; margin-bottom: 8px; }
-.hero .languageSwitch button { color: #b9ccbb; }
-.hero .languageSwitch button[aria-pressed='true'] { color: #fff; }
-.hero .heroGrid { grid-template-columns: 1.15fr .85fr; gap: 56px; padding-bottom: 48px; }
-.hero h1 { font-size: clamp(46px, 6.4vw, 92px); line-height: 1.02; color: #fbf7ea; }
-.hero h1 em { color: var(--leaf-light); }
-.hero .heroCopy > p { color: #cbdccb; }
-.hero .primaryCta { background: var(--sun); color: var(--forest-deep); }
-.hero .primaryCta:hover { background: #ffe09a; }
-.hero .textLink { color: #fff; }
-.hero .heroPortrait { height: 560px; border-radius: 280px 280px 24px 24px; background: var(--forest); }
-.hero .productStrip { margin: 0 calc(50% - 50vw); padding: 20px max(24px, calc((100vw - 1184px) / 2)); background: var(--sun); color: var(--forest-deep); border: 0; }
-.hero .productStrip > span { color: var(--forest-deep); }
 .sectionHeading h2, .intelligenceIntro h2, .missionCopy h2, .faqIntro h2, .finalCta h2 { font-size: clamp(34px, 4.6vw, 60px); line-height: 1.05; white-space: pre-line; }
 /* Steps stagger, each with its own photograph. */
 .stepGrid { gap: 24px; align-items: start; padding-bottom: 48px; }
@@ -224,13 +209,23 @@
 .finalCta > svg { color: var(--leaf-light); }
 .finalCta .primaryCta { background: var(--sun); color: var(--forest-deep); }
 @media (max-width: 900px) {
-  .hero .heroGrid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .hero .heroPortrait { height: 420px; border-radius: 180px 180px 24px 24px; }
+  .unused .heroGrid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .unused .heroPortrait { height: 420px; border-radius: 180px 180px 24px 24px; }
   .stepGrid { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
   .stepGrid .step:nth-child(n) { transform: none; }
   .featureGrid { grid-template-columns: minmax(0, 1fr); }
   .featureGrid .feature:nth-child(n) { grid-column: auto; }
 }
 
-.hero { padding-top: 104px; }
 @media (min-width: 901px) { .featureGrid .feature:nth-child(6) { grid-column: 1 / -1; } }
+
+.section { max-width: 1216px; }
+.featureGrid .feature:nth-child(1) { background: #e5eedf; color: var(--text-primary); }
+.featureGrid .feature:nth-child(1) p { color: var(--text-secondary); }
+.featureGrid .feature:nth-child(1) svg { color: var(--primary-green); }
+.intelligence { background: #eeeaf6; }
+.finalCta { background: #e5eedf; color: var(--text-primary); }
+.finalCta h2 { color: var(--text-primary); }
+.finalCta p, .finalCta .finalNote { color: var(--text-secondary); }
+.finalCta > svg { color: var(--primary-green); }
+.finalCta .primaryCta { background: var(--primary-green); color: #fffdf7; border-radius: 50px; }

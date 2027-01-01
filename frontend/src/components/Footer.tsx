@@ -1,44 +1,29 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { isPublicMarketingRoute } from '@/lib/routePolicy';
+import { MapPin } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
+import { useSky } from '@/components/daily/Today';
 import styles from './Footer.module.css';
 
 export default function Footer() {
   const pathname = usePathname();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const { city } = useSky();
 
-  // Only show the marketing footer on public marketing routes
-  if (!isPublicMarketingRoute(pathname)) {
-    return null;
-  }
+  if (/^\/(admin|login|forgot-password|reset-password)(\/|$)/.test(pathname)) return null;
 
   return (
     <footer className={styles.footer}>
-      <div className={styles.footerContainer}>
-        <div className={styles.footerBrand}>
-          <h2>Pnapana</h2>
-          <p>{t('footer.tagline')}</p>
-        </div>
-
-        <div className={styles.footerLinks}>
-          <div className={styles.linkColumn}>
-            <h4>{t('footer.company')}</h4>
-            <Link href="/shop/">{t('nav.shop')}</Link>
-            <Link href="/about">{t('footer.aboutUs')}</Link>
-            <Link href="/contact">{t('footer.contact')}</Link>
-          </div>
-          <div className={styles.linkColumn}>
-            <h4>{t('footer.legal')}</h4>
-            <Link href="/privacy-policy">{t('footer.privacyPolicy')}</Link>
-            <Link href="/terms-of-service">{t('footer.termsOfService')}</Link>
-          </div>
-        </div>
-      </div>
-      <div className={styles.footerBottom}>
-        <p>{t('footer.rights', { year: new Date().getFullYear() })}</p>
-      </div>
+      <p className={styles.tagline}>{language === 'hi' ? 'बस पनपने दो।' : 'Bas Panapne Do.'}</p>
+      <nav className={styles.links} aria-label={t('footer.company')}>
+        <Link href="/shop/">{t('nav.shop')}</Link>
+        <Link href="/about">{t('footer.aboutUs')}</Link>
+        <Link href="/contact">{t('footer.contact')}</Link>
+        <Link href="/privacy-policy">{t('footer.privacyPolicy')}</Link>
+        <Link href="/terms-of-service">{t('footer.termsOfService')}</Link>
+      </nav>
+      <span className={styles.city}><MapPin size={15} aria-hidden="true" />{city}</span>
     </footer>
   );
 }

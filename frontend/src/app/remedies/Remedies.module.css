@@ -1,14 +1,14 @@
 .container { max-width: var(--app-page-width); min-height: calc(100vh - 60px); padding: 34px 28px 120px; margin: 0 auto; color: var(--text-primary); }
 .header { margin: 6px 0 24px; }
 .eyebrow { color: var(--primary-green); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; }
-.header h1 { margin: 7px 0 6px; font: 600 32px/1.15 var(--font-display); letter-spacing: -.02em; }
+.header h1 { margin: 7px 0 6px; font: 400 32px/1.15 var(--font-display); letter-spacing: -.02em; }
 .header p { margin: 0; color: var(--text-secondary); font-size: 15px; line-height: 1.55; }
 .plantPicker { display: grid; gap: 8px; margin: 20px 0; padding: 16px; border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--bg-secondary); }
 .plantPicker label { color: var(--text-secondary); font-size: 12px; font-weight: 700; }
 .plantPicker select { width: 100%; min-height: 44px; padding: 0 12px; border: 1px solid var(--border-color); border-radius: var(--radius-md); background: var(--bg-primary); color: var(--text-primary); font: inherit; }
 .plantPicker p { margin: 2px 0 0; color: var(--text-secondary); font-size: 12px; line-height: 1.5; }
 .weatherSection { margin: 22px 0; }
-.weatherSection h2 { margin: 0 0 12px; font: 600 19px/1.35 var(--font-display); }
+.weatherSection h2 { margin: 0 0 12px; font: 400 19px/1.35 var(--font-display); }
 .safetyNote { display: flex; align-items: flex-start; gap: 11px; padding: 13px 15px; border: 1px solid #e2e8d5; border-radius: var(--radius-md); background: #f5f7ee; }
 .safetyNote > span { display: grid; place-items: center; flex: 0 0 auto; width: 30px; height: 30px; border-radius: var(--radius-sm); color: #416d48; background: #e7eedc; }
 .safetyNote p { margin: 1px 0 0; color: #53624f; font-size: 12px; line-height: 1.55; }
@@ -16,7 +16,7 @@
 .search input { flex: 1; min-width: 0; border: 0; outline: none; background: transparent; color: var(--text-primary); font: inherit; }
 .search:focus-within { border-color: var(--primary-green); box-shadow: 0 0 0 3px rgba(48,124,70,.1); }
 .resultsHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
-.resultsHeader h2 { margin: 0; font: 600 21px var(--font-display); }
+.resultsHeader h2 { margin: 0; font: 400 21px var(--font-display); }
 .resultsHeader > span { display: grid; place-items: center; min-width: 30px; height: 28px; padding: 0 8px; border-radius: var(--radius-lg); color: var(--primary-green); background: rgba(48,124,70,.1); font-size: 12px; font-weight: 700; }
 .grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }
 .card { min-height: 220px; padding: 18px; border: 1px solid var(--border-color); border-radius: var(--radius-lg); background: var(--bg-secondary); }

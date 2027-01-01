@@ -58,7 +58,7 @@ export default function AdminOverview() {
         <>
           <header className="ui-banner" style={{ '--banner-image': "url('/plants/jungle.webp')" } as React.CSSProperties}>
             <div>
-              <h2 style={{ fontSize: 'clamp(40px, 6vw, 68px)', lineHeight: 1, color: '#fff' }}>{stats.total_plants}</h2>
+              <h2 style={{ fontSize: 'clamp(40px, 6vw, 68px)', lineHeight: 1 }}>{stats.total_plants}</h2>
               <p>plants in the care of {stats.total_users} {stats.total_users === 1 ? 'grower' : 'growers'}. Collection health {stats.system_health}%.</p>
             </div>
             <div className="ui-banner-actions">

@@ -43,10 +43,7 @@ export default function ScratchCards() {
       next.forEach(c => known.current.add(c.id));
       setCards(next);
       // Identification happens mid-wizard, so it only shows the gift button.
-      // Watering has its own animation; let it play before the card covers it.
-      if (popUp && fresh && fresh.activity !== 'identify') {
-        window.setTimeout(() => setActive(current => current ?? fresh), fresh.activity === 'water_plant' ? 1800 : 0);
-      }
+      if (popUp && fresh && fresh.activity !== 'identify') setActive(current => current ?? fresh);
     } catch { /* Rewards must never get in the way of the page. */ }
   }, []);
 

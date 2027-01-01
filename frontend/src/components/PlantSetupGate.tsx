@@ -31,5 +31,5 @@ export default function PlantSetupGate() {
   }
   if (!plants.length || !isAppShellRoute(pathname)) return null;
   if (open) return <PlantSetupWizard key={plants[0].id} plant={plants[0]} editing busy={busy} serverError={error} onBack={() => setOpen(false)} onComplete={save} />;
-  return <aside style={{padding:12,background:'#eef7ef',color:'#244d32'}}><button type="button" onClick={() => setOpen(true)}>Verify growing spot for {plants[0].name}</button> · {plants.length} plant(s) need a spot review.</aside>;
+  return <aside style={{width:'min(89%,1120px)',margin:'12px auto 0',padding:'10px 16px',borderRadius:14,background:'var(--accent-green-dim)',color:'var(--text-primary)',fontSize:14}}><button type="button" onClick={() => setOpen(true)}>Verify growing spot for {plants[0].name}</button> · {plants.length} plant(s) need a spot review.</aside>;
 }

@@ -320,7 +320,7 @@
 @media (max-width: 600px) { .container { padding: 26px 20px 40px; } }
 
 .currentCard { background: var(--forest); border-color: var(--forest); color: #fff; padding: 32px; border-radius: var(--radius-xl); }
-.currentCard h2 { font: 600 clamp(38px, 5vw, 60px)/1.05 var(--font-display); color: #fff; }
+.currentCard h2 { font: 400 clamp(38px, 5vw, 60px)/1.05 var(--font-display); color: #fff; }
 .currentCard .muted, .currentCard .eyebrow, .currentCard .usageLimit { color: #cbdccb; }
 .currentCard .usageValue { color: var(--sun); }
 @media (min-width: 1100px) {
@@ -329,3 +329,9 @@
   .container > .planGrid { grid-column: 1; grid-template-columns: minmax(0, 1fr); margin: 0; }
   .container > .payCard { grid-column: 2; margin: 0; }
 }
+
+/* Light surfaces to match the reference look. */
+.currentCard { background: #e5eedf; border-color: #e5eedf; color: var(--text-primary); }
+.currentCard h2 { color: var(--text-primary); }
+.currentCard .muted, .currentCard .eyebrow, .currentCard .usageLimit { color: var(--text-secondary); }
+.currentCard .usageValue { color: var(--primary-green); }

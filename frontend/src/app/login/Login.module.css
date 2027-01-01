@@ -110,7 +110,7 @@
 .header h1 {
   font-family: var(--font-display);
   font-size: 2.2rem;
-  font-weight: 600;
+  font-weight: 400;
   margin-bottom: 0.5rem;
   background: var(--grad-premium);
   -webkit-background-clip: text;
@@ -231,7 +231,7 @@
 .container .photoPanel { grid-column: 2; grid-row: 1; margin: 16px; border-radius: 32px; }
 .container .card { background: none; border: 0; box-shadow: none; width: min(100%, 400px); }
 .container .header { text-align: left; }
-.container .header h1 { font: 600 clamp(34px, 3.6vw, 48px)/1.08 var(--font-display); }
+.container .header h1 { font: 400 clamp(34px, 3.6vw, 48px)/1.08 var(--font-display); }
 .container .photoQuote p { font-family: var(--font-display); font-size: 2.2rem; line-height: 1.2; }
 @media (max-width: 900px) {
   .container { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
@@ -239,3 +239,14 @@
   .container .formPanel { grid-column: 1; grid-row: 2; }
   .container .photoQuote p { font-size: 1.4rem; }
 }
+
+/* The window-garden illustration on a pale panel. */
+.container .photoPanel { background: #f3eee0; }
+.container .photoPanel img { object-fit: cover; object-position: top; }
+.container .photoPanel::after { display: none; }
+.container .photoQuote { color: var(--text-primary); text-shadow: none; background: none; }
+.container .photoQuote :is(p, span) { color: var(--text-primary); }
+
+/* Show only the woman at the window, not the pot sprites under it. */
+.container .photoPanel img { top: 50%; bottom: auto; height: auto; aspect-ratio: 1.66; transform: translateY(-50%); }
+@media (max-width: 760px) { .container .photoPanel img { top: 0; height: 100%; aspect-ratio: auto; transform: none; } .container .photoQuote { display: none; } }

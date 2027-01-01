@@ -25,7 +25,7 @@
   box-shadow: none;
 }
 .heroContent { max-width: 610px; width: 61%; padding: 34px 38px; }
-.hero h1 { font-family: var(--font-display); font-size: 34px; font-weight: 500; letter-spacing: -.02em; line-height: 1.05; margin: 0 0 12px; }
+.hero h1 { font-family: var(--font-display); font-size: 34px; font-weight: 400; letter-spacing: -.02em; line-height: 1.05; margin: 0 0 12px; }
 .hero p { color: #e2eddf; font-size: 16px; line-height: 1.55; max-width: 410px; }
 .heroActions { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; margin-top: 25px; }
 .heroButton, .primaryButton { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 11px 19px; font-size: 15px; font-weight: 700; line-height: 1.3; border-radius: var(--radius-md); transition: background .2s, transform .2s; }
@@ -270,3 +270,12 @@
 @media (prefers-reduced-motion: reduce) {
   .spinning, .skeletonHeader span, .skeletonHeader i, .skeletonLine, .skeletonImage, .skeletonLineShort { animation: none; }
 }
+
+/* Pale banner to match the rest of the site. */
+.hero { background: #e5eedf; color: var(--text-primary); }
+.hero::before, .hero::after { display: none; }
+.hero img { opacity: .9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%); mask-image: linear-gradient(90deg, transparent, #000 55%); }
+.hero h1 { color: var(--text-primary); }
+.hero p, .heroReward { color: var(--text-secondary); }
+.heroButton { background: var(--primary-green); color: #fffdf7; border-radius: var(--radius-full); }
+.heroButton:hover { background: var(--forest-deep); }
