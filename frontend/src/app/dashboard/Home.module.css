@@ -1231,10 +1231,7 @@
 .dashMain, .dashSide { display: contents; }
 .dashGrid > * > * { min-width: 0; }
 .dashGrid .todaySection, .dashGrid .collectionSection, .dashGrid .weatherSection, .dashGrid .toolSection, .dashGrid .plantCareForecast, .dashGrid .healthOverview { margin: 0; }
-.slotNext { order: 1; } .slotToday { order: 2; } .slotPlay { order: 3; } .slotHealth { order: 4; } .slotCollection { order: 5; } .slotLeaf { order: 6; } .slotWeather { order: 7; } .slotTools { order: 8; } .plantCareForecast { order: 9; }
-.slotPlay > * { margin-top: 0; margin-bottom: 0; }
-.slotPlay, .slotLeaf { display: flex; flex-direction: column; gap: 12px; }
-.slotLeaf > * { margin: 0; }
+.slotNext { order: 1; } .slotToday { order: 2; } .slotHealth { order: 4; } .slotCollection { order: 5; } .slotWeather { order: 7; } .slotTools { order: 8; } .plantCareForecast { order: 9; }
 .slotNext .nextCare { width: 100%; background: var(--sun-soft); border-color: #f3dc9c; }
 @media (min-width: 1200px) {
   .dashGrid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; align-items: start; gap: 24px; }
@@ -1246,4 +1243,3 @@
 }
 .container .sectionHeader h2 { font-size: 26px; }
 
-@media (min-width: 1200px) { .slotLeaf > * { grid-template-columns: minmax(0, 1fr); } }

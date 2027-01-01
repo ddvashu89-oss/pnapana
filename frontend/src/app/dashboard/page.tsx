@@ -11,8 +11,6 @@ import { useLanguage } from '@/lib/i18n/LanguageContext';
 import Loader from '@/components/Loader';
 import PlantSetupWizard, { PlantSetupValues, SetupPlant } from '@/components/PlantSetupWizard';
 import PlantIdentificationWizard, { ConfirmedPlantIdentification } from '@/components/PlantIdentificationWizard';
-import LivingGarden from '@/components/LivingGarden';
-import DailyLeaf from '@/components/DailyLeaf';
 import { authFetch } from '@/lib/api';
 import styles from './Home.module.css';
 import { gardenHealth, type HealthCategory } from './dashboardHealth';
@@ -420,7 +418,7 @@ export default function Home() {
     });
   };
 
-  const handleWaterPlant = async (id: number): Promise<boolean> => {
+  const handleWaterPlant = async (id: number) => {
     try {
       const res = await authFetch('water_plant.php', {
         method: 'POST',
@@ -436,12 +434,10 @@ export default function Home() {
           ? `${plant?.name || 'पौधे'} की देखभाल दर्ज हो गई। अगली बार पानी देने से पहले मिट्टी जाँचें।`
           : `${plant?.name || 'Your plant'}’s watering is recorded. Check the soil again before the next watering.`);
         window.dispatchEvent(new Event('pnapana:rewards'));
-        return true;
       }
     } catch(e) {
       console.error(e);
     }
-    return false;
   };
 
   const toggleFavorite = async (id: number, favorite: boolean) => {
@@ -743,26 +739,6 @@ export default function Home() {
           </div>}
       </section>
         </div>
-        <div className={styles.slotPlay}>
-      <LivingGarden
-        hi={hi}
-        loading={plantsLoading}
-        unavailable={gardenUnavailable}
-        onWater={handleWaterPlant}
-        onScan={() => setIsIdentificationOpen(true)}
-        plants={[...health.entries].sort((a, b) => Number(a.plant.id) - Number(b.plant.id)).map(entry => ({
-          id: Number(entry.plant.id),
-          name: entry.plant.name,
-          species: entry.plant.species,
-          image: entry.plant.image_url || '',
-          mood: entry.category,
-          moodLabel: healthLabels[entry.category],
-          message: careMessage(entry),
-          canWater: entry.needsSoil && !entry.needsAttention,
-          needsAttention: entry.needsAttention,
-        }))}
-      />
-        </div>
         <div className={styles.slotCollection}>
       {/* --- PLANT COLLECTION --- */}
       <section id="garden" className={styles.collectionSection}>
@@ -937,9 +913,6 @@ export default function Home() {
             </div>
           </div>
         </section>
-        </div>
-        <div className={styles.slotLeaf}>
-      <DailyLeaf key={user.id} userId={user.id} hi={hi} />
         </div>
         <div className={styles.slotWeather}>
       <section className={styles.weatherSection}><div className={styles.sectionHeader}><div><h2>{copy('Your local weather', 'स्थानीय मौसम')}</h2><p>{copy('Plan care around today’s conditions.', 'आज के मौसम के अनुसार देखभाल करें।')}</p></div></div><WeatherCard /></section>
