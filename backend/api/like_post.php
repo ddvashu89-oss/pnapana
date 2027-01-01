@@ -45,7 +45,7 @@ try {
         // Only ever awarded the first time this user likes this post (row didn't exist before).
         $isFirstLike = !$existing;
         if ($existing) {
-            $pdo->prepare("UPDATE post_likes SET active = 1 WHERE id = ?")->execute([$existing['id']]);
+            $pdo->prepare("UPDATE post_likes SET active = 1, downvoted = 0 WHERE id = ?")->execute([$existing['id']]);
         } else {
             $pdo->prepare("INSERT INTO post_likes (post_id, user_id, active) VALUES (?, ?, 1)")->execute([$post_id, $user_id]);
         }

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "@/garden/garden.css";
+import "@/garden/extra.css";
 
 export const metadata: Metadata = {
   title: "Pnapana — Know your plant. Grow together.",
@@ -10,7 +12,8 @@ export const metadata: Metadata = {
   },
 };
 
-import Sidebar from "@/components/Sidebar";
+import Shell from "@/garden/Shell";
+import { GardenProvider } from "@/garden/store";
 import Footer from "@/components/Footer";
 import MaintenanceGate from "@/components/MaintenanceGate";
 import PlantSetupGate from "@/components/PlantSetupGate";
@@ -27,15 +30,15 @@ export default function RootLayout({
       <body>
         <LanguageProvider>
           <MaintenanceGate>
-            <ScratchCards />
-            <div className="app-layout">
-              <Sidebar />
-              <main className="main-content">
+            <GardenProvider>
+              <ScratchCards />
+              <Shell />
+              <main className="main-content" id="content">
                 <PlantSetupGate />
                 {children}
                 <Footer />
               </main>
-            </div>
+            </GardenProvider>
           </MaintenanceGate>
         </LanguageProvider>
       </body>

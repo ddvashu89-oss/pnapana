@@ -378,7 +378,7 @@ export default function Settings() {
                 <p>{t('settings.dailyReminderText')}</p>
               </div>
             </div>
-            <Link href="/dashboard/#garden">{t('settings.openGarden')}</Link>
+            <Link href="/my-plants">{t('settings.openGarden')}</Link>
           </div>
         </motion.section>
 

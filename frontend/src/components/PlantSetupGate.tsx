@@ -2,7 +2,9 @@
 import { useCallback, useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { authFetch } from '@/lib/api';
-import { isAppShellRoute } from '@/lib/routePolicy';
+
+// The reminder belongs beside a plant's own record, not on every page.
+const SHOWN_ON = /^\/(plant|garden-manager)\/?$/;
 import PlantSetupWizard, { type SetupPlant, type PlantSetupValues } from './PlantSetupWizard';
 export default function PlantSetupGate() {
   const pathname = usePathname();
@@ -11,7 +13,7 @@ export default function PlantSetupGate() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const refresh = useCallback(async () => {
-    if (!isAppShellRoute(pathname) || !localStorage.getItem('user')) return;
+    if (!SHOWN_ON.test(pathname) || !localStorage.getItem('user')) return;
     try {
       const response = await authFetch('get_incomplete_plant_setups.php');
       const data = await response.json();
@@ -29,7 +31,7 @@ export default function PlantSetupGate() {
     } catch (cause) { setError(cause instanceof Error ? cause.message : 'Could not save.'); }
     finally { setBusy(false); }
   }
-  if (!plants.length || !isAppShellRoute(pathname)) return null;
+  if (!plants.length || !SHOWN_ON.test(pathname)) return null;
   if (open) return <PlantSetupWizard key={plants[0].id} plant={plants[0]} editing busy={busy} serverError={error} onBack={() => setOpen(false)} onComplete={save} />;
   return <aside style={{width:'min(89%,1120px)',margin:'12px auto 0',padding:'10px 16px',borderRadius:14,background:'var(--accent-green-dim)',color:'var(--text-primary)',fontSize:14}}><button type="button" onClick={() => setOpen(true)}>Verify growing spot for {plants[0].name}</button> · {plants.length} plant(s) need a spot review.</aside>;
 }

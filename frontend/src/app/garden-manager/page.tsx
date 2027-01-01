@@ -85,8 +85,8 @@ export default function GardenManager() {
       {error && <p className={styles.error} role="alert">{error}</p>}
     </section>
 
-    <div className={styles.sectionHeading}><div><h2>Your garden profile</h2></div><Link href="/dashboard#collection">Edit garden <ArrowUpRight size={16} /></Link></div>
-    {plants.length === 0 ? <div className={styles.empty}><Leaf size={26} /><p>Add plants to build your personal garden profile.</p><Link href="/dashboard">Open garden</Link></div> : <section className={styles.plantGrid}>
+    <div className={styles.sectionHeading}><div><h2>Your garden profile</h2></div><Link href="/my-plants">Edit garden <ArrowUpRight size={16} /></Link></div>
+    {plants.length === 0 ? <div className={styles.empty}><Leaf size={26} /><p>Add plants to build your personal garden profile.</p><Link href="/my-plants">Open garden</Link></div> : <section className={styles.plantGrid}>
       {plants.map(plant => <article className={styles.plantCard} key={plant.id}>
         {plant.image_url ? <img src={plant.image_url} alt="" /> : <span className={styles.plantPlaceholder}><Leaf size={22} /></span>}
         <div className={styles.plantBody}>
@@ -98,7 +98,7 @@ export default function GardenManager() {
         </div>
       </article>)}
     </section>}
-    <section className={styles.sosBanner}><div><h2>Plant SOS</h2><p>{plants[0] ? 'Take a photo to run a health scan and save its diagnosis to that plant’s history.' : 'Scan your first plant to start tracking its health and care.'}</p></div><Link href={plants[0] ? `/plant?id=${plants[0].id}&tab=scan` : '/dashboard?action=scan'}>{plants[0] ? 'Start a health scan' : 'Scan your first plant'} <ArrowUpRight size={16} /></Link></section>
+    <section className={styles.sosBanner}><div><h2>Plant SOS</h2><p>{plants[0] ? 'Take a photo to run a health scan and save its diagnosis to that plant’s history.' : 'Scan your first plant to start tracking its health and care.'}</p></div><Link href={plants[0] ? `/plant?id=${plants[0].id}&tab=scan` : '/scan'}>{plants[0] ? 'Start a health scan' : 'Scan your first plant'} <ArrowUpRight size={16} /></Link></section>
   </main>;
 }
 

@@ -1,6 +1,5 @@
-.footer { width: min(89%, 1120px); margin: 0 auto; padding: 20px 0 28px; border-top: 1px solid var(--border-color); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; color: var(--text-muted); font-size: 13px; }
+.footer { width: min(1180px, 92%); margin: 0 auto; padding: 20px 0 28px; border-top: 1px solid var(--border-color); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; color: var(--text-muted); font-size: 13px; }
 .tagline { font: italic 400 16px var(--font-display); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .links a { min-height: 32px; display: inline-flex; align-items: center; }
 .links a:hover { color: var(--text-primary); text-decoration: underline; }
-.city { display: inline-flex; align-items: center; gap: 5px; font-weight: 700; color: var(--primary-green); }

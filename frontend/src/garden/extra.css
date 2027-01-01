@@ -1,0 +1,38 @@
+/* Additions to the reference styles for pages, loading and links. */
+.pg.pgBar { position: sticky; top: 0; z-index: 20; background: none; }
+.pg.pgOver { background: none; }
+.pg #main { padding-bottom: 46px; min-height: calc(100dvh - 190px); }
+.pg h1, .pg h2, .pg h3, .pg h4 { font-weight: 700 !important; text-wrap: balance; }
+.pg .hero h1, .pg .night h2, .pg .gHero h1 { font-weight: 400 !important; }
+.pg .gHero h1 { font-weight: 700 !important; }
+.pg h3 { letter-spacing: -.024em; }
+.pg .hero .btn:not(.solid) { border-color: transparent; }
+.pg a.btn { color: inherit; }
+.pg a.btn { color: var(--pine); }
+.pg a.navItem { color: #45574d; }
+.pg a.navItem.active { color: var(--pine); }
+.pg .utilities .avatar { cursor: pointer; }
+.pg .skip { color: var(--pine); }
+.pg .topicName { font-size: 1rem; color: var(--pine); }
+.pg .status-line:empty { display: none; }
+.pg .status-line { margin-top: 14px; color: var(--muted); }
+.pg .failed { background: #fff1cb; color: #754e1b; margin-bottom: 18px; }
+.pg #notice a { color: inherit; text-decoration: underline; font-weight: 700; }
+.pg .moreLinks { margin-top: 12px; }
+.pg .moreLinks a { display: flex; align-items: center; justify-content: space-between; min-height: 42px; border-bottom: var(--edge); font-weight: 700; font-size: .95rem; }
+.pg .moreLinks a:last-child { border: 0; }
+.pg .item + .btn.full, .pg .stack > .flex { width: 100%; }
+.pg .gHero .solid.play svg { fill: currentColor; }
+.pg .groveArt, .pg .floatArt, .pg .sunOrb, .pg .cloud { display: block; }
+.pg .between > .item { flex: 1; }
+.pg .loading { display: grid; gap: 18px; }
+.pg .loading i { display: block; height: 190px; border-radius: var(--radius); background: linear-gradient(100deg, #eef1e8 30%, #f8faf4 50%, #eef1e8 70%) 0 0 / 220% 100%; animation: pgWait 1.6s linear infinite; }
+.pg .loading i + i { height: 150px; }
+@keyframes pgWait { to { background-position: -220% 0; } }
+:lang(hi) .pg :is(h1, h2, h3, strong, .btn) { letter-spacing: normal; line-height: 1.35; }
+/* Inside Grove, messages use the Grove bar at the bottom of its own layer. */
+body.inGrove .pg #toast { display: none; }
+@media (max-width: 1010px) { .pg #main { padding-bottom: 30px; } }
+@media (max-width: 570px) { :lang(hi) .pg .navItem { font-size: .68rem; } }
+@media (max-width: 1010px) { .pg .giftCard h2 { font-family: var(--font-sans) !important; } }
+.pg #notice a { white-space: nowrap; }

@@ -4,6 +4,7 @@ pnapana_cors('GET, OPTIONS');
 header('Content-Type: application/json');
 
 require_once '../db.php';
+require_once __DIR__ . '/../garden_helper.php';
 require_once 'auth.php';
 
 $user = authenticate($pdo);
@@ -41,21 +42,9 @@ try {
     $coinsStmt->execute([$user_id]);
     $coins = (int)$coinsStmt->fetchColumn();
 
-    // Streak: consecutive calendar days with at least one watering event.
-    // A streak still counts as "active" if yesterday had a watering even if today doesn't yet.
-    $dateStmt = $pdo->prepare("SELECT DISTINCT DATE(created_at) as d FROM care_events WHERE user_id = ? AND event_type = 'water' ORDER BY d DESC");
-    $dateStmt->execute([$user_id]);
-    $wateredDates = array_flip($dateStmt->fetchAll(PDO::FETCH_COLUMN));
-
-    $streak = 0;
-    $cursor = new DateTime('today');
-    if (!isset($wateredDates[$cursor->format('Y-m-d')])) {
-        $cursor->modify('-1 day');
-    }
-    while (isset($wateredDates[$cursor->format('Y-m-d')])) {
-        $streak++;
-        $cursor->modify('-1 day');
-    }
+    // Streak: consecutive days with watering, a care check or a Grove game.
+    // Yesterday still counts as active, so the day is not lost before it ends.
+    [$streak] = pnapana_garden_streak(pnapana_garden_active_days($pdo, (int)$user_id));
 
     $badges = [
         [

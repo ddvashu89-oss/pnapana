@@ -331,7 +331,7 @@
 }
 
 /* Light surfaces to match the reference look. */
-.currentCard { background: #e5eedf; border-color: #e5eedf; color: var(--text-primary); }
+.currentCard { background: #e8f2e7; border-color: #e8f2e7; color: var(--text-primary); }
 .currentCard h2 { color: var(--text-primary); }
 .currentCard .muted, .currentCard .eyebrow, .currentCard .usageLimit { color: var(--text-secondary); }
 .currentCard .usageValue { color: var(--primary-green); }

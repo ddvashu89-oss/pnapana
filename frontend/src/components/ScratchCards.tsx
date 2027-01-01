@@ -42,7 +42,7 @@ export default function ScratchCards() {
       const fresh = next.find(c => !known.current.has(c.id));
       next.forEach(c => known.current.add(c.id));
       setCards(next);
-      // Identification happens mid-wizard, so it only shows the gift button.
+      // Identification happens mid-wizard, so its card waits on the rewards page.
       if (popUp && fresh && fresh.activity !== 'identify') setActive(current => current ?? fresh);
     } catch { /* Rewards must never get in the way of the page. */ }
   }, []);
@@ -58,7 +58,7 @@ export default function ScratchCards() {
 
   return (
     <>
-      {!active && cards.length > 0 && (
+      {!active && cards.length > 0 && /^\/rewards\/?$/.test(pathname) && (
         <button type="button" className={styles.gift} onClick={() => setActive(cards[0])}
           aria-label={hi ? `${cards.length} स्क्रैच कार्ड खोलें` : `Open scratch cards, ${cards.length} waiting`}>
           <Gift size={24} aria-hidden="true" />

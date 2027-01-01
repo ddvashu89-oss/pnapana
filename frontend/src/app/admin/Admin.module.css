@@ -527,6 +527,6 @@
 .mobileTopBar .hamburger span { background: var(--text-primary); }
 .sidebar .navItem, .sidebar .logoutBtn { color: var(--text-secondary); }
 .sidebar .navItem:hover, .sidebar .logoutBtn:hover { background: var(--bg-tertiary); color: var(--text-primary); }
-.sidebar .navItem.active { background: #e5eedf; color: var(--text-primary); }
+.sidebar .navItem.active { background: #e8f2e7; color: var(--text-primary); }
 .sidebar .adminBadge { color: var(--text-muted); }
 .sidebar .adminBadge strong { color: var(--primary-green); }

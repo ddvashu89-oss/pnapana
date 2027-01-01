@@ -81,7 +81,7 @@ export default function CareSchedule() {
           <div className={styles.empty}>
             <h3>{language === 'hi' ? 'अभी कोई काम बाकी नहीं है' : 'You’re caught up for now'}</h3>
             <p>{language === 'hi' ? 'अपने पौधों को देखें या बाद में लौटें।' : 'Visit your garden or check back later.'}</p>
-            <Link href="/dashboard#garden">{language === 'hi' ? 'बगीचा देखें' : 'View your garden'}</Link>
+            <Link href="/my-plants">{language === 'hi' ? 'बगीचा देखें' : 'View your garden'}</Link>
           </div>
         ) : (
           <div className={styles.taskList}>

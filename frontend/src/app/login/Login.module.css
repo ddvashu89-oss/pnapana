@@ -214,7 +214,7 @@
 
 .card { background: white; border-radius: var(--radius-lg); box-shadow: none; }
 .header h1 { background: none; color: var(--text-primary); }
-.submitBtn { color: white; border-radius: var(--radius-full); background: var(--primary-green); box-shadow: none; }
+.submitBtn { color: white; border-radius: 12px; background: var(--primary-green); box-shadow: none; }
 .submitBtn:hover { box-shadow: none; }
 .inputGroup input { background: #fafbf7; border-color: #e1e6d9; border-radius: var(--radius-md); }
 .photoQuote span { color: #c3e1b5; }

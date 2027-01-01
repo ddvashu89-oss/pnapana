@@ -33,7 +33,7 @@
   color: var(--ink);
   background: var(--paper);
   font:
-    1rem/1.45 ShopDM,
+    1rem/1.45 var(--font-sans),
     system-ui,
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -564,7 +564,7 @@
 }
 .pna-store .card h3 {
   font:
-    700 clamp(1.02rem, 1.27vw, 1.18rem)/1.24 ShopDM,
+    700 clamp(1.02rem, 1.27vw, 1.18rem)/1.24 var(--font-sans),
     sans-serif;
   letter-spacing: -0.022em;
   margin: 15px 0 8px;
@@ -781,7 +781,7 @@
 }
 .pna-store .panel-head small {
   font:
-    400 1.1rem ShopDM,
+    400 1.1rem var(--font-sans),
     sans-serif;
   letter-spacing: normal;
   color: var(--muted);
@@ -1078,7 +1078,7 @@
 }
 .pna-store .details .panel-head h2 {
   font:
-    700 0.9375rem ShopDM,
+    700 0.9375rem var(--font-sans),
     sans-serif;
   letter-spacing: 0;
   color: var(--muted);
@@ -2694,8 +2694,8 @@ html:has(.pna-store dialog[open]) {
 @media (max-width: 740px) { .pna-store .hero-art { position: absolute; inset: 0; width: 100%; max-width: 100%; -webkit-mask-image: none; mask-image: none; opacity: 0.35; } }
 
 /* Light surfaces to match the reference look. */
-.pna-store .hero { background: #e5eedf; }
+.pna-store .hero { background: #e8f2e7; }
 .pna-store .hero h1 { color: var(--text-primary, #203f31); font-weight: 400; }
 .pna-store .hero h1 em { color: #577451; }
 .pna-store .hero p { color: #4d6050; }
-.pna-store .hero .solid { background: #25543e; color: #fffdf7; border-radius: 50px; }
+.pna-store .hero .solid { background: #164f37; color: #fffdf7; border-radius: 50px; }
