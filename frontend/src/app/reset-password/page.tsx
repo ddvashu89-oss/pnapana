@@ -67,7 +67,7 @@ function ResetPasswordInner() {
         <Link href="/login" className={styles.backLink}>← Back to sign in</Link>
         <div className={styles.card}>
           <div className={styles.header}>
-            <h1>{done ? 'Password changed 🌿' : 'Choose a new password'}</h1>
+            <h1>{done ? 'Password changed' : 'Choose a new password'}</h1>
             <p>
               {done
                 ? 'Taking you to the sign-in page...'

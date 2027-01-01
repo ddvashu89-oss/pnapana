@@ -219,7 +219,7 @@
   color: var(--text-primary);
   text-decoration: none;
   padding: 0.75rem 1.75rem;
-  border-radius: 30px;
+  border-radius: var(--radius-lg);
   font-weight: 600;
   font-size: 0.95rem;
   border: var(--glass-border);
@@ -236,13 +236,13 @@
   opacity: 0;
   transition: opacity 0.3s ease;
   z-index: -1;
-  border-radius: 30px;
+  border-radius: var(--radius-lg);
 }
 
 .signupBtn:hover {
   transform: translateY(-2px);
   border-color: transparent;
-  box-shadow: 0 8px 25px rgba(255, 157, 102, 0.25);
+  box-shadow: none;
   color: #000;
 }
 .signupBtn:hover::before {
@@ -300,14 +300,14 @@
   background: var(--glass-bg);
   border: var(--glass-border-glow);
   color: var(--accent-green);
-  border-radius: 50px;
+  border-radius: var(--radius-sm);
   font-weight: 500;
   font-size: 0.9rem;
   margin-bottom: 2.5rem;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   backdrop-filter: blur(12px);
-  box-shadow: 0 4px 20px rgba(82, 191, 120, 0.1);
+  box-shadow: none;
 }
 
 .title {
@@ -353,7 +353,7 @@
   height: 16px;
   background: var(--accent-green-dim);
   z-index: -1;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   transform: rotate(-1.5deg);
 }
 
@@ -380,11 +380,11 @@
   color: var(--on-accent);
   text-decoration: none;
   padding: 1.2rem 3rem;
-  border-radius: 50px;
+  border-radius: var(--radius-sm);
   font-size: 1.15rem;
   font-weight: 700;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 8px 30px rgba(82, 191, 120, 0.3);
+  box-shadow: none;
   position: relative;
   overflow: hidden;
 }
@@ -401,7 +401,7 @@
 
 .primaryCta:hover {
   transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 15px 40px rgba(82, 191, 120, 0.5);
+  box-shadow: none;
 }
 
 .primaryCta:hover::after {
@@ -413,7 +413,7 @@
   color: var(--text-primary);
   text-decoration: none;
   padding: 1.2rem 3rem;
-  border-radius: 50px;
+  border-radius: var(--radius-sm);
   font-size: 1.15rem;
   font-weight: 600;
   background: var(--glass-bg);
@@ -426,7 +426,7 @@
   background: var(--glass-bg-hover);
   border: var(--glass-border-hover);
   transform: translateY(-4px);
-  box-shadow: var(--glass-shadow);
+  box-shadow: none;
 }
 
 /* Decorative Blobs */
@@ -515,11 +515,11 @@
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   padding: 3.5rem 2.5rem;
-  border-radius: 32px;
+  border-radius: var(--radius-lg);
   text-align: left;
   transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   border: var(--glass-border);
-  box-shadow: var(--glass-shadow);
+  box-shadow: none;
   position: relative;
   overflow: hidden;
 }
@@ -537,7 +537,7 @@
 .featureCard:hover {
   transform: translateY(-12px);
   border: var(--glass-border-hover);
-  box-shadow: 0 30px 60px rgba(35, 60, 42, 0.07), 0 0 40px rgba(82, 191, 120, 0.1);
+  box-shadow: none;
 }
 
 .featureCard:hover::before {
@@ -547,7 +547,7 @@
 .featureThumb {
   width: 100%;
   height: 140px;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   overflow: hidden;
   margin-bottom: 1.75rem;
 }
@@ -568,7 +568,7 @@
   height: 75px;
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -582,7 +582,7 @@
   transform: scale(1.15) rotate(8deg);
   background: var(--accent-green-dim);
   border-color: rgba(82, 191, 120, 0.3);
-  box-shadow: 0 10px 20px rgba(82, 191, 120, 0.2);
+  box-shadow: none;
 }
 
 .featureCard h3 {
@@ -636,13 +636,13 @@
   background: radial-gradient(circle at 50% 45%, rgba(82, 191, 120, 0.14), transparent 70%), var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   border: var(--glass-border);
-  border-radius: 40px;
+  border-radius: var(--radius-lg);
   padding: 2rem;
   display: flex;
   justify-content: center;
   align-items: center;
   font-size: 5.5rem;
-  box-shadow: var(--glass-shadow);
+  box-shadow: none;
   position: relative;
   transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -651,7 +651,7 @@
   content: '';
   position: absolute;
   inset: -2px;
-  border-radius: 42px;
+  border-radius: var(--radius-lg);
   background: var(--grad-premium);
   z-index: -1;
   opacity: 0;
@@ -708,8 +708,8 @@
 .testimonialCard {
   background: var(--bg-secondary);
   padding: 3.5rem 2.5rem;
-  border-radius: 32px;
-  box-shadow: var(--glass-shadow);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
   position: relative;
   border: 1px solid var(--border-color);
   transition: transform 0.4s ease;
@@ -783,8 +783,8 @@
   position: relative;
   overflow: hidden;
   margin: 4rem 2% 4rem;
-  border-radius: 40px;
-  box-shadow: 0 20px 50px rgba(82, 191, 120, 0.2);
+  border-radius: var(--radius-lg);
+  box-shadow: none;
 }
 
 .finalCta::before {
@@ -803,7 +803,7 @@
 }
 
 .finalCta h2 {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
   font-size: 4rem;
   margin-bottom: 1.5rem;
   letter-spacing: -0.02em;
@@ -821,17 +821,17 @@
   color: #fff;
   text-decoration: none;
   padding: 1.3rem 3.5rem;
-  border-radius: 50px;
+  border-radius: var(--radius-sm);
   font-size: 1.2rem;
   font-weight: 700;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
   display: inline-block;
-  box-shadow: 0 15px 35px rgba(35, 60, 42, 0.07);
+  box-shadow: none;
 }
 
 .finalCtaBtn:hover {
   transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 20px 45px rgba(35, 60, 42, 0.07);
+  box-shadow: none;
   background: #222;
 }
 
@@ -917,7 +917,7 @@
   width: 26px;
   height: 42px;
   border: 2px solid var(--border-color);
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm);
   display: flex;
   justify-content: center;
   padding-top: 8px;
@@ -955,7 +955,7 @@
   background: var(--grad-green);
   transform-origin: top center;
   border-radius: 2px;
-  box-shadow: 0 0 18px var(--accent-green-glow);
+  box-shadow: none;
 }
 
 /* --- Stats band --- */
@@ -977,10 +977,10 @@
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   border: var(--glass-border);
-  border-radius: var(--radius-xl);
+  border-radius: var(--radius-lg);
   padding: 2.5rem 1.5rem;
   text-align: center;
-  box-shadow: var(--glass-shadow);
+  box-shadow: none;
 }
 
 .statValue {
@@ -1057,8 +1057,8 @@
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   border: var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  border-radius: 32px;
+  box-shadow: none;
+  border-radius: var(--radius-lg);
   padding: 2.5rem;
 }
 
@@ -1072,7 +1072,7 @@
 .categoryTab {
   position: relative;
   padding: 0.65rem 1.3rem;
-  border-radius: 50px;
+  border-radius: var(--radius-sm);
   border: var(--glass-border);
   background: var(--bg-secondary);
   color: var(--text-secondary);
@@ -1092,7 +1092,7 @@
   inset: 0;
   background: var(--grad-green);
   z-index: 0;
-  border-radius: 50px;
+  border-radius: var(--radius-full);
 }
 
 .categoryTab span {
@@ -1116,7 +1116,7 @@
 .contactFormGroup input,
 .contactFormGroup textarea {
   padding: 0.9rem 1.1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--border-color);
   background: var(--bg-secondary);
   color: var(--text-primary);
@@ -1131,7 +1131,7 @@
   outline: none;
   border-color: var(--accent-green);
   background: var(--bg-secondary);
-  box-shadow: 0 0 15px rgba(82, 191, 120, 0.15);
+  box-shadow: none;
 }
 
 .contactFormRow {
@@ -1145,19 +1145,19 @@
   background: var(--grad-premium);
   color: var(--on-accent);
   padding: 1.1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   border: none;
   font-weight: 700;
   font-size: 1.1rem;
   cursor: pointer;
   margin-top: 0.5rem;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  box-shadow: 0 4px 15px rgba(82, 191, 120, 0.2);
+  box-shadow: none;
 }
 
 .contactSubmitBtn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(82, 191, 120, 0.4);
+  box-shadow: none;
 }
 
 .contactSubmitBtn:disabled {
@@ -1167,7 +1167,7 @@
 
 .contactFormMessage {
   padding: 0.9rem 1.1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   margin-bottom: 1.4rem;
   font-size: 0.9rem;
 }
@@ -1210,13 +1210,13 @@
 .subtitle { font-weight: 400; }
 .primaryCta, .primaryCta:hover { box-shadow: none; }
 .howItWorks { background: #f0f4eb; }
-.featureCard, .testimonialCard, .statCard, .contactFormCard { border-radius: 26px; box-shadow: var(--glass-shadow); }
-.featureCard:hover, .testimonialCard:hover { box-shadow: 0 6px 20px #233c2a0a; }
+.featureCard, .testimonialCard, .statCard, .contactFormCard { border-radius: var(--radius-lg); box-shadow: none; }
+.featureCard:hover, .testimonialCard:hover { box-shadow: none; }
 .finalCta { background: #e8f0df; color: var(--text-primary); border-top: 1px solid #dce5d3; border-bottom: 1px solid #dce5d3; }
 .finalCta p { color: var(--text-secondary); }
 .finalCtaBtn, .finalCtaBtn:hover { background: var(--primary-green); color: white; box-shadow: none; }
 .categoryTab.categoryTabActive { color: white; }
-@media (max-width: 600px) { .hero { min-height: 660px; padding-top: 140px; } .title { font-size: clamp(32px, 8.6vw, 48px); } .heroBadge { font-size: 10px; padding: 9px 14px; } .featureGrid { grid-template-columns: minmax(0, 1fr); } .sectionTitle { font-size: 32px; } }
+@media (max-width: 600px) { .hero { min-height: 660px; padding-top: 140px; } .title { font-size: clamp(32px, 8.6vw, 48px); } .heroBadge { font-size: 11px; padding: 9px 14px; } .featureGrid { grid-template-columns: minmax(0, 1fr); } .sectionTitle { font-size: 32px; } }
 
 .brandMark { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: var(--primary-green); color: white; }
 

@@ -1,7 +1,7 @@
 .assistant {
   padding: clamp(18px, 3vw, 32px);
   border: 1px solid #dce6d5;
-  border-radius: 23px;
+  border-radius: var(--radius-lg);
   background: linear-gradient(120deg, #eaf2e6, #f6f8ee);
   color: var(--pine);
 }
@@ -47,9 +47,9 @@
   margin-top: 20px;
 }
 .assistant .examples button {
-  background: #fffefa;
+  background: var(--bg-secondary);
   border: 1px solid #d1dfce;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   padding: 9px 14px;
   font-size: 13px;
   font-weight: 500;
@@ -67,7 +67,7 @@
   background: white;
   border: 1px solid #bccfba;
   padding: 10px;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
 }
 .form:focus-within {
   outline: 2px solid var(--forest);
@@ -95,13 +95,13 @@
   padding: 11px 20px;
   min-height: 44px;
   white-space: nowrap;
-  border-radius: 30px;
+  border-radius: var(--radius-lg);
   font: 700 14px var(--font-sans);
 }
 .assistant .answer {
   background: var(--paper);
   padding: 20px;
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   margin-top: 18px;
   line-height: 1.7;
   overflow-wrap: anywhere;
@@ -147,16 +147,16 @@
   gap: 12px;
   align-items: center;
   padding: 10px;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   border: 1px solid #dce6d5;
-  background: #fffefa;
+  background: var(--bg-secondary);
 }
 .thumb {
   position: relative;
   flex: none;
   width: 74px;
   height: 74px;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   background: #f1ece7;
 }
@@ -194,7 +194,7 @@
   gap: 5px;
   min-height: 34px;
   padding: 0 12px;
-  border-radius: 99px;
+  border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 700;
   border: 1px solid #c9d8c6;

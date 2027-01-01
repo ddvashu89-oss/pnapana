@@ -1,13 +1,15 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useState, createElement } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Award, Camera, Flame, Sprout, Trophy } from 'lucide-react';
+import { Award, Bot, Camera, Droplet, Flame, Flower2, Leaf, Sprout, Star, TreeDeciduous, Trophy } from 'lucide-react';
 import Loader from '@/components/Loader';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { authFetch } from '@/lib/api';
 import styles from './Rewards.module.css';
+
+const BADGE_ICONS: Record<string, typeof Award> = { first_sprout: Sprout, green_thumb: Leaf, plant_whisperer: TreeDeciduous, hydration_hero: Droplet, dedicated_gardener: Flame, ai_pioneer: Bot, bloom_influencer: Flower2 };
 
 type Badge = { id: string; label: string; icon: string; description: string; unlocked: boolean; progress: string };
 type Gamification = { coins: number; streak_days: number; photo_streak: number; badges: Badge[] };
@@ -79,11 +81,10 @@ export default function Rewards() {
 
   return (
     <main className={styles.container}>
-      <header className={styles.header}>
-        <span className={styles.eyebrow}>{hi ? 'आपकी देखभाल के इनाम' : 'YOUR PLANT CARE REWARDS'}</span>
+      <header className="ui-banner" style={{ '--banner-image': "url('/plants/beds.webp')" } as React.CSSProperties}><div>
         <h1>{hi ? 'आपके रिवॉर्ड्स' : 'Rewards'}</h1>
         <p>{hi ? 'पौधों की देखभाल करते रहें और कॉइन्स व उपलब्धियाँ पाएँ।' : 'Keep caring for your plants to collect coins and unlock achievements.'}</p>
-      </header>
+      </div></header>
 
       <section className={styles.summary} aria-label={hi ? 'इनाम सारांश' : 'Rewards summary'}>
         <article className={styles.coinCard}>
@@ -102,14 +103,14 @@ export default function Rewards() {
 
       <section className={styles.achievements}>
         <div className={styles.sectionHeading}>
-          <div><span className={styles.eyebrow}>{hi ? 'आपकी प्रगति' : 'YOUR PROGRESS'}</span><h2>{t('dashboard.achievements')}</h2></div>
+          <div><h2>{t('dashboard.achievements')}</h2></div>
           <span className={styles.progress}><Trophy size={17} /> {unlocked}/{data.badges.length} {hi ? 'अनलॉक' : 'unlocked'}</span>
         </div>
 
         {loadError && <p className={styles.error} role="status">{hi ? 'इनाम लोड नहीं हो पाए। फिर से कोशिश करें।' : 'Rewards could not be loaded. Refresh to try again.'}</p>}
         {data.badges.length ? <div className={styles.badgeGrid}>
           {data.badges.map((badge, index) => <motion.article key={badge.id} className={`${styles.badge} ${badge.unlocked ? styles.unlocked : styles.locked}`} title={t(`badges.${badge.id}.description`)} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * .035 }}>
-            <span className={styles.badgeIcon}>{badge.icon || <Award size={25} />}{badge.unlocked && <i aria-label="Unlocked">✓</i>}</span>
+            <span className={styles.badgeIcon}>{createElement(BADGE_ICONS[badge.id] ?? Star, { size: 26, 'aria-hidden': true })}{badge.unlocked && <i aria-label="Unlocked">✓</i>}</span>
             <strong>{t(`badges.${badge.id}.label`)}</strong>
             {!badge.unlocked && <small>{badge.progress}</small>}
           </motion.article>)}

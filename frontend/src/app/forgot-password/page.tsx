@@ -44,7 +44,7 @@ export default function ForgotPassword() {
         <Link href="/login" className={styles.backLink}>← Back to sign in</Link>
         <div className={styles.card}>
           <div className={styles.header}>
-            <h1>{sent ? 'Check your email 🌿' : 'Forgot your password?'}</h1>
+            <h1>{sent ? 'Check your email' : 'Forgot your password?'}</h1>
             <p>
               {sent
                 ? 'If an account exists for that address, a reset link is on its way. It expires in one hour.'

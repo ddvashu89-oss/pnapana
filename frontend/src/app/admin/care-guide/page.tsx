@@ -1,14 +1,14 @@
 'use client';
-import { motion } from 'framer-motion';
+import { CloudDrizzle, Droplets, FlaskConical, Sprout, Sun, Thermometer } from 'lucide-react';
 import styles from '../Admin.module.css';
 
 const TOPICS = [
-  { icon: '💧', title: 'Watering', text: "Most houseplants prefer to dry out between waterings. Check the top 2-3cm of soil — overwatering, not underwatering, is the most common way plants are lost." },
-  { icon: '☀️', title: 'Light', text: "Bright indirect light suits most popular houseplants. Yellowing leaves often mean too much light; leggy growth usually means too little." },
-  { icon: '💦', title: 'Humidity', text: "Tropical plants like Monstera and Calathea thrive at 50-70% humidity. Grouping plants or running a humidifier helps in dry indoor air." },
-  { icon: '🌱', title: 'Soil & Repotting', text: "A well-draining mix prevents root rot. Repot when roots circle the pot or poke through drainage holes — typically every 12-18 months." },
-  { icon: '🌡️', title: 'Temperature', text: "Most houseplants are happiest between 18-27°C and dislike cold drafts, hot radiators, or sudden swings." },
-  { icon: '🧪', title: 'Fertilizing', text: "Feed during the growing season every 4-6 weeks with a balanced liquid fertilizer diluted to half strength. Hold off in winter." },
+  { icon: Droplets, title: 'Watering', text: "Most houseplants prefer to dry out between waterings. Check the top 2-3cm of soil — overwatering, not underwatering, is the most common way plants are lost." },
+  { icon: Sun, title: 'Light', text: "Bright indirect light suits most popular houseplants. Yellowing leaves often mean too much light; leggy growth usually means too little." },
+  { icon: CloudDrizzle, title: 'Humidity', text: "Tropical plants like Monstera and Calathea thrive at 50-70% humidity. Grouping plants or running a humidifier helps in dry indoor air." },
+  { icon: Sprout, title: 'Soil & Repotting', text: "A well-draining mix prevents root rot. Repot when roots circle the pot or poke through drainage holes — typically every 12-18 months." },
+  { icon: Thermometer, title: 'Temperature', text: "Most houseplants are happiest between 18-27°C and dislike cold drafts, hot radiators, or sudden swings." },
+  { icon: FlaskConical, title: 'Fertilizing', text: "Feed during the growing season every 4-6 weeks with a balanced liquid fertilizer diluted to half strength. Hold off in winter." },
 ];
 
 export default function AdminCareGuide() {
@@ -23,19 +23,12 @@ export default function AdminCareGuide() {
         </div>
       </div>
 
-      <div className={styles.metricsGrid}>
-        {TOPICS.map((topic, i) => (
-          <motion.div
-            key={topic.title}
-            className={styles.metricCard}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: i * 0.05 }}
-          >
-            <div style={{ fontSize: '2rem', marginBottom: '0.8rem' }}>{topic.icon}</div>
-            <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '1.2rem', color: 'var(--text-primary)', marginBottom: '0.6rem' }}>{topic.title}</h3>
-            <p style={{ color: 'var(--text-secondary)', fontSize: '0.95rem', lineHeight: '1.6' }}>{topic.text}</p>
-          </motion.div>
+      <div className="ui-grid">
+        {TOPICS.map(({ icon: Icon, title, text }) => (
+          <section key={title} className="ui-panel">
+            <h2><Icon size={18} aria-hidden="true" /> {title}</h2>
+            <p>{text}</p>
+          </section>
         ))}
       </div>
     </div>

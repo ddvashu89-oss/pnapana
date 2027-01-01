@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState } from 'react';
-import { motion } from 'framer-motion';
+import Link from 'next/link';
+import { ArrowRight, Droplets, Globe, Mail } from 'lucide-react';
 import Loader from '@/components/Loader';
 import { adminFetchJson } from '@/lib/adminApi';
 import styles from './Admin.module.css';
@@ -55,70 +56,47 @@ export default function AdminOverview() {
         </div>
       ) : stats && (
         <>
-          <div className={styles.metricsGrid}>
-            <motion.div className={styles.metricCard} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.1 }}>
-              <div className={styles.metricLabel}>Total Users</div>
-              <div className={styles.metricValue}>{stats.total_users}</div>
-            </motion.div>
-
-            <motion.div className={styles.metricCard} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.2 }}>
-              <div className={styles.metricLabel}>Total Plants</div>
-              <div className={styles.metricValue}>{stats.total_plants}</div>
-            </motion.div>
-
-            <motion.div className={styles.metricCard} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.3 }}>
-              <div className={styles.metricLabel}>Collection Health</div>
-              <div className={styles.metricValue} style={{ color: 'var(--accent-green)', background: 'none' }}>{stats.system_health}%</div>
-            </motion.div>
-
-            <motion.div className={styles.metricCard} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.4 }}>
-              <div className={styles.metricLabel}>Community Posts</div>
-              <div className={styles.metricValue}>{stats.total_posts}</div>
-            </motion.div>
-
-            <motion.div className={styles.metricCard} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.5 }}>
-              <div className={styles.metricLabel}>Needs Water</div>
-              <div className={styles.metricValue} style={{ color: 'var(--accent-orange)', background: 'none' }}>{stats.needs_water_plants}</div>
-            </motion.div>
-
-            <motion.div className={styles.metricCard} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.6 }}>
-              <div className={styles.metricLabel}>Unread Messages</div>
-              <div className={styles.metricValue}>{stats.open_messages}</div>
-            </motion.div>
-          </div>
-
-          <motion.div className={styles.tableContainer} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, delay: 0.7 }}>
-            <div className={styles.tableHeader}>
-              <h3>Recent Activity</h3>
+          <header className="ui-banner" style={{ '--banner-image': "url('/plants/jungle.webp')" } as React.CSSProperties}>
+            <div>
+              <h2 style={{ fontSize: 'clamp(40px, 6vw, 68px)', lineHeight: 1, color: '#fff' }}>{stats.total_plants}</h2>
+              <p>plants in the care of {stats.total_users} {stats.total_users === 1 ? 'grower' : 'growers'}. Collection health {stats.system_health}%.</p>
             </div>
-            <div className={styles.tableScroll}>
-            <table className={styles.table}>
-              <thead>
-                <tr>
-                  <th>Timestamp</th>
-                  <th>Type</th>
-                  <th>Message</th>
-                  <th>Status</th>
-                </tr>
-              </thead>
-              <tbody>
+            <div className="ui-banner-actions">
+              <Link href="/admin/analytics">View analytics</Link>
+              <Link href="/admin/users">Manage users</Link>
+            </div>
+          </header>
+
+          <div className={styles.overviewGrid}>
+            <section className={styles.queue} aria-labelledby="attention-title">
+              <h2 id="attention-title">Needs your attention</h2>
+              {[
+                { href: '/admin/messages', icon: Mail, count: stats.open_messages, label: 'Unread messages' },
+                { href: '/admin/plants', icon: Droplets, count: stats.needs_water_plants, label: 'Plants that need water' },
+                { href: '/admin/community', icon: Globe, count: stats.total_posts, label: 'Community posts to moderate' },
+              ].map(({ href, icon: Icon, count, label }) => (
+                <Link key={href} href={href} className={styles.queueItem}>
+                  <span><Icon size={20} aria-hidden="true" /></span>
+                  <strong>{count}</strong>
+                  {label}
+                  <ArrowRight size={16} aria-hidden="true" />
+                </Link>
+              ))}
+            </section>
+
+            <section className={styles.tableContainer} aria-labelledby="activity-title">
+              <div className={styles.tableHeader}><h3 id="activity-title">Recent Activity</h3></div>
+              <ol className={styles.feed}>
                 {activity.map((a, i) => (
-                  <tr key={i}>
-                    <td style={{ color: 'var(--text-secondary)' }}>{new Date(a.created_at).toLocaleString()}</td>
-                    <td>{a.type}</td>
-                    <td>{a.message}</td>
-                    <td><span className={`${styles.badge} ${a.status === 'Success' ? styles.active : styles.inactive}`}>{a.status}</span></td>
-                  </tr>
+                  <li key={i}>
+                    <div><strong>{a.message}</strong><span>{a.type} · {new Date(a.created_at).toLocaleString()}</span></div>
+                    <span className={`${styles.badge} ${a.status === 'Success' ? styles.active : styles.inactive}`}>{a.status}</span>
+                  </li>
                 ))}
-                {activity.length === 0 && (
-                  <tr>
-                    <td colSpan={4} style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>No recent activity.</td>
-                  </tr>
-                )}
-              </tbody>
-            </table>
-            </div>
-          </motion.div>
+                {activity.length === 0 && <li>No recent activity.</li>}
+              </ol>
+            </section>
+          </div>
         </>
       )}
     </div>

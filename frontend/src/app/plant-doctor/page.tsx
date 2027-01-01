@@ -111,8 +111,7 @@ export default function PlantDoctor() {
 
   return (
     <div className={styles.container}>
-      <header className={styles.heading}>
-        <span className={styles.headingIcon}><HeartPulse size={28} strokeWidth={1.7} /></span>
+      <header className="ui-banner" style={{ '--banner-image': "url('/plants/monstera.webp')" } as React.CSSProperties}>
         <div>
           <h1>{t('nav.plantDoctor')}</h1>
           <p>{hi ? 'पौधे की फ़ोटो से समस्या पहचानें और देखभाल की सलाह पाएँ।' : 'Check your plant for visible health problems and get care guidance.'}</p>

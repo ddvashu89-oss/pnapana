@@ -58,19 +58,19 @@
   justify-content: center;
   color: var(--text-primary);
   text-decoration: none;
-  box-shadow: 0 4px 10px rgba(35, 60, 42, 0.07);
+  box-shadow: none;
   transition: all 0.3s ease;
 }
 .backBtn:hover {
-  background: var(--bg-secondary); transform: translateX(-3px); box-shadow: 0 8px 20px rgba(35, 60, 42, 0.07);
+  background: var(--bg-secondary); transform: translateX(-3px); box-shadow: none;
 }
 
 .header h1 {
-  font-size: 2.2rem;
+  font-size: 34px;
   font-weight: 600;
   color: var(--text-primary);
-  font-family: var(--font-sans);
-  letter-spacing: -0.5px;
+  font-family: var(--font-display);
+  letter-spacing: -.02em;
   margin: 0;
 }
 
@@ -87,9 +87,9 @@
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   border: var(--glass-border);
-  border-radius: 32px;
+  border-radius: var(--radius-lg);
   padding: 2rem;
-  box-shadow: var(--glass-shadow);
+  box-shadow: none;
 }
 
 .cardTitle {
@@ -114,7 +114,7 @@
   border-radius: 50%;
   overflow: hidden;
   border: 4px solid white;
-  box-shadow: 0 10px 25px rgba(35, 60, 42, 0.07);
+  box-shadow: none;
   flex-shrink: 0;
 }
 .profilePicLarge img { width: 100%; height: 100%; object-fit: cover; }
@@ -128,7 +128,7 @@
   color: var(--primary-green);
   border: none;
   padding: 0.6rem 1.2rem;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s;
@@ -152,7 +152,7 @@
 
 .settingIcon {
   width: 44px; height: 44px;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   display: flex; align-items: center; justify-content: center;
 }
 
@@ -165,11 +165,11 @@
 .switch input { opacity: 0; width: 0; height: 0; }
 .slider {
   position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0;
-  background-color: #ccc; transition: .4s; border-radius: 34px;
+  background-color: #ccc; transition: .4s; border-radius: var(--radius-lg);
 }
 .slider:before {
   position: absolute; content: ""; height: 22px; width: 22px; left: 4px; bottom: 4px;
-  background-color: var(--bg-secondary); transition: .4s; border-radius: 50%; box-shadow: 0 2px 5px rgba(35, 60, 42, 0.07);
+  background-color: var(--bg-secondary); transition: .4s; border-radius: 50%; box-shadow: none;
 }
 input:checked + .slider { background-color: var(--primary-green); }
 input:checked + .slider:before { transform: translateX(24px); }
@@ -179,7 +179,7 @@ input:checked + .slider:before { transform: translateX(24px); }
   background: var(--glass-bg);
   border: 1px solid rgba(0,0,0,0.1);
   padding: 0.5rem 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   font-family: inherit;
   font-size: 1rem;
   color: var(--text-primary);
@@ -194,7 +194,7 @@ input:checked + .slider:before { transform: translateX(24px); }
   align-items: center;
   gap: 0.5rem;
   padding: 0.4rem 0.9rem;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   background: rgba(48, 124, 70, 0.12);
   color: var(--primary-green);
   font-size: 0.85rem;
@@ -230,7 +230,7 @@ input:checked + .slider:before { transform: translateX(24px); }
 .passwordInput {
   width: 100%;
   padding: 0.8rem 2.8rem 0.8rem 1rem;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   border: 1px solid rgba(0, 0, 0, 0.12);
   background: var(--glass-bg);
   font-family: inherit;
@@ -256,7 +256,7 @@ input:checked + .slider:before { transform: translateX(24px); }
   align-items: center;
   justify-content: center;
   padding: 0.3rem;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   transition: color 0.2s;
 }
 
@@ -276,14 +276,14 @@ input:checked + .slider:before { transform: translateX(24px); }
   flex: 1;
   height: 6px;
   background: rgba(0, 0, 0, 0.08);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   overflow: hidden;
   position: relative;
 }
 
 .strengthFill {
   height: 100%;
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   transition: width 0.3s ease, background-color 0.3s ease;
 }
 
@@ -300,7 +300,7 @@ input:checked + .slider:before { transform: translateX(24px); }
   color: white;
   border: none;
   padding: 0.85rem 1.5rem;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
@@ -314,7 +314,7 @@ input:checked + .slider:before { transform: translateX(24px); }
 
 .updatePasswordBtn:hover:not(:disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(48, 124, 70, 0.3);
+  box-shadow: none;
 }
 
 .updatePasswordBtn:disabled {
@@ -324,7 +324,7 @@ input:checked + .slider:before { transform: translateX(24px); }
 
 .alertBox {
   padding: 0.75rem 1rem;
-  border-radius: 12px;
+  border-radius: var(--radius-md);
   font-size: 0.9rem;
   font-weight: 500;
 }
@@ -356,11 +356,11 @@ input:checked + .slider:before { transform: translateX(24px); }
 
 .modalCard {
   background: white;
-  border-radius: 28px;
+  border-radius: var(--radius-lg);
   max-width: 480px;
   width: 100%;
   padding: 2rem;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--shadow-pop);
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
@@ -398,7 +398,7 @@ input:checked + .slider:before { transform: translateX(24px); }
   border: 1px solid rgba(0, 0, 0, 0.1);
   color: var(--text-primary);
   padding: 0.75rem 1.4rem;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   font-weight: 600;
   cursor: pointer;
   transition: background 0.2s;
@@ -413,7 +413,7 @@ input:checked + .slider:before { transform: translateX(24px); }
   border: none;
   color: white;
   padding: 0.75rem 1.4rem;
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s;
@@ -421,7 +421,7 @@ input:checked + .slider:before { transform: translateX(24px); }
 
 .modalConfirmBtn:hover:not(:disabled) {
   background: #c0392b;
-  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+  box-shadow: var(--shadow-pop);
 }
 
 .modalConfirmBtn:disabled {
@@ -442,7 +442,7 @@ input:checked + .slider:before { transform: translateX(24px); }
   justify-content: center;
   gap: 0.5rem;
   padding: 1rem;
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -455,13 +455,13 @@ input:checked + .slider:before { transform: translateX(24px); }
   color: var(--text-primary);
   border: 1px solid rgba(0,0,0,0.1);
 }
-.logoutBtn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(35, 60, 42, 0.07); }
+.logoutBtn:hover { transform: translateY(-2px); box-shadow: none; }
 
 .deleteBtn {
   background: rgba(231, 76, 60, 0.1);
   color: #c0392b;
 }
-.deleteBtn:hover { background: #e74c3c; color: var(--text-primary); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(231, 76, 60, 0.2); }
+.deleteBtn:hover { background: #e74c3c; color: var(--text-primary); transform: translateY(-2px); box-shadow: none; }
 
 .appVersion {
   text-align: center;
@@ -482,6 +482,18 @@ input:checked + .slider:before { transform: translateX(24px); }
 
 .container { padding-top: 30px; }
 .meshBg, .meshOrb1, .meshOrb2, .meshOrb3 { display: none; }
-.settingsCard { background: white; box-shadow: var(--glass-shadow); }
+.settingsCard { background: white; box-shadow: none; }
 .header h1 { font-weight: 600; }
 @media (max-width: 768px) { .container { padding: 26px 20px 40px; } }
+
+/* Profile across the top, password on the left, everything else stacked beside it. */
+.settingsContent > :first-child { background: var(--forest); border-color: var(--forest); }
+.settingsContent > :first-child h2, .settingsContent > :first-child p { color: #fff; }
+@media (min-width: 1100px) {
+  .container { max-width: 1080px; }
+  .settingsContent { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .settingsContent > * { grid-column: 2; margin: 0; }
+  .settingsContent > :first-child { grid-column: 1 / -1; }
+  .settingsContent > :nth-child(2) { grid-column: 1; grid-row: 2 / span 3; }
+  .settingsContent > :nth-child(n+6) { grid-column: 1 / -1; }
+}

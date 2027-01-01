@@ -1,4 +1,5 @@
 'use client';
+import { Sprout } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { getApiUrl } from '@/lib/api';
@@ -36,7 +37,7 @@ export default function MaintenanceGate({ children }: { children: React.ReactNod
     return (
       <div className={styles.container}>
         <div className={styles.card}>
-          <div className={styles.sprout}>🌱</div>
+          <div className={styles.sprout}><Sprout size={40} aria-hidden="true" /></div>
           <h1>{status.siteName} is taking a little break</h1>
           <p>We&apos;re doing some care and maintenance behind the scenes. Please check back soon.</p>
           {status.supportEmail && (

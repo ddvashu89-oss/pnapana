@@ -1,4 +1,5 @@
 'use client';
+import { ArrowDown, ArrowUp, Coins, KeyRound, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Loader from '@/components/Loader';
@@ -26,6 +27,7 @@ export default function UsersManagement() {
   const [showForm, setShowForm] = useState(false);
   const [draft, setDraft] = useState(emptyDraft);
   const [isSaving, setIsSaving] = useState(false);
+  const [query, setQuery] = useState('');
   const [busyId, setBusyId] = useState<number | null>(null);
 
   useEffect(() => {
@@ -142,6 +144,9 @@ export default function UsersManagement() {
     }
   }
 
+  const needle = query.trim().toLowerCase();
+  const shown = needle ? users.filter(u => `${u.name} ${u.email}`.toLowerCase().includes(needle)) : users;
+
   return (
     <div>
       <div className={styles.pageHeader}>
@@ -231,7 +236,8 @@ export default function UsersManagement() {
 
       <motion.div className={styles.tableContainer} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
         <div className={styles.tableHeader}>
-          <h3>All Users</h3>
+          <h3>All Users ({shown.length})</h3>
+          <input type="search" className={styles.tableSearch} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search name or email" aria-label="Search users" />
         </div>
         <div className={styles.tableScroll}>
         <table className={styles.table}>
@@ -254,26 +260,26 @@ export default function UsersManagement() {
                 <p className={styles.errorMessage}>{error}</p>
                 <button className={styles.retryBtn} onClick={fetchUsers}>Retry</button>
               </td></tr>
-            ) : users.map(user => (
+            ) : shown.map(user => (
               <tr key={user.id}>
-                <td style={{ fontWeight: 500 }}>{user.name}</td>
-                <td style={{ color: 'var(--text-secondary)' }}>{user.email}</td>
-                <td>
+                <td data-label="Name" style={{ fontWeight: 700 }}><span className={styles.avatar} aria-hidden="true">{user.name.charAt(0).toUpperCase()}</span>{user.name}</td>
+                <td data-label="Email" style={{ color: 'var(--text-secondary)' }}>{user.email}</td>
+                <td data-label="Role">
                   <span className={`${styles.badge} ${user.is_admin ? styles.active : styles.inactive}`}>
                     {user.is_admin ? 'Admin' : 'User'}
                   </span>
                 </td>
-                <td>{user.plant_count}</td>
-                <td>🪙 {user.coins}</td>
-                <td style={{ color: 'var(--text-secondary)' }}>{new Date(user.created_at).toLocaleDateString()}</td>
-                <td>
+                <td data-label="Plants">{user.plant_count}</td>
+                <td data-label="Coins"><Coins size={16} aria-hidden="true" style={{ verticalAlign: '-3px', marginRight: 6 }} />{user.coins}</td>
+                <td data-label="Joined" style={{ color: 'var(--text-secondary)' }}>{new Date(user.created_at).toLocaleDateString()}</td>
+                <td data-label="Actions">
                   <button
                     className={styles.actionBtn}
                     title={user.is_admin ? 'Demote to regular user' : 'Promote to admin'}
                     disabled={busyId === user.id}
                     onClick={() => handleToggleRole(user)}
                   >
-                    {user.is_admin ? '⬇️' : '⬆️'}
+                    {user.is_admin ? <ArrowDown size={16} aria-hidden="true" /> : <ArrowUp size={16} aria-hidden="true" />}
                   </button>
                   <button
                     className={styles.actionBtn}
@@ -281,7 +287,7 @@ export default function UsersManagement() {
                     disabled={busyId === user.id}
                     onClick={() => handleResetPassword(user)}
                   >
-                    🔑
+                    <KeyRound size={16} aria-hidden="true" />
                   </button>
                   <button
                     className={`${styles.actionBtn} ${styles.deleteBtn}`}
@@ -289,12 +295,12 @@ export default function UsersManagement() {
                     disabled={busyId === user.id}
                     onClick={() => handleDelete(user.id)}
                   >
-                    🗑️
+                    <Trash2 size={16} aria-hidden="true" />
                   </button>
                 </td>
               </tr>
             ))}
-            {!isLoading && !error && users.length === 0 && (
+            {!isLoading && !error && shown.length === 0 && (
               <tr>
                 <td colSpan={7} style={{ textAlign: 'center', color: 'var(--text-secondary)' }}>No users found.</td>
               </tr>

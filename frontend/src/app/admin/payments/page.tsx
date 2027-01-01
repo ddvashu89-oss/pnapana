@@ -1,4 +1,5 @@
 'use client';
+import { Check, Receipt, X } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Loader from '@/components/Loader';
@@ -189,10 +190,10 @@ export default function PaymentsManagement() {
             {proofFor.status === 'PENDING' && (
               <>
                 <button className={styles.retryBtn} disabled={busyId === proofFor.id} onClick={() => review(proofFor, 'APPROVED')}>
-                  ✓ Approve &amp; Activate
+                  <Check size={16} aria-hidden="true" /> Approve &amp; Activate
                 </button>
                 <button className={styles.retryBtn} disabled={busyId === proofFor.id} onClick={() => review(proofFor, 'REJECTED')}>
-                  ✕ Reject
+                  <X size={16} aria-hidden="true" /> Reject
                 </button>
               </>
             )}
@@ -214,24 +215,17 @@ export default function PaymentsManagement() {
                 value={search}
                 onChange={e => setSearch(e.target.value)}
                 placeholder="Customer ID, name, email, UPI ref"
-                style={{
-                  padding: '0.5rem 0.75rem', borderRadius: '8px', minWidth: '230px',
-                  border: '1px solid var(--border-color)', background: 'rgba(255,255,255,0.04)',
-                  color: 'var(--text-primary)'
-                }}
+                className={styles.tableSearch}
               />
               <button type="submit" className={styles.retryBtn}>Search</button>
             </form>
-            {STATUS_FILTERS.map(s => (
-              <button
-                key={s || 'ALL'}
-                className={styles.retryBtn}
-                style={{ opacity: statusFilter === s ? 1 : 0.55 }}
-                onClick={() => setStatusFilter(s)}
-              >
-                {s || 'All'}
-              </button>
-            ))}
+            <div className={styles.segmented} role="group" aria-label="Filter by status">
+              {STATUS_FILTERS.map(s => (
+                <button key={s || 'ALL'} aria-pressed={statusFilter === s} onClick={() => setStatusFilter(s)}>
+                  {s ? s.charAt(0) + s.slice(1).toLowerCase() : 'All'}
+                </button>
+              ))}
+            </div>
           </div>
         </div>
         <div className={styles.tableScroll}>
@@ -258,24 +252,24 @@ export default function PaymentsManagement() {
                 </td></tr>
               ) : payments.map(p => (
                 <tr key={p.id}>
-                  <td style={{ fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{p.customer_id}</td>
-                  <td>
+                  <td data-label="Customer ID" style={{ fontFamily: 'var(--font-sans)', fontWeight: 600 }}>{p.customer_id}</td>
+                  <td data-label="User">
                     {p.user_name}
                     <div style={{ color: 'var(--text-secondary)', fontSize: '0.82rem' }}>{p.user_email}</div>
                   </td>
-                  <td>{p.plan_name}</td>
-                  <td style={{ fontWeight: 600 }}>₹{p.amount}</td>
-                  <td style={{ color: 'var(--text-secondary)' }}>{p.reference || '—'}</td>
-                  <td><span className={`${styles.badge} ${statusClass(p.status)}`}>{p.status}</span></td>
-                  <td style={{ color: 'var(--text-secondary)' }}>{new Date(p.submitted_at).toLocaleString()}</td>
-                  <td>
+                  <td data-label="Plan">{p.plan_name}</td>
+                  <td data-label="Amount" style={{ fontWeight: 600 }}>₹{p.amount}</td>
+                  <td data-label="UPI Ref" style={{ color: 'var(--text-secondary)' }}>{p.reference || '—'}</td>
+                  <td data-label="Status"><span className={`${styles.badge} ${statusClass(p.status)}`}>{p.status}</span></td>
+                  <td data-label="Submitted" style={{ color: 'var(--text-secondary)' }}>{new Date(p.submitted_at).toLocaleString()}</td>
+                  <td data-label="Actions">
                     <button
                       className={styles.actionBtn}
                       title="View payment screenshot"
                       disabled={busyId === p.id}
                       onClick={() => viewProof(p)}
                     >
-                      🧾
+                      <Receipt size={16} aria-hidden="true" />
                     </button>
                     {p.status === 'PENDING' && (
                       <>
@@ -285,7 +279,7 @@ export default function PaymentsManagement() {
                           disabled={busyId === p.id}
                           onClick={() => review(p, 'APPROVED')}
                         >
-                          ✅
+                          <Check size={16} aria-hidden="true" />
                         </button>
                         <button
                           className={`${styles.actionBtn} ${styles.deleteBtn}`}
@@ -293,7 +287,7 @@ export default function PaymentsManagement() {
                           disabled={busyId === p.id}
                           onClick={() => review(p, 'REJECTED')}
                         >
-                          ❌
+                          <X size={16} aria-hidden="true" />
                         </button>
                       </>
                     )}

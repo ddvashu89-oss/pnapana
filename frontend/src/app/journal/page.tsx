@@ -76,7 +76,7 @@ export default function JournalPage() {
 
   const plantOptions = plants.map(p => <option key={p.id} value={p.id}>{p.name} · {p.species}</option>);
   return <main className={styles.page}>
-    <header className={styles.hero}><div><span className={styles.eyebrow}><Leaf size={15} /> Plant growth workspace</span><h1>Healthy plants, happier spaces.</h1><p>Capture growth, coordinate care, and follow every plant&apos;s story.</p></div><button className={styles.refresh} onClick={load}><RefreshCw size={17} />Refresh</button></header>
+    <header className="ui-banner" style={{ '--banner-image': "url('/plants/peace.webp')" } as React.CSSProperties}><div><h1>Healthy plants, happier spaces.</h1><p>Capture growth, coordinate care, and follow every plant&apos;s story.</p></div><div className="ui-banner-actions"><button onClick={load}><RefreshCw size={17} />Refresh</button></div></header>
     {notice && <div className={`${styles.notice} ${notice.ok ? styles.success : styles.error}`} role="status">{notice.ok ? <Check size={18} /> : <CircleAlert size={18} />}<span>{notice.text}</span><button type="button" aria-label="Dismiss message" onClick={() => setNotice(null)}><X size={16} /></button></div>}
     <section className={styles.season}><SunMedium size={28} /><div><span>Seasonal care adjustment</span><h2>{season.label} care is active</h2><p>{season.message}</p></div><ArrowRight size={22} /></section>
     {!plants.length ? <section className={styles.empty}><Sprout size={46} /><h2>Add your first plant</h2><p>The journal starts after a plant is set up.</p><button onClick={() => router.push('/dashboard?action=scan')}>Add a plant</button></section> : <>

@@ -47,9 +47,11 @@ export default function Explore() {
 
   return (
     <div className={styles.container}>
-      <header className={styles.header}>
+      <header className="ui-banner" style={{ '--banner-image': "url('/plants/jungle.webp')" } as React.CSSProperties}>
+        <div>
         <h1>{t('explore.title')}</h1>
         <p className={styles.subtitle}>{t('explore.subtitle')}</p>
+        </div>
 
         <div className={styles.searchBar}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>

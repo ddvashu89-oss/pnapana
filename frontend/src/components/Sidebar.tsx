@@ -2,7 +2,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Home, Sprout, HeartPulse, Users, UserRound, Compass, ShoppingBag } from 'lucide-react';
+import { Home, Sprout, HeartPulse, Users, UserRound, Compass, ShoppingBag, Droplets, NotebookPen, Bot, Sun, Cross, Sparkles, Trophy, Settings, Flame } from 'lucide-react';
 import { isAppShellRoute } from '@/lib/routePolicy';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { authFetch } from '@/lib/api';
@@ -10,7 +10,7 @@ import styles from './Sidebar.module.css';
 
 export default function Sidebar() {
   const pathname = usePathname().replace(/\/+$/, '') || '/';
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [hash, setHash] = useState('');
   const [rewards, setRewards] = useState({ streak_days: 0, coins: 0 });
   const inApp = isAppShellRoute(pathname);
@@ -49,6 +49,19 @@ export default function Sidebar() {
     { href: '/explore', label: t('nav.explore'), icon: Compass, active: pathname === '/explore' },
   ];
 
+  const hi = language === 'hi';
+  // The desktop rail has room for the tools that mobile reaches through the profile page.
+  const tools = [
+    { href: '/care', label: t('nav.care'), icon: Droplets },
+    { href: '/journal', label: hi ? 'ग्रोथ जर्नल' : 'Journal', icon: NotebookPen },
+    { href: '/garden-manager', label: hi ? 'प्लांट मैनेजर' : 'Plant Manager', icon: Bot },
+    { href: '/space', label: hi ? 'जगह के लिए पौधे' : 'Plants for your space', icon: Sun },
+    { href: '/remedies', label: hi ? 'घरेलू उपाय' : 'Remedies', icon: Cross },
+    { href: '/rituals', label: t('nav.rituals'), icon: Sparkles },
+    { href: '/rewards', label: hi ? 'इनाम' : 'Rewards', icon: Trophy },
+    { href: '/settings', label: hi ? 'सेटिंग्स' : 'Settings', icon: Settings },
+  ];
+
   // Today and My Garden share the dashboard. Handle same-page tab changes
   // explicitly so selecting an already-open tab still scrolls to its section.
   const navigateDashboard = (href: string, preventDefault: () => void) => {
@@ -71,12 +84,16 @@ export default function Sidebar() {
           <span>Pnapana</span>
         </Link>
         <div className={styles.headerActions}>
-          <Link href="/rewards" className={styles.streak} aria-label={`${rewards.streak_days} day watering streak`}><span className={styles.flameEmoji} aria-hidden="true">🔥</span> {rewards.streak_days}</Link>
+          <Link href="/rewards" className={styles.streak} aria-label={`${rewards.streak_days} day watering streak`}><Flame size={15} aria-hidden="true" className={styles.flame} /> {rewards.streak_days}</Link>
           <Link href="/rewards" className={styles.coins} aria-label={`${rewards.coins} coins and rewards`}><span className={styles.coinEmblem} aria-hidden="true"><Sprout size={13} strokeWidth={2.2} /></span> {rewards.coins}</Link>
           <Link href="/you" className={`${styles.profile} ${pathname === '/you' ? styles.profileActive : ''}`} aria-label={t('nav.profile')} aria-current={pathname === '/you' ? 'page' : undefined}><UserRound size={23} strokeWidth={1.7} aria-hidden="true" /></Link>
         </div>
       </header>
       <nav className={styles.bottomNav} aria-label="Main navigation">
+        <Link href="/dashboard" className={styles.railBrand} onNavigate={event => navigateDashboard('/dashboard', () => event.preventDefault())}>
+          <img src="/brand/pnapana-mark.png" alt="" />
+          Pnapana
+        </Link>
         <div className={styles.navLinks}>
           {links.map(({ href, label, icon: Icon, active }) => (
             <Link
@@ -91,6 +108,14 @@ export default function Sidebar() {
             >
               <span className={styles.icon}><Icon size={23} strokeWidth={active ? 2 : 1.7} aria-hidden="true" /></span>
               <span className={styles.label}>{label}</span>
+            </Link>
+          ))}
+        </div>
+        <div className={styles.railTools}>
+          {tools.map(({ href, label, icon: Icon }) => (
+            <Link key={href} href={href} onNavigate={() => setHash('')} className={`${styles.railItem} ${pathname === href ? styles.active : ''}`} aria-current={pathname === href ? 'page' : undefined}>
+              <Icon size={18} strokeWidth={1.8} aria-hidden="true" />
+              {label}
             </Link>
           ))}
         </div>

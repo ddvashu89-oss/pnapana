@@ -39,7 +39,7 @@ export default function VacationMode() {
   if (!ready) return <Loader fullScreen label="Loading vacation care plan…" />;
 
   return <main className={styles.container}>
-    <header className={styles.header}><span className={styles.eyebrow}>PLAN AHEAD FOR YOUR PLANTS</span><h1><Plane size={30} /> Vacation Mode</h1><p>Set your trip dates and keep plant care notes handy while you’re away.</p></header>
+    <header className="ui-banner" style={{ '--banner-image': "url('/plants/land.webp')" } as React.CSSProperties}><div><h1><Plane size={30} aria-hidden="true" /> Vacation Mode</h1><p>Set your trip dates and keep plant care notes handy while you’re away.</p></div></header>
     {message && <p className={styles.success} role="status"><CheckCircle2 size={17} />{message}</p>}{error && <p className={styles.error} role="alert">{error}</p>}
     <form className={styles.form} onSubmit={save}>
       <label className={styles.toggle}><span className={styles.toggleIcon}><CalendarClock size={19} /></span><span><strong>Enable Vacation Mode</strong><small>Save your trip dates and plant care notes in one place.</small></span><input type="checkbox" checked={mode.enabled} onChange={event => setMode({ ...mode, enabled: event.target.checked })} /></label>

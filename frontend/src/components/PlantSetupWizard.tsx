@@ -124,7 +124,6 @@ export default function PlantSetupWizard({
         <main className={styles.main}>
           <section className={styles.formPane}>
             {step === 1 && <>
-              <p className={styles.eyebrow}>{hi ? 'आपका पौधा' : 'YOUR PLANT'}</p>
               <h1>{editing ? (hi ? 'देखभाल की जानकारी बदलें।' : 'Update this plant’s care.') : (hi ? 'अपने पौधे से शुरुआत करें।' : 'Let’s welcome your plant.')}</h1>
               <p className={styles.intro}>{hi ? 'नाम और जगह तय करें। बाकी जानकारी बाद में भी जोड़ सकते हैं।' : 'Confirm its name and where it lives. You can add the details later.'}</p>
               <GrowingSpotAssessment onConfirm={assessment => setValues(previous => ({ ...previous, placement: assessment.placement, room: assessment.room }))} />
@@ -144,7 +143,6 @@ export default function PlantSetupWizard({
             </>}
 
             {step === 2 && <>
-              <p className={styles.eyebrow}>{hi ? 'वैकल्पिक जानकारी' : 'OPTIONAL DETAILS'}</p>
               <h1>{hi ? 'इसके बारे में और बताएँ।' : 'Tell us a little more.'}</h1>
               <p className={styles.intro}>{hi ? 'जो पता हो वही चुनें। बाकी बाद में बदल सकते हैं।' : 'Choose only what you know. You can update the rest later.'}</p>
               <div className={styles.fieldGrid}>
@@ -168,7 +166,6 @@ export default function PlantSetupWizard({
             </>}
 
             {step === 3 && <>
-              <p className={styles.eyebrow}>{hi ? 'देखभाल रिमाइंडर' : 'CARE REMINDERS'}</p>
               <h1>{hi ? 'रिमाइंडर चुनें।' : 'Choose your reminders.'}</h1>
               <p className={styles.intro}>{hi ? 'इन्हें बाद में किसी भी समय बदल सकते हैं।' : 'You can change these at any time from your plant’s page.'}</p>
               <div className={styles.soilNotice}><Droplets size={21} /><p><strong>{hi ? 'मिट्टी जाँचना, पानी देना नहीं है।' : 'A soil check is not a watering instruction.'}</strong><span>{hi ? 'पानी देने से पहले मिट्टी की नमी जाँचें।' : 'Check moisture before deciding whether to water.'}</span></p></div>

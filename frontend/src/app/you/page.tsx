@@ -53,7 +53,7 @@ export default function You() {
   };
 
   if (!user) return <Loader fullScreen label={t('common.loading')} />;
-  const initials = user.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase() || '🌿';
+  const initials = user.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]).join('').toUpperCase() || 'P';
 
   return (
     <div className={styles.container}>
@@ -62,7 +62,7 @@ export default function You() {
           <span className={styles.avatar} role="img" aria-label={`${user.name} profile`}>{initials}</span>
           <h1>{user.name}</h1>
           <p>{user.email}</p>
-          <span className={styles.levelBadge}>🌿 {user.level ? `Plant Parent Lv ${user.level}` : 'Plant Parent'}</span>
+          <span className={styles.levelBadge}>{user.level ? `Plant Parent Lv ${user.level}` : 'Plant Parent'}</span>
         </div>
       </header>
 

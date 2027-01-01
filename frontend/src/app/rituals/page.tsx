@@ -1,4 +1,5 @@
 'use client';
+import { Flame } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -80,7 +81,7 @@ export default function Rituals() {
       <div className={styles.orb2}></div>
       <div className={styles.orb3}></div>
 
-      <header className={styles.header}>
+      <header className="ui-banner" style={{ '--banner-image': "url('/plants/soil.webp')" } as React.CSSProperties}>
         <div>
           <h1>{t('rituals.title')}</h1>
           <p className={styles.subtitle}>{t('rituals.subtitle')}</p>
@@ -98,7 +99,7 @@ export default function Rituals() {
                 transition={{ duration: 1.2, ease: 'easeOut' }}
               />
             </svg>
-            <span className={styles.fireIcon}>🔥</span>
+            <span className={styles.fireIcon}><Flame size={20} aria-hidden="true" /></span>
           </div>
           <div className={styles.zenStats}>
             <strong>{t('rituals.dayStreak', { days: streakDays })}</strong>

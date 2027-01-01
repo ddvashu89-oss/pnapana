@@ -148,14 +148,13 @@ export default function SpaceFinder() {
 
   return (
     <main className={styles.container}>
-      <header className={styles.header}>
-        <span className={styles.eyebrow}>{hi ? 'आपकी जगह के लिए पौधे' : 'PLANTS FOR YOUR SPACE'}</span>
+      <header className="ui-banner" style={{ '--banner-image': "url('/plants/interior.webp')" } as React.CSSProperties}><div>
         <h1>{hi ? 'आपका स्पेस, आपकी हरियाली' : 'Find the right plant for your space'}</h1>
         <p>{hi ? 'नर्सरी में खरीदने से पहले पौधा चेक करें और अपनी बालकनी के लिए सही विकल्प खोजें।' : 'Check a plant before buying it at the nursery, then find the right plants for your balcony and home.'}</p>
-      </header>
+      </div></header>
 
       <section className={styles.advisor} aria-labelledby="nursery-advisor-title">
-        <div className={styles.advisorHeading}><span className={styles.advisorIcon}><Camera size={21} /></span><div><span className={styles.eyebrow}>{hi ? 'नर्सरी में' : 'AT THE NURSERY'}</span><h2 id="nursery-advisor-title">{hi ? 'क्या यह पौधा मेरे घर के लिए सही है?' : 'Should I buy this plant?'}</h2><p>{hi ? 'नाम लिखें या पौधे की फोटो लें। हम आपकी जगह, रोशनी और देखभाल के हिसाब से बताएँगे।' : 'Type its name or take a photo. We’ll check it against your space, light, pets, and care routine.'}</p></div></div>
+        <div className={styles.advisorHeading}><span className={styles.advisorIcon}><Camera size={21} /></span><div><h2 id="nursery-advisor-title">{hi ? 'क्या यह पौधा मेरे घर के लिए सही है?' : 'Should I buy this plant?'}</h2><p>{hi ? 'नाम लिखें या पौधे की फोटो लें। हम आपकी जगह, रोशनी और देखभाल के हिसाब से बताएँगे।' : 'Type its name or take a photo. We’ll check it against your space, light, pets, and care routine.'}</p></div></div>
         <div className={styles.advisorControls}>
           <label className={styles.nameField}><span>{hi ? 'पौधे का नाम (वैकल्पिक अगर फोटो है)' : 'Plant name (optional if you add a photo)'}</span><input value={plantName} onChange={event => { setPlantName(event.target.value); setAssessment(null); }} maxLength={120} placeholder={hi ? 'जैसे: मोगरा, मनी प्लांट' : 'e.g. jasmine, money plant'} /></label>
           <label className={styles.photoButton}><input type="file" accept="image/*" capture="environment" onChange={onPhotoSelected} /><Upload size={17} />{hi ? 'फोटो लें / चुनें' : 'Take or choose a photo'}</label>
@@ -165,6 +164,7 @@ export default function SpaceFinder() {
         {advisorError && <p className={styles.advisorError} role="alert">{advisorError}</p>}
         {assessment && <div className={`${styles.assessment} ${styles[`verdict_${assessment.verdict}`]}`} aria-live="polite">
           <div className={styles.assessmentTop}><span className={styles.verdictIcon}>{assessment.verdict === 'buy' ? <CheckCircle2 size={21} /> : <AlertTriangle size={21} />}</span><div><span className={styles.eyebrow}>{assessment.verdict === 'buy' ? (hi ? 'अच्छा मेल' : 'GOOD MATCH') : assessment.verdict === 'conditional' ? (hi ? 'पहले जाँचें' : 'CHECK FIRST') : assessment.verdict === 'skip' ? (hi ? 'शायद सही नहीं' : 'NOT A GOOD FIT') : (hi ? 'पहचान पक्की नहीं' : 'NOT SURE YET')}</span><h3>{assessment.plant_name || (hi ? 'पौधे का सुझाव' : 'Plant check')}</h3></div><strong className={styles.fitScore}>{assessment.fit_score}%<small>{hi ? 'मेल' : 'fit'}</small></strong></div>
+          <div className={styles.assessmentTop}><span className={styles.verdictIcon}>{assessment.verdict === 'buy' ? <CheckCircle2 size={21} /> : <AlertTriangle size={21} />}</span><div><h3>{assessment.plant_name || (hi ? 'पौधे का सुझाव' : 'Plant check')}</h3></div><strong className={styles.fitScore}>{assessment.fit_score}%<small>{hi ? 'मेल' : 'fit'}</small></strong></div>
           <p className={styles.assessmentSummary}>{assessment.summary}</p>
           <div className={styles.assessmentColumns}><div><strong>{hi ? 'क्यों ठीक हो सकता है' : 'Why it could work'}</strong>{assessment.good_fit.map((item, index) => <span key={index}><CheckCircle2 size={14} />{item}</span>)}</div><div><strong>{hi ? 'इन बातों का ध्यान रखें' : 'Things to watch'}</strong>{assessment.watch_out.map((item, index) => <span key={index}><AlertTriangle size={14} />{item}</span>)}</div></div>
           <div className={styles.nurseryChecks}><strong>{hi ? 'नर्सरी में ये 3 चीज़ें देखें' : 'Check these 3 things at the nursery'}</strong><ol>{assessment.nursery_checks.map((item, index) => <li key={index}>{item}</li>)}</ol></div>
@@ -214,7 +214,7 @@ export default function SpaceFinder() {
 
       <section className={styles.results} aria-live="polite">
         <div className={styles.resultsHeading}>
-          <div><span className={styles.eyebrow}>{hi ? 'आपके लिए चुने गए' : 'MATCHED TO YOUR SETUP'}</span><h2>{hi ? `${selectedSpace.label} के लिए पौधे` : `Plants for your ${selectedSpace.label.toLowerCase()}`}</h2></div>
+          <div><h2>{hi ? `${selectedSpace.label} के लिए पौधे` : `Plants for your ${selectedSpace.label.toLowerCase()}`}</h2></div>
           <span className={styles.count}>{recommendations.length} {hi ? 'विकल्प' : recommendations.length === 1 ? 'match' : 'matches'}</span>
         </div>
         {recommendations.length ? <div className={styles.plantGrid}>

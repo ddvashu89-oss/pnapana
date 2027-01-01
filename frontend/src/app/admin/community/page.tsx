@@ -1,4 +1,5 @@
 'use client';
+import { Heart, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Loader from '@/components/Loader';
@@ -88,18 +89,18 @@ export default function CommunityModeration() {
               </td></tr>
             ) : posts.map(post => (
               <tr key={post.id}>
-                <td style={{ fontWeight: 500 }}>{post.author_name}<br /><span style={{ color: 'var(--text-secondary)', fontWeight: 400, fontSize: '0.85rem' }}>{post.author_email}</span></td>
-                <td style={{ maxWidth: '320px' }}>{post.caption}</td>
-                <td style={{ color: 'var(--text-secondary)' }}>{post.plant_name || '—'}</td>
-                <td>❤️ {post.likes_count}</td>
-                <td style={{ color: 'var(--text-secondary)' }}>{new Date(post.created_at).toLocaleDateString()}</td>
-                <td>
+                <td data-label="Author" style={{ fontWeight: 500 }}>{post.author_name}<br /><span style={{ color: 'var(--text-secondary)', fontWeight: 400, fontSize: '0.85rem' }}>{post.author_email}</span></td>
+                <td data-label="Caption" style={{ maxWidth: '320px' }}>{post.caption}</td>
+                <td data-label="Plant" style={{ color: 'var(--text-secondary)' }}>{post.plant_name || '—'}</td>
+                <td data-label="Likes"><Heart size={16} aria-hidden="true" style={{ verticalAlign: '-3px', marginRight: 6 }} />{post.likes_count}</td>
+                <td data-label="Posted" style={{ color: 'var(--text-secondary)' }}>{new Date(post.created_at).toLocaleDateString()}</td>
+                <td data-label="Actions">
                   <button
                     className={`${styles.actionBtn} ${styles.deleteBtn}`}
                     title="Remove Post"
                     onClick={() => handleDelete(post.id)}
                   >
-                    🗑️
+                    <Trash2 size={16} aria-hidden="true" />
                   </button>
                 </td>
               </tr>

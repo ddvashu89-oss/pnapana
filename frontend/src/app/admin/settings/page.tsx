@@ -292,7 +292,7 @@ export default function AdminSettings() {
 
         <div className={styles.settingsActions}>
           <button type="submit" className={styles.saveBtn} disabled={isSaving}>
-            {isSaving ? 'Saving...' : saved ? 'Saved ✓' : 'Save Changes'}
+            {isSaving ? 'Saving...' : saved ? 'Saved' : 'Save Changes'}
           </button>
         </div>
       </form>

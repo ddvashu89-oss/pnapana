@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { motion } from 'framer-motion';
+import { AtSign, Mail } from 'lucide-react';
 import MarketingNav from '@/components/MarketingNav';
 import { getApiUrl } from '@/lib/api';
 import styles from '../Landing.module.css';
@@ -54,37 +55,18 @@ export default function Contact() {
       {/* Navigation */}
       <MarketingNav />
 
-      {/* Hero */}
-      <header className={styles.hero} style={{ minHeight: '50vh', paddingBottom: '4rem' }}>
-        <div className={styles.heroPhoto}>
-          <img src="https://images.unsplash.com/photo-1603912699214-92627f304eb6?w=1600&q=80" alt="" />
-        </div>
-        <motion.div
-          className={styles.heroContent}
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
-        >
-          <h1 className={styles.title} style={{ fontSize: '4.5rem' }}>Get in <span className={styles.highlight}>Touch</span></h1>
-          <p className={styles.subtitle}>
-            Have questions about your plants or the app? We&apos;re here to help.
-          </p>
-        </motion.div>
-
-        {/* Decorative elements */}
-        <div className={styles.blob2} style={{ bottom: '10%', opacity: 0.2 }} />
-      </header>
 
       {/* Content */}
-      <main style={{ padding: '0 5% 8rem', position: 'relative', zIndex: 2 }}>
+      <main className="ui-page">
+        <div className="ui-banner ui-page-hero" style={{ '--banner-image': "url('/plants/hands.webp')" } as React.CSSProperties}>
+          <h1>Get in Touch</h1>
+          <p>Have questions about your plants or the app? We&apos;re here to help.</p>
+        </div>
         <div className={styles.contactGrid}>
 
           {/* Form */}
           <motion.div
             className={styles.contactFormCard}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
           >
             <div className={styles.categoryTabs}>
               {CATEGORIES.map(cat => (
@@ -104,7 +86,7 @@ export default function Contact() {
 
             {result && (
               <div className={`${styles.contactFormMessage} ${result.status === 'success' ? styles.contactFormSuccess : styles.contactFormError}`}>
-                {result.status === 'success' ? '✅ ' : '⚠️ '}{result.message}
+                {result.message}
               </div>
             )}
 
@@ -136,31 +118,17 @@ export default function Contact() {
             </form>
           </motion.div>
 
-          {/* Sidebar */}
           <div className={styles.contactSidebar}>
-            <motion.div
-              style={{ background: 'var(--glass-bg)', padding: '2.5rem 2rem', borderRadius: '32px', border: 'var(--glass-border)', boxShadow: 'var(--glass-shadow)', backdropFilter: 'var(--glass-blur)', textAlign: 'center' }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>📧</div>
-              <h3 style={{ color: 'var(--text-primary)', fontSize: '1.5rem', marginBottom: '1rem', fontFamily: 'var(--font-sans)' }}>Email Us</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>support@pnapana.com</p>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '1rem' }}>We typically respond within 24 hours.</p>
-            </motion.div>
-
-            <motion.div
-              style={{ background: 'var(--glass-bg)', padding: '2.5rem 2rem', borderRadius: '32px', border: 'var(--glass-border)', boxShadow: 'var(--glass-shadow)', backdropFilter: 'var(--glass-blur)', textAlign: 'center' }}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>📱</div>
-              <h3 style={{ color: 'var(--text-primary)', fontSize: '1.5rem', marginBottom: '1rem', fontFamily: 'var(--font-sans)' }}>Social Media</h3>
-              <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem' }}>@pnapana_app</p>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', marginTop: '1rem' }}>Follow us on Instagram for daily plant tips.</p>
-            </motion.div>
+            <div className="ui-panel">
+              <h2><Mail size={18} aria-hidden="true" /> Email Us</h2>
+              <p><a href="mailto:support@pnapana.com">support@pnapana.com</a></p>
+              <p>We typically respond within 24 hours.</p>
+            </div>
+            <div className="ui-panel">
+              <h2><AtSign size={18} aria-hidden="true" /> Social Media</h2>
+              <p>@pnapana_app</p>
+              <p>Follow us on Instagram for daily plant tips.</p>
+            </div>
           </div>
 
         </div>

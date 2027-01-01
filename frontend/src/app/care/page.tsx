@@ -1,4 +1,5 @@
 'use client';
+import { Droplet, Leaf } from 'lucide-react';
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
@@ -64,11 +65,10 @@ export default function CareSchedule() {
 
   return (
     <main className={styles.container}>
-      <header className={styles.header}>
-        <span className={styles.eyebrow}>{language === 'hi' ? 'आपका बगीचा' : 'YOUR GARDEN'}</span>
+      <header className="ui-banner" style={{ '--banner-image': "url('/plants/hands.webp')" } as React.CSSProperties}><div>
         <h1>{language === 'hi' ? 'आज की देखभाल' : 'Today’s care'}</h1>
         <p>{language === 'hi' ? 'हर पौधे के लिए अगला आसान कदम देखें। पानी देने से पहले मिट्टी जाँचें।' : 'One clear next step for each plant. Check the soil before watering.'}</p>
-      </header>
+      </div></header>
 
       {error && <div className={styles.error} role="alert">{error} <button type="button" onClick={() => void refresh()}>{language === 'hi' ? 'फिर से कोशिश करें' : 'Retry'}</button></div>}
 
@@ -87,7 +87,7 @@ export default function CareSchedule() {
           <div className={styles.taskList}>
             {water.map(plant => (
               <article className={styles.taskCard} key={`water-${plant.id}`}>
-                <span className={styles.taskIcon} aria-hidden="true">💧</span>
+                <span className={styles.taskIcon} aria-hidden="true"><Droplet size={18} aria-hidden="true" /></span>
                 <div className={styles.taskInfo}>
                   <h3>{language === 'hi' ? `${plant.name} की मिट्टी जाँचें` : `Check ${plant.name}’s soil`}</h3>
                   <p>{language === 'hi' ? 'पानी देने का अनुमानित समय आ गया है। मिट्टी सूखी हो तो पानी दें।' : 'It may be time to water. Water only if the soil feels dry.'}</p>
@@ -100,7 +100,7 @@ export default function CareSchedule() {
             ))}
             {other.map((reminder, index) => (
               <article className={styles.taskCard} key={`${reminder.type}-${reminder.plant_id}-${index}`}>
-                <span className={styles.taskIcon} aria-hidden="true">🌿</span>
+                <span className={styles.taskIcon} aria-hidden="true"><Leaf size={18} aria-hidden="true" /></span>
                 <div className={styles.taskInfo}>
                   <h3>{reminder.name}: {reminder.title}</h3>
                   <p>{reminder.message}</p>

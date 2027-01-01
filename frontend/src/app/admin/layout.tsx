@@ -2,8 +2,22 @@
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { BookOpen, ChartColumn, CreditCard, Gauge, Globe, LogOut, Mail, Settings, ShoppingBag, Sprout, Users } from 'lucide-react';
 import Loader from '@/components/Loader';
 import styles from './Admin.module.css';
+
+const NAV = [
+  { href: '/admin', label: 'Overview', icon: Gauge },
+  { href: '/admin/analytics', label: 'Analytics', icon: ChartColumn },
+  { href: '/admin/users', label: 'Users', icon: Users },
+  { href: '/admin/plants', label: 'Plants', icon: Sprout },
+  { href: '/admin/payments', label: 'Payments', icon: CreditCard },
+  { href: '/admin/shop', label: 'Shop', icon: ShoppingBag },
+  { href: '/admin/community', label: 'Community', icon: Globe },
+  { href: '/admin/messages', label: 'Messages', icon: Mail },
+  { href: '/admin/care-guide', label: 'Care Guide', icon: BookOpen },
+  { href: '/admin/settings', label: 'Settings', icon: Settings },
+];
 
 export default function AdminLayout({
   children,
@@ -44,7 +58,7 @@ export default function AdminLayout({
     <div className={styles.adminContainer}>
       <div className={styles.mobileTopBar}>
         <Link href="/" className={styles.logo}>
-          <span>🌿</span> Admin
+          <img src="/brand/pnapana-mark.png" alt="" width={30} height={30} style={{ borderRadius: '50%', background: 'var(--primary-green)' }} /> Admin
         </Link>
         <button
           className={styles.hamburger}
@@ -62,69 +76,20 @@ export default function AdminLayout({
 
       <aside className={`${styles.sidebar} ${isMenuOpen ? styles.sidebarOpen : ''}`}>
         <Link href="/" className={styles.logo}>
-          <span>🌿</span> Admin
+          <img src="/brand/pnapana-mark.png" alt="" width={30} height={30} style={{ borderRadius: '50%', background: 'var(--primary-green)' }} /> Admin
         </Link>
 
-        <nav className={styles.navMenu}>
-          <Link
-            href="/admin"
-            className={`${styles.navItem} ${pathname === '/admin' ? styles.active : ''}`}
-          >
-            📊 Overview
-          </Link>
-          <Link
-            href="/admin/analytics"
-            className={`${styles.navItem} ${pathname === '/admin/analytics' ? styles.active : ''}`}
-          >
-            📈 Analytics
-          </Link>
-          <Link
-            href="/admin/users"
-            className={`${styles.navItem} ${pathname === '/admin/users' ? styles.active : ''}`}
-          >
-            👥 Users
-          </Link>
-          <Link
-            href="/admin/plants"
-            className={`${styles.navItem} ${pathname === '/admin/plants' ? styles.active : ''}`}
-          >
-            🌱 Plants
-          </Link>
-          <Link
-            href="/admin/payments"
-            className={`${styles.navItem} ${pathname === '/admin/payments' ? styles.active : ''}`}
-          >
-            💳 Payments
-          </Link>
-          <Link
-            href="/admin/community"
-            className={`${styles.navItem} ${pathname === '/admin/community' ? styles.active : ''}`}
-          >
-            🌍 Community
-          </Link>
-          <Link
-            href="/admin/messages"
-            className={`${styles.navItem} ${pathname === '/admin/messages' ? styles.active : ''}`}
-          >
-            ✉️ Messages
-          </Link>
-          <Link
-            href="/admin/care-guide"
-            className={`${styles.navItem} ${pathname === '/admin/care-guide' ? styles.active : ''}`}
-          >
-            📖 Care Guide
-          </Link>
-          <Link
-            href="/admin/settings"
-            className={`${styles.navItem} ${pathname === '/admin/settings' ? styles.active : ''}`}
-          >
-            ⚙️ Settings
-          </Link>
+        <nav className={styles.navMenu} aria-label="Admin">
+          {NAV.map(({ href, label, icon: Icon }) => (
+            <Link key={href} href={href} className={`${styles.navItem} ${pathname === href ? styles.active : ''}`} aria-current={pathname === href ? 'page' : undefined}>
+              <Icon size={18} strokeWidth={1.8} aria-hidden="true" /> {label}
+            </Link>
+          ))}
         </nav>
 
         <div className={styles.adminBadge}>Logged in as <strong>{adminName}</strong></div>
         <button className={styles.logoutBtn} onClick={() => router.push('/dashboard')}>
-          🚪 Exit Admin
+          <LogOut size={18} aria-hidden="true" /> Exit Admin
         </button>
       </aside>
 

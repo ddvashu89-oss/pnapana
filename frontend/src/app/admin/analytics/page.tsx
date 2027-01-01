@@ -88,26 +88,28 @@ export default function AdminAnalytics() {
             </motion.div>
           </div>
 
+          <div className={styles.lower}>
           <motion.div
             className={adminStyles.tableContainer}
-            style={{ marginTop: '2rem', padding: '2rem' }}
+            style={{ padding: '20px' }}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.5 }}
           >
-            <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '1.4rem', marginBottom: '1.5rem' }}>Top Plant Species</h3>
+            <h3 style={{ fontSize: '20px', marginBottom: '1.5rem' }}>Top Plant Species</h3>
             <SpeciesBarChart data={topSpecies} />
           </motion.div>
 
-          <motion.div className={adminStyles.tableContainer} style={{ marginTop: '2rem', padding: '2rem' }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '1.4rem', marginBottom: '1.5rem' }}>AI usage & estimated cost</h3>
+          <motion.div className={adminStyles.tableContainer} style={{ padding: '20px' }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+            <h3 style={{ fontSize: '20px', marginBottom: '1.5rem' }}>AI usage & estimated cost</h3>
             {!aiUsage.length ? <p style={{ color: 'var(--text-secondary)' }}>No tracked AI requests yet. Add provider cost values to the server environment to calculate spend.</p> : <div className={styles.usageTable}><div className={styles.usageHead}><span>Operation</span><span>Provider</span><span>Success</span><span>Requests</span><span>Cost</span></div>{aiUsage.map(row => <div key={`${row.operation}-${row.provider}`}><span>{row.operation}</span><span>{row.provider}</span><span>{row.requests ? Math.round(row.successes * 100 / row.requests) : 0}%</span><span>{row.requests}</span><span>${Number(row.estimated_cost_usd).toFixed(4)}</span></div>)}</div>}
           </motion.div>
-          <motion.div className={adminStyles.tableContainer} style={{ marginTop: '2rem', padding: '2rem' }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
-            <h3 style={{ fontFamily: 'var(--font-sans)', fontSize: '1.4rem', marginBottom: '1rem' }}>Identification quality</h3>
+          <motion.div className={adminStyles.tableContainer} style={{ padding: '20px' }} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
+            <h3 style={{ fontSize: '20px', marginBottom: '1rem' }}>Identification quality</h3>
             <div className={styles.usageTable}><div className={styles.usageHead}><span>Confidence</span><span>Scans</span><span>Confirmed</span><span>Corrected</span><span>Correction rate</span></div>{confidenceBands.map(row => <div key={row.band}><span>{row.band}</span><span>{row.scans}</span><span>{row.confirmed}</span><span>{row.corrected}</span><span>{row.confirmed ? `${Math.round(row.corrected * 100 / row.confirmed)}%` : '—'}</span></div>)}</div>
             <p className={styles.contextLine}>Scan context: {identificationContexts.map(item => `${item.category}: ${item.scans}`).join(' · ') || 'No scan context yet'}</p>
           </motion.div>
+          </div>
         </>
       )}
     </div>

@@ -125,11 +125,10 @@ export default function HomeRemedies() {
   if (!ready) return <Loader fullScreen label={hi ? 'लोड हो रहा है…' : 'Loading home remedies…'} />;
 
   return <main className={styles.container}>
-    <header className={styles.header}>
-      <span className={styles.eyebrow}>{hi ? 'पौधों की घरेलू देखभाल' : 'SIMPLE STEPS AT HOME'}</span>
+    <header className="ui-banner" style={{ '--banner-image': "url('/plants/leaf.webp')" } as React.CSSProperties}><div>
       <h1>{hi ? 'पौधों के घरेलू उपाय' : 'Home Remedies'}</h1>
       <p>{hi ? 'आम पौधों की समस्याओं के लिए आसान घरेलू तरीके।' : 'Practical, low-risk ways to help with common houseplant problems.'}</p>
-    </header>
+    </div></header>
 
     <section className={styles.plantPicker} aria-label={hi ? 'पौधा चुनें' : 'Choose a plant'}>
       <label htmlFor="remedy-plant">{hi ? 'व्यक्तिगत उपाय के लिए पौधा' : 'Remedies for your plant'}</label>

@@ -69,8 +69,8 @@ const en: Dictionary = {
 
   // Login
   'login.backToHome': '← Back to Home',
-  'login.titleWelcomeBack': 'Welcome Back 🌿',
-  'login.titleJoin': 'Join Our Green Family 🌿',
+  'login.titleWelcomeBack': 'Welcome Back',
+  'login.titleJoin': 'Join Our Green Family',
   'login.subtitleSignIn': 'Sign in to check on your plants.',
   'login.subtitleSignUp': 'Create an account to start tracking.',
   'login.name': 'Name',
@@ -195,7 +195,7 @@ const en: Dictionary = {
   'explore.beautifulPlant': 'A beautiful community plant.',
 
   // You page
-  'you.plantParentLevel': '🌿 Plant Parent Lvl 5',
+  'you.plantParentLevel': 'Plant Parent Lvl 5',
   'you.plants': 'Plants',
   'you.daysStreak': 'Days Streak',
   'you.rituals': 'Rituals',
@@ -247,7 +247,7 @@ const en: Dictionary = {
   'settings.cancel': 'Cancel',
   'settings.confirmDelete': 'Delete My Account',
   'settings.deletingAccount': 'Deleting Account...',
-  'settings.appVersion': 'Pnapana v1.2.4 • Cultivated with care 🌿',
+  'settings.appVersion': 'Pnapana v1.2.4 • Cultivated with care',
 
   // Plant detail page
   'plant.tabPassport': 'Passport',
@@ -257,7 +257,7 @@ const en: Dictionary = {
   'plant.native': 'Native to',
   'plant.light': 'Light',
   'plant.water': 'Water',
-  'plant.dailyHealthCheck': 'Daily Health Check 🤖🌿',
+  'plant.dailyHealthCheck': 'Daily Health Check',
   'plant.aiScanText': 'Take or upload a clear photo to check for visible health issues.',
   'plant.openCamera': '📸 Open Camera',
   'plant.snapPhoto': 'Snap Photo',
@@ -384,8 +384,8 @@ const hi: Dictionary = {
 
   // Login
   'login.backToHome': '← होम पर वापस जाएं',
-  'login.titleWelcomeBack': 'वापसी पर स्वागत है 🌿',
-  'login.titleJoin': 'हमारे हरे परिवार से जुड़ें 🌿',
+  'login.titleWelcomeBack': 'वापसी पर स्वागत है',
+  'login.titleJoin': 'हमारे हरे परिवार से जुड़ें',
   'login.subtitleSignIn': 'अपने पौधों को देखने के लिए साइन इन करें।',
   'login.subtitleSignUp': 'ट्रैकिंग शुरू करने के लिए खाता बनाएं।',
   'login.name': 'नाम',
@@ -508,7 +508,7 @@ const hi: Dictionary = {
   'explore.beautifulPlant': 'एक खूबसूरत समुदाय पौधा।',
 
   // You page
-  'you.plantParentLevel': '🌿 प्लांट पेरेंट लेवल 5',
+  'you.plantParentLevel': 'प्लांट पेरेंट लेवल 5',
   'you.plants': 'पौधे',
   'you.daysStreak': 'दिनों की स्ट्रीक',
   'you.rituals': 'अनुष्ठान',
@@ -560,7 +560,7 @@ const hi: Dictionary = {
   'settings.cancel': 'रद्द करें',
   'settings.confirmDelete': 'मेरा खाता हटाएं',
   'settings.deletingAccount': 'खाता हटाया जा रहा है...',
-  'settings.appVersion': 'Pnapana v1.2.4 • प्यार और सुरक्षा से निर्मित 🌿',
+  'settings.appVersion': 'Pnapana v1.2.4 • प्यार और सुरक्षा से निर्मित',
 
   // Plant detail page
   'plant.tabPassport': 'पासपोर्ट',
@@ -570,7 +570,7 @@ const hi: Dictionary = {
   'plant.native': 'मूल स्थान',
   'plant.light': 'रोशनी',
   'plant.water': 'पानी',
-  'plant.dailyHealthCheck': 'दैनिक स्वास्थ्य जांच 🤖🌿',
+  'plant.dailyHealthCheck': 'दैनिक स्वास्थ्य जांच',
   'plant.aiScanText': 'रोज़ाना एक फोटो लें और PNA AI को अपने पौधे के स्वास्थ्य का विश्लेषण करने दें।',
   'plant.openCamera': '📸 कैमरा खोलें',
   'plant.snapPhoto': 'फोटो लें',

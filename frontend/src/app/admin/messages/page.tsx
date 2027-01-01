@@ -1,4 +1,5 @@
 'use client';
+import { Trash2 } from 'lucide-react';
 import { Fragment, useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Loader from '@/components/Loader';
@@ -86,17 +87,17 @@ export default function MessagesInbox() {
             ) : messages.map(msg => (
               <Fragment key={msg.id}>
                 <tr style={{ cursor: 'pointer' }} onClick={() => setExpandedId(expandedId === msg.id ? null : msg.id)}>
-                  <td style={{ fontWeight: 500 }}>{msg.name}<br /><span style={{ color: 'var(--text-secondary)', fontWeight: 400, fontSize: '0.85rem' }}>{msg.email}</span></td>
-                  <td><span className={styles.badge + ' ' + styles.inactive}>{msg.category}</span></td>
-                  <td>{msg.subject || '(no subject)'}</td>
-                  <td style={{ color: 'var(--text-secondary)' }}>{new Date(msg.created_at).toLocaleDateString()}</td>
-                  <td>
+                  <td data-label="From" style={{ fontWeight: 500 }}>{msg.name}<br /><span style={{ color: 'var(--text-secondary)', fontWeight: 400, fontSize: '0.85rem' }}>{msg.email}</span></td>
+                  <td data-label="Category"><span className={styles.badge + ' ' + styles.inactive}>{msg.category}</span></td>
+                  <td data-label="Subject">{msg.subject || '(no subject)'}</td>
+                  <td data-label="Received" style={{ color: 'var(--text-secondary)' }}>{new Date(msg.created_at).toLocaleDateString()}</td>
+                  <td data-label="Actions">
                     <button
                       className={`${styles.actionBtn} ${styles.deleteBtn}`}
                       title="Delete Message"
                       onClick={(e) => { e.stopPropagation(); handleDelete(msg.id); }}
                     >
-                      🗑️
+                      <Trash2 size={16} aria-hidden="true" />
                     </button>
                   </td>
                 </tr>

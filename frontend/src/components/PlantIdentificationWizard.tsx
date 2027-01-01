@@ -220,7 +220,7 @@ export default function PlantIdentificationWizard({ onClose, onConfirmed }: Prop
       <section className={styles.wizard} data-plant-identification-dialog role="dialog" aria-modal="true" aria-labelledby="plant-id-title">
         <header className={styles.header}>
           <div className={styles.brandMark}><Leaf size={22} /></div>
-          <div><span className={styles.eyebrow}>{hi ? 'पौधे की पहचान' : 'PLANT IDENTIFICATION'}</span><h2 id="plant-id-title">{hi ? 'पौधे के संकेतों की फ़ोटो लें' : 'Photograph the clues'}</h2></div>
+          <div><h2 id="plant-id-title">{hi ? 'पौधे के संकेतों की फ़ोटो लें' : 'Photograph the clues'}</h2></div>
           <button ref={closeButtonRef} type="button" className={styles.close} onClick={onClose} aria-label={hi ? 'पहचान बंद करें' : 'Close plant identification'}><X size={20} /></button>
         </header>
 

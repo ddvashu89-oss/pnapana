@@ -1,4 +1,5 @@
 'use client';
+import { Sprout, Trash2 } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import Loader from '@/components/Loader';
@@ -105,22 +106,22 @@ export default function PlantsManagement() {
               </td></tr>
             ) : plants.map(plant => (
               <tr key={plant.id}>
-                <td style={{ fontWeight: 500 }}>🌿 {plant.name}</td>
-                <td style={{ color: 'var(--text-secondary)', fontStyle: 'italic' }}>{plant.species}</td>
-                <td>{plant.owner_name}</td>
-                <td>
+                <td data-label="Plant" style={{ fontWeight: 500 }}><Sprout size={16} aria-hidden="true" style={{ verticalAlign: '-3px', marginRight: 6 }} />{plant.name}</td>
+                <td data-label="Species" style={{ color: 'var(--text-secondary)', fontStyle: 'italic' }}>{plant.species}</td>
+                <td data-label="Owner">{plant.owner_name}</td>
+                <td data-label="Status">
                   <span className={`${styles.badge} ${plant.status_color === 'green' ? styles.active : styles.warning}`}>
                     {plant.status}
                   </span>
                 </td>
-                <td style={{ color: 'var(--text-secondary)' }}>{new Date(plant.created_at).toLocaleDateString()}</td>
-                <td>
+                <td data-label="Added" style={{ color: 'var(--text-secondary)' }}>{new Date(plant.created_at).toLocaleDateString()}</td>
+                <td data-label="Actions">
                   <button
                     className={`${styles.actionBtn} ${styles.deleteBtn}`}
                     title="Remove Plant"
                     onClick={() => handleDelete(plant.id)}
                   >
-                    🗑️
+                    <Trash2 size={16} aria-hidden="true" />
                   </button>
                 </td>
               </tr>

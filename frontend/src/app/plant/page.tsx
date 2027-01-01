@@ -10,7 +10,7 @@ import { authFetch } from '@/lib/api';
 import styles from './Plant.module.css';
 import WeatherCard from '@/components/WeatherCard';
 import PlantSetupWizard, { PlantSetupValues } from '@/components/PlantSetupWizard';
-import { Droplets, Globe, Sun, CalendarDays, Check, FlaskConical, HeartPulse } from 'lucide-react';
+import { Droplets, Globe, Sun, CalendarDays, Check, FlaskConical, HeartPulse, Droplet, CloudDrizzle, Sprout, Thermometer, Scissors, TriangleAlert, Stethoscope } from 'lucide-react';
 
 function PlantDetailsInner() {
   const searchParams = useSearchParams();
@@ -303,12 +303,14 @@ function PlantDetailsInner() {
         </div>
       </nav>
 
+      <div className={styles.split}>
+      <aside className={styles.identity}>
       <section className={styles.imageSection}>
         <div className={styles.circleBg}></div>
         <img src={plant.image_url || "/plants/tulsi.webp"} alt={plant.name || "Your plant"} className={styles.plantImage} />
       </section>
 
-      <main className={styles.content}>
+        <div className={styles.identityBody}>
         <div className={styles.headerRow}>
           <div className={styles.titleBox}>
             <h1>{plant.name}</h1>
@@ -325,6 +327,11 @@ function PlantDetailsInner() {
           <div><span><CalendarDays size={14} />Check soil about every</span><strong>{plant.water_freq || 7} days</strong></div>
           <div><span><Sun size={14} />Light</span><strong>{plant.light_req || 'See care plan'}</strong></div>
         </div>
+        <div className={styles.plantActions}>
+          <button onClick={waterPlant} disabled={watering}><Droplets size={19} />{watering ? 'Saving…' : 'Water it'}</button>
+          <button onClick={() => { setActiveTab('AI Scan'); requestAnimationFrame(() => { document.getElementById('plant-care')?.scrollIntoView({ behavior: 'smooth' }); startCamera(); }); }}><HeartPulse size={20} />Plant SOS</button>
+        </div>
+        {waterMessage && <p className={styles.waterMessage} role="status"><Check size={16} />{waterMessage}</p>}
         <form className={styles.purchaseDateForm} onSubmit={savePurchaseDate}>
           <label htmlFor="purchase-date">Purchase date <input id="purchase-date" type="date" max={localDateInputValue()} value={purchaseDate} onChange={event => setPurchaseDate(event.target.value)} /></label>
           <label htmlFor="plant-placement-detail">Location <select id="plant-placement-detail" value={placement} onChange={event => setPlacement(event.target.value)}><option value="">Not set</option><option value="unknown">Not specified</option><option value="indoor">Indoor</option><option value="outdoor">Outdoor</option></select></label>
@@ -334,11 +341,9 @@ function PlantDetailsInner() {
           {purchaseMessage && <small role="status">{purchaseMessage}</small>}
         </form>
         <button type="button" className={styles.editCareButton} onClick={() => { setSetupError(''); setEditSetupOpen(true); }}>{language === 'hi' ? 'देखभाल और रिमाइंडर बदलें' : 'Edit care details and reminders'}</button>
-        <div className={styles.plantActions}>
-          <button onClick={waterPlant} disabled={watering}><Droplets size={19} />{watering ? 'Saving…' : 'Water it'}</button>
-          <button onClick={() => { setActiveTab('AI Scan'); requestAnimationFrame(() => { document.getElementById('plant-care')?.scrollIntoView({ behavior: 'smooth' }); startCamera(); }); }}><HeartPulse size={20} />Plant SOS</button>
         </div>
-        {waterMessage && <p className={styles.waterMessage} role="status"><Check size={16} />{waterMessage}</p>}
+      </aside>
+      <main className={styles.content}>
         <section className={styles.careItem} aria-label="Species care plan status">
           <h2>Care plan for {plant.species}</h2>
           {searchParams.get('added') === '1' && <p role="status">{plant.name} has been added. This is its saved care plan; today’s weather guidance is below.</p>}
@@ -476,55 +481,55 @@ function PlantDetailsInner() {
               >
                 {cp.water?.instructions && (
                   <motion.div className={styles.careItem} variants={fadeInUp}>
-                    <span className={styles.attrLabel}>💧 {t('plant.careWatering')}</span>
+                    <span className={styles.attrLabel}><Droplet size={14} aria-hidden="true" /> {t('plant.careWatering')}</span>
                     <p>{cp.water.instructions}</p>
                   </motion.div>
                 )}
                 {cp.light?.detail && (
                   <motion.div className={styles.careItem} variants={fadeInUp}>
-                    <span className={styles.attrLabel}>☀️ {t('plant.careLight')}</span>
+                    <span className={styles.attrLabel}><Sun size={14} aria-hidden="true" /> {t('plant.careLight')}</span>
                     <p>{cp.light.detail}</p>
                   </motion.div>
                 )}
                 {cp.humidity?.detail && (
                   <motion.div className={styles.careItem} variants={fadeInUp}>
-                    <span className={styles.attrLabel}>💦 {t('plant.careHumidity')}</span>
+                    <span className={styles.attrLabel}><CloudDrizzle size={14} aria-hidden="true" /> {t('plant.careHumidity')}</span>
                     <p>{cp.humidity.detail}</p>
                   </motion.div>
                 )}
                 {cp.soil && (
                   <motion.div className={styles.careItem} variants={fadeInUp}>
-                    <span className={styles.attrLabel}>🌱 {t('plant.careSoil')}</span>
+                    <span className={styles.attrLabel}><Sprout size={14} aria-hidden="true" /> {t('plant.careSoil')}</span>
                     <p>{cp.soil}</p>
                   </motion.div>
                 )}
                 {cp.temperature && (
                   <motion.div className={styles.careItem} variants={fadeInUp}>
-                    <span className={styles.attrLabel}>🌡️ {t('plant.careTemperature')}</span>
+                    <span className={styles.attrLabel}><Thermometer size={14} aria-hidden="true" /> {t('plant.careTemperature')}</span>
                     <p>{cp.temperature}</p>
                   </motion.div>
                 )}
                 {cp.fertilizing && (
                   <motion.div className={styles.careItem} variants={fadeInUp}>
-                    <span className={styles.attrLabel}>🧪 {t('plant.careFertilizing')}</span>
+                    <span className={styles.attrLabel}><FlaskConical size={14} aria-hidden="true" /> {t('plant.careFertilizing')}</span>
                     <p>{cp.fertilizing}</p>
                   </motion.div>
                 )}
                 {cp.pruning && (
                   <motion.div className={styles.careItem} variants={fadeInUp}>
-                    <span className={styles.attrLabel}>✂️ {t('plant.carePruning')}</span>
+                    <span className={styles.attrLabel}><Scissors size={14} aria-hidden="true" /> {t('plant.carePruning')}</span>
                     <p>{cp.pruning}</p>
                   </motion.div>
                 )}
                 {cp.toxicity?.detail && (
                   <motion.div className={styles.careItem} variants={fadeInUp}>
-                    <span className={styles.attrLabel}>⚠️ {t('plant.careToxicity')}</span>
+                    <span className={styles.attrLabel}><TriangleAlert size={14} aria-hidden="true" /> {t('plant.careToxicity')}</span>
                     <p>{cp.toxicity.detail}</p>
                   </motion.div>
                 )}
                 {cp.common_issues?.length > 0 && (
                   <motion.div className={styles.careItem} variants={fadeInUp}>
-                    <span className={styles.attrLabel}>🩺 {t('plant.careCommonIssues')}</span>
+                    <span className={styles.attrLabel}><Stethoscope size={14} aria-hidden="true" /> {t('plant.careCommonIssues')}</span>
                     {cp.common_issues.map((ci: any, i: number) => (
                       <p key={i}><strong>{ci.issue}:</strong> {ci.solution}</p>
                     ))}
@@ -550,6 +555,7 @@ function PlantDetailsInner() {
         </motion.div>
         </div>
       </main>
+      </div>
     </div>
   );
 }

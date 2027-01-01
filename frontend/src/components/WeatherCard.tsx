@@ -1,11 +1,16 @@
 'use client';
 import { useEffect, useMemo, useState, useId, type FormEvent } from 'react';
 import { authFetch } from '@/lib/api';
-import { Check, Droplets, MapPin, Navigation, RefreshCw, Search, Sprout, Sun, X, Bell, BellOff } from 'lucide-react';
+import { createElement } from 'react';
+import { Check, Droplets, MapPin, Navigation, RefreshCw, Search, Sprout, Sun, X, Bell, BellOff, Thermometer, CloudSun, CloudFog, CloudLightning, CloudRain, CloudSnow, Cloud, Moon, type LucideIcon } from 'lucide-react';
 import { useWeather, describeWeather, type WeatherLocation } from '@/lib/hooks/useWeather';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { plantWeatherInsights, readSetup, type GrowingSetup } from '@/lib/plantWeatherIntelligence';
 import styles from './WeatherCard.module.css';
+
+const WEATHER_ICONS: Record<string, LucideIcon> = {
+  '📍': MapPin, '⛈️': CloudLightning, '🌨️': CloudSnow, '🌦️': CloudRain, '🌫️': CloudFog, '🌙': Moon, '☀️': Sun, '🌤️': CloudSun, '⛅': CloudSun, '☁️': Cloud, '☁️🌙': Cloud,
+};
 
 type CarePlan = { temperature?: string; pruning?: string; light?: { level?: string; detail?: string }; water?: { frequency_days?: number; instructions?: string }; humidity?: { level?: string; detail?: string }; common_issues?: Array<{ issue?: string; solution?: string }> };
 type CarePlant = { status?: string; status_color?: string; placement?: string; setup_data?: string | GrowingSetup | null; id?: number | string; name?: string; species?: string; water_freq?: number; last_watered?: string; setup_completed_at?: string; light_req?: string; light_requirement?: string; water_requirement?: string; humidity?: string; care_plan?: string | CarePlan };
@@ -185,7 +190,7 @@ export default function WeatherCard({ plant, onLocationChange }: { plant?: CareP
   return (
     <section className={`${styles.card} ${plant ? styles.plantCard : styles.dailyCard}`} aria-label={hi ? 'आज का मौसम' : 'Today’s weather'}>
       <div className={styles.overview} title={weather?.location}>
-        <span className={styles.weatherIcon} aria-hidden="true">{weatherEmoji}</span>
+        <span className={styles.weatherIcon} aria-hidden="true">{createElement(WEATHER_ICONS[weatherEmoji] ?? CloudSun, { size: 28, strokeWidth: 1.6 })}</span>
         <div className={styles.temperature}>
           <div className={styles.temperatureLine}><strong>{localWeather ? `${localWeather.temp}°C` : '—°C'}</strong>{!plant && localWeather?.feelsLike !== null && localWeather?.feelsLike !== undefined && <small>(Feels {localWeather.feelsLike}°C)</small>}</div>
           <button type="button" className={styles.city} onClick={() => setLocationOpen(open => !open)} aria-expanded={locationOpen} aria-label={`Weather location: ${cityRegion}. Change location.`}><MapPin size={13} aria-hidden="true" /><span className={styles.cityName}>{cityRegion}</span><span className={styles.change}>Change</span></button>
@@ -233,11 +238,11 @@ export default function WeatherCard({ plant, onLocationChange }: { plant?: CareP
       </section>}
       {plant && <section className={styles.insights} aria-label="Daily plant actions"><strong>Today’s weather-aware care</strong>{dailyInsights.map(item => <p key={item.kind}>{item.text}</p>)}{plant.id && <div><p>Check the soil now:</p>{['dry','moist','wet'].map(level => <button type="button" key={level} disabled={savingSoil} onClick={() => void recordSoil(level)} style={{marginRight:8,padding:10,border:'1px solid #bfd5c4',borderRadius:8}}>Soil {level}</button>)}</div>}{notice && <p role="status">{notice}</p>}</section>}
       {!plant ? (
-        <div className={styles.tip}><span aria-hidden="true">🌱</span><p><strong>{hi ? 'आज की देखभाल: ' : "Today's Weather Care Tip: "}</strong>{localWeather && <>{localWeather.temp} °C, {humidityText} humidity — </>}{tip}</p></div>
+        <div className={styles.tip}><Sprout size={16} aria-hidden="true" /><p><strong>{hi ? 'आज की देखभाल: ' : "Today's Weather Care Tip: "}</strong>{localWeather && <>{localWeather.temp} °C, {humidityText} humidity — </>}{tip}</p></div>
       ) : (
         <>
           <div className={styles.metrics}>
-            {[{ icon: '🌡️', label: 'Temp', value: localWeather ? `${localWeather.temp}°` : '—' }, { icon: '💧', label: 'Humidity', value: humidityText }, { icon: '☀️', label: 'Sunlight', value: light }, { icon: '🌦️', label: 'Weather', value: localWeather ? condition : '—' }].map(({ icon, label, value }) => <div key={label}><span className={styles.metricIcon} aria-hidden="true">{icon}</span><span className={styles.metricLabel}>{label}</span><strong title={value}>{value}</strong></div>)}
+            {[{ icon: Thermometer, label: 'Temp', value: localWeather ? `${localWeather.temp}°` : '—' }, { icon: Droplets, label: 'Humidity', value: humidityText }, { icon: Sun, label: 'Sunlight', value: light }, { icon: CloudSun, label: 'Weather', value: localWeather ? condition : '—' }].map(({ icon: Icon, label, value }) => <div key={label}><span className={styles.metricIcon} aria-hidden="true"><Icon size={16} /></span><span className={styles.metricLabel}>{label}</span><strong title={value}>{value}</strong></div>)}
           </div>
           <div className={styles.verdict}>
             <span className={styles.check}><Check size={24} /></span>
