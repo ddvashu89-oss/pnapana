@@ -10,3 +10,10 @@ export function isPublicMarketingRoute(pathname: string): boolean {
 export function isAppShellRoute(pathname: string): boolean {
   return APP_SHELL_PREFIXES.some(prefix => pathname === prefix || pathname.startsWith(prefix + '/'));
 }
+
+// Everything that belongs to one person's garden. The website, shop and help pages stay public.
+const PRIVATE_PREFIXES = [...APP_SHELL_PREFIXES, '/pause', '/buddies'];
+
+export function isPrivateRoute(pathname: string): boolean {
+  return PRIVATE_PREFIXES.some(prefix => pathname === prefix || pathname.startsWith(prefix + '/'));
+}

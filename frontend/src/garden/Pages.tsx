@@ -26,7 +26,7 @@ export function Page({ children }: { children: () => ReactNode }) {
 const VERBS: Record<Task, string> = { soil: 'Check soil', turn: 'Rotate', leaves: 'Inspect', review: 'Follow up' };
 export function Today() { return <Page>{() => <TodayView />}</Page>; }
 function TodayView() {
-  const { S, open, t, account, go } = useGarden();
+  const { S, open, t, go } = useGarden();
   const { pretty, count, when, room } = useWords();
   const due = upcoming(S).filter(c => c.date <= S.today);
   const n = new Set(due.map(c => c.p.id)).size;
@@ -35,12 +35,11 @@ function TodayView() {
   const next = upcoming(S)[0];
   const finished = S.plants.reduce((sum, p) => sum + new Set(p.log.filter(l => l.day === S.today && l.task).map(l => l.task)).size, 0);
   const jobs = due.length + finished;
-  const greeting = account ? t('Hello, {name}!', { name: first }) : t('Hello!');
+  const greeting = t('Hello, {name}!', { name: first });
   const hero = <section className="hero"><div className="wrap hello">
     <h1>{empty ? greeting : due.length ? t('{name} is asking for a look', { name: due[0].p.name }) : t('You’re all caught up for today.')}</h1>
     <p>{empty ? t('Let’s meet your first plant.') : <>{greeting} {due.length ? t(n === 1 ? '{n} plant needs a little care today.' : '{n} plants need a little care today.', { n }) : next ? t('Nothing due. Your next check is {when}.', { when: when(next.date).toLowerCase() }) : t('No checks scheduled.')}</>}</p>
-    {empty ? <div className="flex"><Primary icon="ScanLine" onClick={() => open('identify')}>{t('Scan a plant')}</Primary><Btn icon="Plus" onClick={() => open('add')}>{t('Add manually')}</Btn></div>
-      : !account && <div className="flex"><Primary icon="Sprout" onClick={() => go('/login?mode=signup')}>{t('Create my own garden')}</Primary></div>}</div></section>;
+    {empty && <div className="flex"><Primary icon="ScanLine" onClick={() => open('identify')}>{t('Scan a plant')}</Primary><Btn icon="Plus" onClick={() => open('add')}>{t('Add manually')}</Btn></div>}</div></section>;
   if (empty) return <>{hero}<section className="firstCard card"><h2>{t('Start with one pot')}</h2><p>{t('Choose a plant from the library or take a photo and match its leaves. You can add a nickname and a room, then check the soil when a reminder appears.')}</p><TextBtn icon="Compass" onClick={() => go('/explore')}>{t('Explore the library')}</TextBtn></section></>;
 
   const groups = TASK_ORDER.map(task => {
