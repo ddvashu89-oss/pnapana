@@ -143,8 +143,6 @@ to{transform:translateY(-17px);opacity:0}}
 .pg .weatherDays em{font-weight:400;font-style:normal;color:#617a86}
 .pg .weather p{font-size:.93rem;line-height:1.43;color:#335662}
 .pg .weather small{font-size:.78rem;margin-top:6px;color:#5c747d}
-.pg .firstCard{margin-top:20px}
-.pg .firstCard>*{margin:8px 10px 8px 0}
 .pg .page-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:12px 0 30px}
 .pg .page-head p{margin-top:8px}
 .pg .page-head .actions{justify-content:end}

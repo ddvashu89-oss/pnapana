@@ -8,6 +8,7 @@ import { Icon, type IconName } from './icons';
 import { isDue, matchKind, nextDate, plus, spaceOf, suits, upcoming, whoName, type Plant } from './logic';
 import { useGarden } from './store';
 import { fetchSky, SAMPLE_SKY, savedSky, skyPlace, type Sky } from './share';
+import FirstPlant from './FirstPlant';
 import Sprouts from './Sprouts';
 import { Btn, Chip, Empty, Heading, IconBtn, PageHead, Pic, PlantPic, Primary, Row, Select, TextBtn, Tip, useWords, type Option } from './ui';
 
@@ -31,12 +32,12 @@ function TodayView() {
   const n = new Set(due.map(c => c.p.id)).size;
   const first = t(whoName(S)).split(' ')[0];
   const empty = !S.plants.length;
-  const hero = <section className="hero scene"><div className="hello"><div className="date"><Icon name="CalendarDays" size={18} />{pretty(S.today, { weekday: 'long', day: 'numeric', month: 'long' })}</div>
+  const hero = <section className={`hero scene${empty ? ' welcome' : ''}`}><div className="hello"><div className="date"><Icon name="CalendarDays" size={18} />{pretty(S.today, { weekday: 'long', day: 'numeric', month: 'long' })}</div>
     <h1>{account ? t('Hello, {name}!', { name: first }) : t('Hello!')}</h1>
     <p>{empty ? t('Let’s meet your first plant.') : n ? t(n === 1 ? '{n} plant needs a little care today.' : '{n} plants need a little care today.', { n }) : t('You’re all caught up for today.')}</p>
     {empty ? <div className="flex"><Primary icon="ScanLine" onClick={() => open('identify')}>{t('Scan a plant')}</Primary><Btn icon="Plus" onClick={() => open('add')}>{t('Add manually')}</Btn></div>
       : !account && <div className="flex"><Primary icon="Sprout" onClick={() => go('/login?mode=signup')}>{t('Create my own garden')}</Primary></div>}</div></section>;
-  if (empty) return <>{hero}<section className="firstCard card"><h2>{t('Start with one pot')}</h2><p>{t('Choose a plant from the library or take a photo and match its leaves. You can add a nickname and a room, then check the soil when a reminder appears.')}</p><TextBtn icon="Compass" onClick={() => go('/explore')}>{t('Explore the library')}</TextBtn></section></>;
+  if (empty) return <>{hero}<FirstPlant /><div className="dashboard starterRow"><Sill /><WeatherCard /></div></>;
 
   const groups = TASK_ORDER.map(task => {
     const list = due.filter(c => c.task === task).map(c => c.p);
@@ -73,7 +74,13 @@ function Night() {
   return <section className="night"><NightSky /><div className="moon" /><div className="nightText"><h2>{t('Your garden is resting')}</h2><p aria-live="polite">{p ? t('{plant} says hello!', { plant: p.name }) : t('Tap a plant to say hello.')}</p></div><div className="sill" />
     <div className="pots">{S.plants.slice(0, 6).map((q, i) => <Btn key={q.id} className={`pot${awake === q.id ? ' happy' : ''}`} aria-label={t('Say hello to {name}', { name: q.name })} title={q.name} onClick={() => wake(q.id)}><Sprouts i={i} /></Btn>)}</div></section>;
 }
-const STARS = [[279, 48], [346, 121], [126, 159], [398, 25], [492, 143], [35, 120], [228, 113]];
+/** The same windowsill before there are plants to put on it. */
+function Sill() {
+  const { t } = useGarden();
+  return <section className="night"><NightSky /><div className="moon" /><div className="nightText"><h2>{t('Your windowsill is ready')}</h2><p>{t('Each plant you add gets a pot here.')}</p></div><div className="sill" />
+    <div className="pots" aria-hidden="true">{[0, 1, 2, 3, 4, 5].map(i => <span key={i} className="pot"><Sprouts i={i} bare={i ? 'empty' : 'seedling'} /></span>)}</div></section>;
+}
+const STARS = [[336, 40], [346, 131], [126, 169], [398, 25], [492, 143], [35, 156], [228, 148]];
 const NightSky = () => <svg className="sky" viewBox="0 0 540 350" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="mount" x2="0" y2="1"><stop stopColor="#536d83" /><stop offset="1" stopColor="#25405a" /></linearGradient></defs>
   {Array.from({ length: 49 }, (_, i) => <circle key={i} cx={(i * 79 + 18) % 540} cy={(i * i * 13 + i * 17 + 11) % 244} r={i % 3 === 0 ? 1.55 : 0.85} fill="#fff9d2" opacity={(0.22 + (i % 6) * 0.14).toFixed(2)} />)}
   <g fill="#ffedb4">{STARS.map(([x, y]) => <path key={x} transform={`translate(${x} ${y})`} d="M0-6Q1 0 5 0Q0 1 0 6Q-1 0-5 0Q0-1 0-6" />)}</g>

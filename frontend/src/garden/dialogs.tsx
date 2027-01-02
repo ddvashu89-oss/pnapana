@@ -51,7 +51,7 @@ export default function Dialogs() {
 type View = { title: string; body: React.ReactNode; wide?: boolean } | null;
 function dialogFor(action: string, g: ReturnType<typeof useGarden>): View {
   const { S, C, t } = g;
-  const [a, x = '', y = '', z = ''] = action.split(':');
+  const [a, x = '', y = '', z = '', called = ''] = action.split(':');
   const p = S.plants.find(q => q.id === x);
   const view = (title: string, body: React.ReactNode, wide = false): View => ({ title, body, wide });
   switch (a) {
@@ -59,7 +59,7 @@ function dialogFor(action: string, g: ReturnType<typeof useGarden>): View {
     case 'log': return p ? view(t('Log care'), <LogForm p={p} type={y || 'water'} />) : null;
     case 'chooseLog': return view(t('Log care'), <ChoosePlant to="log" />);
     case 'assign': return view(t('Assign care'), <ChoosePlant to="plan" />);
-    case 'add': return view(t('Add plant'), <PlantForm kind={x} space={y} fromScan={z === 'scan'} />);
+    case 'add': return view(t('Add plant'), <PlantForm kind={x} space={y} fromScan={z === 'scan'} called={decodeURIComponent(called)} />);
     case 'edit': return p ? view(t('Edit plant'), <PlantForm p={p} />) : null;
     case 'remove': return p ? view(t('Remove plant?'), <div className="stack"><p>{t('Remove {name} and its journal entries from this garden?', { name: p.name })}</p><Btn className="btn danger" icon="Trash2" onClick={() => g.removeLater('plant_remove', { id: p.id }, t('Plant removed'))}>{t('Remove plant')}</Btn><Btn onClick={g.back}>{t('Cancel')}</Btn></div>) : null;
     case 'plan': return p ? view(t('Care plan'), <PlanForm p={p} />) : null;
@@ -127,11 +127,11 @@ function Profile({ p }: { p: Plant }) {
     <TextBtn icon="Trash2" onClick={() => open(`remove:${p.id}`)}>{t('Remove plant')}</TextBtn>
   </div>;
 }
-function PlantForm({ p, kind: preset = '', space: presetSpace = '', fromScan }: { p?: Plant; kind?: string; space?: string; fromScan?: boolean }) {
+function PlantForm({ p, kind: preset = '', space: presetSpace = '', fromScan, called }: { p?: Plant; kind?: string; space?: string; fromScan?: boolean; called?: string }) {
   const { S, t, done, open } = useGarden();
   const [photo, setPhoto] = useState(fromScan ? draft.scan : '');
   const [kind, setKind] = useState(p?.kind ?? (preset === '' ? 3 : Number(preset)));
-  const [name, setName] = useState(p?.name ?? t(KINDS[kind].name));
+  const [name, setName] = useState(p?.name ?? (called || t(KINDS[kind].name)));
   const [space, setSpace] = useState(p?.space || presetSpace || S.spaces[0].id);
   const [light, setLight] = useState('filtered');
   const k = KINDS[kind];
