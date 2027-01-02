@@ -124,8 +124,8 @@
   gap: 28px;
   overflow: hidden;
   padding: clamp(24px, 5vw, 48px);
-  background: linear-gradient(115deg, #f5f0e2 0%, #edf3e6 100%);
-  border: 1px solid #e1e4d4;
+  background: linear-gradient(115deg, #e7f0ec 0%, #e7f2ec 100%);
+  border: 1px solid #d4e4dc;
   border-radius: var(--radius-lg);
   box-shadow: none;
   transition: border-color 180ms ease, box-shadow 180ms ease;
@@ -149,7 +149,7 @@
 }
 
 .completedHero {
-  background: linear-gradient(115deg, #edf4e9 0%, #e7f1e8 100%);
+  background: linear-gradient(115deg, #eaf3ee 0%, #e7f1ec 100%);
   border-color: rgba(46, 112, 70, 0.25);
 }
 
@@ -167,8 +167,8 @@
   padding: 6px 11px;
   background: #f5e7ce;
   border-radius: var(--radius-sm);
-  color: #80653b;
-  font-size: 0.75rem;
+  color: #6b4f22;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.075em;
   text-transform: uppercase;
@@ -239,7 +239,7 @@
   border: 1px solid rgba(46, 112, 70, 0.12);
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.68);
-  color: #668956;
+  color: #56897f;
 }
 
 .glowingOrb {
@@ -331,7 +331,7 @@
   background: var(--bg-primary);
   border-radius: var(--radius-sm);
   color: var(--text-secondary);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -411,11 +411,11 @@
 
 .weeklyBtn:hover:not(:disabled) {
   transform: translateY(-1px);
-  background: #d5e9dc;
+  background: #d6e8df;
 }
 
 .gridBtn:disabled {
-  background: #f0f3e9;
+  background: #e9f3ee;
   color: var(--text-muted);
   cursor: default;
 }

@@ -1,0 +1,212 @@
+/* The botanical album: ruled white plates on mist, a painted pond, and frames that show who needs care.
+   Loaded after garden.css and extra.css. */
+.pg{--pine:#0f453f;--ink:#12302c;--txt:#12302c;--muted:#48635d;--paper:#e9f1ec;--sage:#dfece5;--line:#c9d9d0;--radius:0px;--shadow:none;--gold:#e9a22c;--lotus:#c9485a;--frame:#1c6259;font-size:17px}
+.pg h1,.pg h2{letter-spacing:-.015em}
+.pg h1{font-size:clamp(2.3rem,3.8vw,3.3rem)}
+.pg h2{font-size:1.85rem}
+.pg h1,.pg h2,.pg .hero h1,.pg .gHero h1{font-weight:400 !important}
+.pg h3{letter-spacing:-.01em}
+.pg strong,.pg b{font-weight:600}
+.pg small{font-size:.94rem}
+.pg :focus-visible{outline-color:#b36a00}
+.pg .btn,.pg .chip,.pg .text,.pg .navItem{font-weight:600;letter-spacing:0;font-size:1rem}
+.pg .btn.gold{background:var(--gold);border-color:var(--gold);color:#2b1c00}
+
+/* A plate: white paper, a hairline, a white margin and a pond-green rule. */
+.pg .card,.pg .gGame,.pg .stamp,.pg .skin{border:1px solid var(--line);box-shadow:0 0 0 5px #fff,0 0 0 6px var(--frame)}
+.pg .item,.pg .entry,.pg .choice,.pg .pick{border-radius:6px}
+.pg .card .card{box-shadow:none}
+
+/* Header */
+.pg.pgBar{transition:background .3s}
+.pg #bar{background:#f7fbf9;backdrop-filter:none;transition:background .3s,border-color .3s}
+.pg .brand,.pg a.brand{font:400 1.8rem/1 var(--font-display);letter-spacing:-.01em;color:var(--pine)}
+.pg .desk{gap:clamp(4px,1.2vw,18px);margin-left:auto}
+.pg .navItem{border-radius:0;padding:10px 8px;border-bottom:2px solid transparent}
+.pg a.navItem{color:var(--txt)}
+.pg .navItem.active{background:none;border-bottom-color:var(--gold)}
+.pg .desk .navItem svg{display:none}
+.pg .lang{min-height:40px;padding:0 8px;font-weight:600;white-space:nowrap;color:var(--pine)}
+.pg .counter{background:#fff;border-radius:6px}
+.pg .avatar{background:var(--sage)}
+.pg.pgBar.onScene{margin-bottom:-79px}
+.pg.pgBar.clear #bar{background:transparent;border-color:transparent}
+.pg.pgBar.clear :is(.brand,.navItem,.lang){color:#fff}
+.pg.pgBar.clear .counter{background:rgba(9,48,44,.55);border-color:rgba(255,255,255,.3);color:#fff}
+@media(hover:hover){
+.pg .navItem:hover{background:none;border-bottom-color:currentColor}
+.pg .lang:hover{text-decoration:underline;text-underline-offset:4px}
+.pg .btn:hover,.pg .item:hover,.pg .chip:hover,.pg .pick:hover,.pg .choice:hover,.pg .icon:hover,.pg .counter:hover,.pg .upload:hover,.pg .day:not(.chosen):hover{background:#dfece5;border-color:#8fb5a8}
+.pg.pgBar.clear .counter:hover{background:rgba(9,48,44,.8)}
+.pg .btn.solid:hover,.pg .chip.on:hover{background:var(--frame);color:#fff}
+.pg .btn.gold:hover,.pg .hero .solid:hover{background:#f4b64d;color:#2b1c00}}
+
+/* Today */
+.pg #main:has(>.hero){padding-top:0}
+.pg .hero{display:block;position:relative;isolation:isolate;overflow:visible;border-radius:0;min-height:520px;margin-inline:calc(50% - 50vw);padding:0;color:#fff;background:var(--pine) url(/art/pond-wide.webp) center 62%/cover}
+.pg .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,48,44,.94) 0,rgba(9,48,44,.8) 34%,rgba(9,48,44,0) 68%),linear-gradient(rgba(9,48,44,.72),transparent 30%)}
+.pg .hero .hello{max-width:none;padding:132px 0 150px}
+.pg .hero h1{max-width:12em;font-size:clamp(2.6rem,5vw,4.1rem);line-height:1.1;letter-spacing:-.015em;margin:0;color:#fff}
+.pg .hero p{max-width:34ch;margin-top:14px;font-size:1.2rem;color:#eef6f2}
+.pg .hero .flex{margin-top:24px;justify-content:flex-start}
+.pg .hero .flex .btn{flex:0 0 auto}
+.pg .hero .solid{background:var(--gold);border-color:var(--gold);color:#2b1c00}
+.pg .hero+.item{margin:-100px 0 118px;position:relative;z-index:1}
+.pg .dashboard{position:relative;z-index:1;grid-template-columns:1.75fr 1fr;gap:24px;margin-top:-96px;padding:0 6px;align-items:stretch}
+.pg .firstCard{position:relative;z-index:1;margin:-70px 6px 0;padding:34px 40px}
+.pg .care{position:relative;min-height:0;padding:36px 44px 24px 92px}
+.pg .vine{position:absolute;left:16px;top:14px;width:60px;height:calc(100% - 28px)}
+.pg .sprig{transform:scale(0);transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.pg .sprig.on{transform:none}
+.pg .tally{margin:2px 0 10px}
+.pg .rows{margin:0}
+.pg .careRow{min-height:92px;gap:18px;border-top:1px solid var(--line)}
+.pg .piles{display:flex;padding:0;width:108px;flex-shrink:0;justify-content:center}
+.pg .tiny,.pg .piles i{width:46px;height:54px;margin:0 0 0 -14px;border:0;border-radius:0;background:transparent}
+.pg .tiny:first-child{margin-left:0}
+.pg .tiny.painted{background:none;mix-blend-mode:multiply}
+.pg .tiny:not(.painted){width:48px;height:60px;border:2px solid #fff;outline:1px solid var(--line);object-fit:cover}
+.pg .piles i{width:30px;margin-left:2px}
+.pg .tiny.placeholder{background:var(--sage)}
+.pg .careLabel strong{display:flex;align-items:center;gap:8px;font-size:1.16rem;letter-spacing:0;color:var(--ink)}
+.pg .careLabel strong svg{color:var(--frame)}
+.pg .careRow.finished strong{color:var(--muted)}
+.pg .doTask,.pg .complete{width:128px;min-height:46px}
+.pg .btn.complete{background:var(--sage);color:var(--pine);border-color:transparent}
+.pg .weather{display:flex;flex-direction:column;margin:-6px;padding:34px 32px 24px;background:#1c6259;color:#fff;border:0}
+.pg .weather :is(h2,p,small,.text,em){color:#fff}
+.pg .weather small{color:#d3e6df;font-size:.9rem}
+.pg .now{display:flex;align-items:center;gap:16px;margin:16px 0 8px;font:400 3.9rem/1 var(--font-display)}
+.pg .now svg{width:44px;height:44px;stroke-width:1.4;color:#f6cf82}
+.pg .weather p{font-size:1.04rem;line-height:1.5;max-width:34ch}
+.pg .weatherDays{justify-content:space-between;align-items:flex-start;gap:12px;margin:auto 0 12px;padding-top:20px}
+.pg .weatherDays:before{content:none}
+.pg .weatherDays>div{display:block;flex:0 1 auto;font-size:1rem}
+.pg .weatherDays>div+div{border:0;padding:0}
+.pg .weatherDays strong{font-size:1.16rem}
+.pg .weatherDays em{color:#d3e6df}
+.pg .albumRow{padding-top:72px}
+.pg .albumRow .between{align-items:flex-end}
+.pg .legend{display:flex;flex-wrap:wrap;gap:6px 24px;margin:14px 0 24px}
+.pg .legend .stat{flex:0 0 auto;flex-direction:row;align-items:center;gap:8px;min-height:40px;padding:0;border:0;font-weight:600}
+.pg .legend .stat+.stat{border:0}
+.pg .legend .stat i{width:18px;height:18px;border-radius:0;background:#fff;border:3px solid var(--frame)}
+.pg .legend .stat .due{background:#fff;border-color:var(--gold)}
+.pg .legend .stat .follow{background:#fff;border-color:var(--lotus)}
+.pg .legend .stat:hover{text-decoration:underline;text-underline-offset:4px}
+.pg .seeAll{margin-top:30px}
+
+/* Plates */
+.pg .grid{gap:32px 26px}
+.pg .plantCard{background:none;border:0;border-radius:0;box-shadow:none;overflow:visible}
+.pg .plantCard>button:not(.like),.pg .showcase .plantCard{padding:6px}
+.pg .cover{aspect-ratio:1;border-radius:0;border:1px solid var(--line);background:#fff;box-shadow:0 0 0 5px #fff,0 0 0 6px var(--frame);transition:box-shadow .25s}
+.pg .painted{object-fit:contain;object-position:50% 100%;background:#fff}
+.pg .plantCard.due .cover{box-shadow:0 0 0 5px #fff,0 0 0 9px var(--gold)}
+.pg .plantCard.follow .cover{box-shadow:0 0 0 5px #fff,0 0 0 9px var(--lotus)}
+.pg .plantCard strong{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;margin:20px 0 2px;font:400 1.5rem/1.25 var(--font-display);letter-spacing:0;color:var(--ink)}
+.pg .plantCard strong i{font-style:normal;font-size:1.14rem;color:var(--muted)}
+.pg .plantCard small{margin:0;font-size:1rem}
+.pg .status,.pg .plantCard .status{display:block;margin:4px 0 0;padding:0;background:none;font-size:1rem;font-weight:600;color:var(--pine)}
+.pg .plantCard.due .status{color:#835200}
+.pg .plantCard.follow .status{color:#a93245}
+.pg .like{top:16px;right:16px;width:44px;height:44px;background:#fff;box-shadow:none}
+.pg .liked svg{fill:var(--lotus);color:var(--lotus)}
+@media(hover:hover){.pg .plantCard:hover{box-shadow:none;transform:none}.pg .plantCard:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}}
+.pg .thumb.painted,.pg .guideImage.painted,.pg .plantHero.painted,.pg .entryPhoto.painted,.pg .compare.painted,.pg .sample .painted{border:1px solid var(--line);border-radius:0}
+.pg .thumb,.pg .plantHero,.pg .entryPhoto,.pg .compare,.pg .guideImage,.pg .postImage,.pg .qPhoto{border-radius:2px}
+.pg .plantHero,.pg .guideImage{margin:6px;width:calc(100% - 12px);border:1px solid var(--line);box-shadow:0 0 0 5px #fff,0 0 0 6px var(--frame)}
+
+/* Shared pieces */
+.pg .chip{border-radius:6px;min-height:44px}
+.pg .search input,.pg input,.pg select,.pg textarea{border-color:#8fb5a8;border-radius:6px;min-height:48px}
+.pg input[type=checkbox],.pg input[type=radio]{min-height:0}
+.pg .icon{min-width:40px}
+.pg .votes,.pg .soft,.pg .tip,.pg .upload{border-radius:6px}
+.pg .votes .icon{height:40px;width:40px}
+.pg .initial{border-radius:4px}
+.pg dialog{border-radius:2px;box-shadow:0 0 0 5px #fff,0 0 0 6px var(--frame),0 26px 90px #09302c66}
+.pg dialog::backdrop{background:rgba(9,48,44,.62);backdrop-filter:none}
+.pg #toast{background:#09302c}
+.pg #toast button{color:#f6cf82}
+.pg .doctorGrid,.pg .social{padding:0 6px;gap:36px}
+.pg .post{margin-bottom:34px}
+.pg .doctorGrid>aside.stack{gap:30px}
+.pg .gTab.current{background:var(--pine)}
+.pg #grove{background:var(--paper)}
+.pg .arcade{gap:28px 30px;padding:0 6px}
+.pg .gSide{gap:30px}
+.pg .stamps,.pg .skinCards{gap:26px}
+.pg .gNarrow{gap:32px}
+
+@media(max-width:1160px){
+.pg .care{padding:30px 28px 20px 84px}
+.pg .navItem{padding-inline:5px}
+.pg h2{font-size:1.65rem}
+.pg .piles{width:90px}}
+@media(max-width:1010px){
+.pg .lang{margin-left:auto}
+.pg.pgBar.onScene{margin-bottom:-68px}
+.pg #mobile .navItem{flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:54px;padding:7px 2px 2px;border-bottom:0;border-top:3px solid transparent;font-size:.86rem;font-weight:600;text-align:center;white-space:nowrap}
+.pg #mobile .navItem.active{border-top-color:var(--gold)}
+.pg #mobile{padding-top:0;box-shadow:none}
+.pg .navItem:nth-child(3) span,.pg .navItem:nth-child(2) span{max-width:none}
+.pg .dashboard{grid-template-columns:1.5fr 1fr}
+.pg .piles{display:none}
+.pg .hero .hello{padding-top:110px}}
+@media(max-width:800px){
+.pg .dashboard{grid-template-columns:1fr}
+.pg .piles{display:flex}
+.pg .doctorGrid>aside{margin-top:32px}
+.pg .hero{min-height:440px;background-position:74% center}
+.pg .hero:before{background:linear-gradient(rgba(9,48,44,.92),rgba(9,48,44,.72) 58%,rgba(9,48,44,.05) 88%)}
+.pg .hero .hello{padding:92px 0 190px}
+.pg .weatherDays{margin-top:10px}}
+@media(max-width:570px){
+.pg{font-size:16px}
+.pg .brand,.pg a.brand{font-size:1.5rem}
+.pg.pgBar.onScene{margin-bottom:-63px}
+.pg .avatar{width:40px;height:40px}
+.pg .counter{height:40px}
+.pg .hero h1{font-size:clamp(2.1rem,9.6vw,2.7rem)}
+.pg .hero p{font-size:1.08rem}
+.pg .hero .btn{font-size:1rem;padding:12px 18px}
+.pg h2{font-size:1.6rem}
+.pg .care{padding:24px 14px 12px 56px}
+.pg .vine{left:6px;width:44px}
+.pg .careRow{flex-wrap:wrap;gap:4px 12px;padding:14px 0;min-height:0}
+.pg .piles{display:block;width:44px;overflow:hidden;align-self:flex-start}
+.pg .piles>:not(:first-child){display:none}
+.pg .tiny{width:44px;height:56px}
+.pg .tiny:not(.painted){width:38px;height:48px}
+.pg .careLabel{flex:1 1 calc(100% - 60px)}
+.pg .careLabel strong{display:flex;font-size:1.08rem}
+.pg .careLabel small{font-size:.96rem}
+.pg .doTask,.pg .complete{width:auto;min-height:44px;margin-left:56px;padding:9px 20px;font-size:1rem;border-radius:6px}
+.pg .weather{padding:28px 22px 20px}
+.pg .weather p{font-size:1rem}
+.pg .weatherDays>div{font-size:.96rem}
+.pg .weatherDays strong{font-size:1.08rem}
+.pg .grid{gap:24px 14px}
+.pg .rooms{gap:12px}
+.pg .plantCard>button:not(.like){padding:6px}
+.pg .plantCard strong{font-size:1.28rem;margin:16px 0 2px}
+.pg .plantCard strong i{font-size:1rem}
+.pg .plantCard small,.pg .status,.pg .plantCard .status{font-size:.92rem;margin-inline:0}
+.pg .like{top:12px;right:12px;width:40px;height:40px}
+.pg .albumRow{padding-top:52px}
+.pg .page-head h1{font-size:2.2rem}
+.pg .page-head .btn{font-size:.98rem}
+.pg .chip{font-size:.96rem}
+.pg dialog,.pg dialog.wide{border-radius:0;box-shadow:0 -6px 0 #fff,0 -7px 0 var(--frame)}
+.pg .firstCard{padding:24px 20px}
+.pg .arcade,.pg .stamps{gap:20px}
+.pg .skinCards{gap:16px}}
+@media(max-width:400px){
+.pg .utilities .lang{padding:0 2px;font-size:.92rem}
+.pg .counter svg{width:15px}
+.pg .counter{padding:0 6px}}
+:lang(hi) .pg h1,:lang(hi) .pg h2{line-height:1.4}
+@media(max-width:570px){:lang(hi) .pg #mobile .navItem{font-size:.8rem}}
+.pg .skin,.pg .gGame,.pg .stamp,.pg .skin img{border-radius:0}
+.pg .rows .tiny,.pg .rows .piles i{margin-left:-20px}.pg .rows .tiny:first-child{margin-left:0}.pg .rows .piles i{width:26px;margin-left:2px}

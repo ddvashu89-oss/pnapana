@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "@/garden/garden.css";
 import "@/garden/extra.css";
+import "@/garden/album.css";
 
 export const metadata: Metadata = {
   title: "Pnapana — Know your plant. Grow together.",

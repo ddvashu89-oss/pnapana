@@ -9,7 +9,7 @@
 .pg .hero .btn:not(.solid) { border-color: transparent; }
 .pg a.btn { color: inherit; }
 .pg a.btn { color: var(--pine); }
-.pg a.navItem { color: #45574d; }
+.pg a.navItem { color: #415351; }
 .pg a.navItem.active { color: var(--pine); }
 .pg .utilities .avatar { cursor: pointer; }
 .pg .skip { color: var(--pine); }
@@ -26,7 +26,7 @@
 .pg .groveArt, .pg .floatArt, .pg .sunOrb, .pg .cloud { display: block; }
 .pg .between > .item { flex: 1; }
 .pg .loading { display: grid; gap: 18px; }
-.pg .loading i { display: block; height: 190px; border-radius: var(--radius); background: linear-gradient(100deg, #eef1e8 30%, #f8faf4 50%, #eef1e8 70%) 0 0 / 220% 100%; animation: pgWait 1.6s linear infinite; }
+.pg .loading i { display: block; height: 190px; border-radius: var(--radius); background: linear-gradient(100deg, #e8f1ec 30%, #f5f9f7 50%, #e8f1ec 70%) 0 0 / 220% 100%; animation: pgWait 1.6s linear infinite; }
 .pg .loading i + i { height: 150px; }
 @keyframes pgWait { to { background-position: -220% 0; } }
 :lang(hi) .pg :is(h1, h2, h3, strong, .btn) { letter-spacing: normal; line-height: 1.35; }

@@ -217,7 +217,7 @@ export default function Settings() {
         <motion.section className={styles.settingsCard} variants={fadeInUp}>
           <div className={styles.profileHeader}>
             <div className={styles.profilePicLarge}>
-              <img src={`https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=307c46&color=fff&size=100`} alt="Profile" />
+              <img src={`https://ui-avatars.com/api/?name=${encodeURIComponent(user.name)}&background=0f453f&color=fff&size=100`} alt="Profile" />
             </div>
             <div className={styles.profileInfo}>
               <h2>{user.name}</h2>

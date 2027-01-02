@@ -7,6 +7,7 @@ import { fadeInUp, staggerContainer } from '@/lib/motion';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import Loader from '@/components/Loader';
 import { authFetch } from '@/lib/api';
+import { OTHER, kindPlate } from '@/garden/data';
 import styles from './Plant.module.css';
 import WeatherCard from '@/components/WeatherCard';
 import PlantSetupWizard, { PlantSetupValues } from '@/components/PlantSetupWizard';
@@ -307,7 +308,11 @@ function PlantDetailsInner() {
       <aside className={styles.identity}>
       <section className={styles.imageSection}>
         <div className={styles.circleBg}></div>
-        <img src={plant.image_url || "/plants/tulsi.webp"} alt={plant.name || "Your plant"} className={styles.plantImage} />
+        {plant.image_url
+          ? <img src={plant.image_url} alt={plant.name || "Your plant"} className={styles.plantImage} />
+          : Number(plant.catalog_id ?? OTHER) < OTHER
+            ? <img src={kindPlate(Number(plant.catalog_id))} alt={plant.name || "Your plant"} className={`${styles.plantImage} ${styles.plate}`} />
+            : <Sprout size={64} strokeWidth={1.2} aria-hidden="true" className={styles.noPhoto} />}
       </section>
 
         <div className={styles.identityBody}>

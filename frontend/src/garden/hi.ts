@@ -1,6 +1,7 @@
 /* Hindi for the garden screens, keyed by the English text. Anything missing stays in English. */
 export const HI: Record<string, string> = {
   // Navigation and shared words
+  'Today’s page': 'आज का पन्ना', '{name} is asking for a look': '{name} आपको बुला रहा है', '{n} of {all} done': '{all} में से {n} पूरे', 'All done, the page is in flower.': 'सब पूरा, पन्ना खिल उठा।', 'The frame colour shows who needs you.': 'फ़्रेम का रंग बताता है किसे आपकी ज़रूरत है।', 'See all {plants}': 'सभी {plants} देखें', 'Tonight': 'आज रात',
   'Main': 'मुख्य', 'Skip to content': 'सीधे सामग्री पर जाएँ', 'Today': 'आज', 'My Garden': 'मेरा बगीचा', 'Plant Doctor': 'प्लांट डॉक्टर', 'Community': 'कम्युनिटी', 'Shop': 'दुकान', 'Explore': 'खोजें',
   'Tomorrow': 'कल', 'Yesterday': 'बीता कल', 'today': 'आज', 'yesterday': 'कल', '{n} days ago': '{n} दिन पहले', 'Just now': 'अभी', '{n}h ago': '{n} घंटे पहले', '{n}d ago': '{n} दिन पहले',
   'plant': 'पौधा', 'plants': 'पौधे', 'space': 'जगह', 'spaces': 'जगहें', 'day': 'दिन', 'days': 'दिन', 'move': 'चाल', 'moves': 'चालें',

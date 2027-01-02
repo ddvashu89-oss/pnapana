@@ -103,11 +103,11 @@
   align-items: center;
 }
 .empty {
-  color: #5d6c61;
+  color: #546b68;
   padding: 16px;
-  border: 1px dashed #cfdccc;
+  border: 1px dashed #ccdcd4;
   border-radius: var(--radius-md);
-  background: #fbfcf8;
+  background: #f9fbfa;
 }
 .report {
   display: grid;
@@ -166,16 +166,16 @@
   gap: 3px;
   height: 140px;
   padding: 4px;
-  border-bottom: 1px solid #dde8da;
+  border-bottom: 1px solid #dae8e1;
 }
 .columns span {
   flex: 1;
   min-width: 2px;
   border-radius: 4px 4px 0 0;
-  background: #4f8b65;
+  background: #4f8b7f;
 }
 .columns span:hover {
-  background: #164c34;
+  background: #154842;
 }
 @media (max-width: 560px) {
   .bar {

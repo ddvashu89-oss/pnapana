@@ -66,7 +66,7 @@
 }
 
 .adminBadge {
-  margin-top: auto; font-size: 12px; color: var(--text-muted); padding: 12px 10px 4px;
+  margin-top: auto; font-size: 13px; color: var(--text-muted); padding: 12px 10px 4px;
 }
 
 .adminBadge strong {
@@ -176,7 +176,7 @@
 }
 
 .badge {
-  display: inline-block; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 12px; font-weight: 700; white-space: nowrap;
+  display: inline-block; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 700; white-space: nowrap;
 }
 
 .badge.active {
@@ -273,7 +273,7 @@
 }
 
 .dangerZone .settingsCardTitle {
-  color: #ef4444;
+  color: #b3263a;
 }
 
 .switch {
@@ -452,7 +452,7 @@
 .tableContainer { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); }
 .tableHeader { padding: 12px 16px; }
 .tableHeader h3 { font-size: 16px; }
-.table th { padding: 8px 16px; font-size: 12px; font-weight: 700; color: var(--text-muted); background: var(--glass-bg-hover); text-transform: none; letter-spacing: 0; }
+.table th { padding: 8px 16px; font-size: 13px; font-weight: 700; color: var(--text-muted); background: var(--glass-bg-hover); text-transform: none; letter-spacing: 0; }
 .metricLabel { font-size: 13px; font-weight: 600; color: var(--text-secondary); margin-bottom: 4px; text-transform: none; letter-spacing: 0; }
 .metricValue { font-size: 24px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; }
 @media (max-width: 900px) {
@@ -474,10 +474,10 @@
 .mobileTopBar .logo, .sidebar .logo { color: #fff; }
 .hamburger span { background: var(--text-primary); }
 .mobileTopBar .hamburger span { background: #fff; }
-.sidebar .navItem, .sidebar .logoutBtn { color: #bdd0bf; }
+.sidebar .navItem, .sidebar .logoutBtn { color: #bdd0ca; }
 .sidebar .navItem:hover, .sidebar .logoutBtn:hover { background: var(--forest); color: #fff; }
 .sidebar .navItem.active { background: var(--leaf-light); color: var(--forest-deep); }
-.sidebar .adminBadge { color: #93ab97; }
+.sidebar .adminBadge { color: #93aba3; }
 .sidebar .adminBadge strong { color: var(--leaf-light); }
 .pageTitle { font: 400 36px/1.15 var(--font-display); }
 .metricValue { font-family: var(--font-display); font-size: 30px; }
@@ -497,7 +497,7 @@
 .feed li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border-color); }
 .feed li > div { min-width: 0; }
 .feed strong { display: block; font-size: 14px; overflow-wrap: anywhere; }
-.feed li div span { color: var(--text-muted); font-size: 12px; }
+.feed li div span { color: var(--text-muted); font-size: 13px; }
 
 .tableSearch { height: 38px; min-width: 240px; padding: 0 12px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--bg-secondary); }
 .avatar { display: inline-grid; place-items: center; width: 32px; height: 32px; margin-right: 10px; border-radius: 50%; background: var(--accent-green-dim); color: var(--primary-green); vertical-align: middle; }
@@ -511,7 +511,7 @@
   .table thead { display: none; }
   .table tr { padding: 8px 0; border-top: 1px solid var(--border-color); }
   .table td { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 16px; border: 0; white-space: normal; text-align: right; overflow-wrap: anywhere; }
-  .table td[data-label]::before { content: attr(data-label); flex-shrink: 0; font-size: 12px; font-weight: 700; color: var(--text-muted); text-align: left; }
+  .table td[data-label]::before { content: attr(data-label); flex-shrink: 0; font-size: 13px; font-weight: 700; color: var(--text-muted); text-align: left; }
   .table td[data-label='Actions'] { justify-content: flex-end; }
   .table td[data-label='Actions']::before { margin-right: auto; }
   .tableSearch { min-width: 0; width: 100%; }
@@ -527,6 +527,6 @@
 .mobileTopBar .hamburger span { background: var(--text-primary); }
 .sidebar .navItem, .sidebar .logoutBtn { color: var(--text-secondary); }
 .sidebar .navItem:hover, .sidebar .logoutBtn:hover { background: var(--bg-tertiary); color: var(--text-primary); }
-.sidebar .navItem.active { background: #e8f2e7; color: var(--text-primary); }
+.sidebar .navItem.active { background: #e7f2ec; color: var(--text-primary); }
 .sidebar .adminBadge { color: var(--text-muted); }
 .sidebar .adminBadge strong { color: var(--primary-green); }

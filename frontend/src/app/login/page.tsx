@@ -69,7 +69,7 @@ export default function Login() {
   return (
     <div className={styles.container}>
       <div className={styles.photoPanel}>
-        <img src="/art/courtyard.webp" alt="" />
+        <img src="/art/courtyard-window.webp" alt="" />
         <div className={styles.photoQuote}>
           <p>{t('login.quote')}</p>
           <span>{t('login.quoteBrand')}</span>

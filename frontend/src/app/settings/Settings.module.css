@@ -14,7 +14,7 @@
 .meshBg {
   position: fixed;
   top: 0; left: 0; width: 100vw; height: 100vh;
-  background-color: #f7f9f6;
+  background-color: #f6f9f8;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
@@ -288,7 +288,7 @@ input:checked + .slider:before { transform: translateX(24px); }
 }
 
 .strengthLabel {
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   font-weight: 600;
   min-width: 50px;
   text-align: right;
@@ -405,7 +405,7 @@ input:checked + .slider:before { transform: translateX(24px); }
 }
 
 .modalCancelBtn:hover {
-  background: #e4e7e4;
+  background: #e4e7e6;
 }
 
 .modalConfirmBtn {
@@ -499,5 +499,5 @@ input:checked + .slider:before { transform: translateX(24px); }
 }
 
 /* Light surfaces to match the reference look. */
-.settingsContent > :first-child { background: #e8f2e7; border-color: #e8f2e7; }
+.settingsContent > :first-child { background: #e7f2ec; border-color: #e7f2ec; }
 .settingsContent > :first-child h2, .settingsContent > :first-child p { color: var(--text-primary); }
