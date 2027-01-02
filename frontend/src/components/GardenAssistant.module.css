@@ -1,8 +1,8 @@
 .assistant {
   padding: clamp(18px, 3vw, 32px);
-  border: 1px solid #d5e6de;
+  border: 1px solid #dce6d5;
   border-radius: var(--radius-lg);
-  background: linear-gradient(120deg, #e7f1ec, #f0f6f3);
+  background: linear-gradient(120deg, #eaf2e6, #f6f8ee);
   color: var(--pine);
 }
 .heading {
@@ -48,7 +48,7 @@
 }
 .assistant .examples button {
   background: var(--bg-secondary);
-  border: 1px solid #cedfd6;
+  border: 1px solid #d1dfce;
   border-radius: var(--radius-lg);
   padding: 9px 14px;
   font-size: 13px;
@@ -65,7 +65,7 @@
   gap: 10px;
   margin-top: 16px;
   background: white;
-  border: 1px solid #bacfc8;
+  border: 1px solid #bccfba;
   padding: 10px;
   border-radius: var(--radius-lg);
 }
@@ -138,7 +138,7 @@
   margin-top: 14px;
 }
 .assistant .productsNote {
-  font-size: 13px;
+  font-size: 12.5px;
   color: var(--text-secondary);
   margin: 0;
 }
@@ -148,7 +148,7 @@
   align-items: center;
   padding: 10px;
   border-radius: var(--radius-lg);
-  border: 1px solid #d5e6de;
+  border: 1px solid #dce6d5;
   background: var(--bg-secondary);
 }
 .thumb {
@@ -197,7 +197,7 @@
   border-radius: var(--radius-sm);
   font-size: 13px;
   font-weight: 700;
-  border: 1px solid #c6d8cf;
+  border: 1px solid #c9d8c6;
   background: white;
   color: var(--pine);
   margin: 0;

@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useState, type ButtonHTMLAttributes, type FormEvent, type InputHTMLAttributes, type ReactNode } from 'react';
-import { KINDS, OTHER, kindPhoto, kindPlate } from './data';
+import { KINDS, OTHER, kindPhoto } from './data';
 import { Icon, type IconName } from './icons';
 import { daysBetween, plus, spaceOf, type Garden, type Plant } from './logic';
 import { photoUrl, useGarden } from './store';
@@ -38,13 +38,12 @@ export function Form({ onSave, submit, children, after }: { onSave: (values: Rec
   return <form className="stack" onSubmit={save}>{children}<button className="btn solid full" type="submit" disabled={busy}>{submit}</button>{after}</form>;
 }
 
-/** A person's own photo if there is one, otherwise the painted plate (or the library photograph with `photo`). */
-export function Pic({ src, kind = OTHER, name = '', className = 'thumb', photo }: { src?: string; kind?: number | null; name?: string; className?: string; photo?: boolean }) {
+export function Pic({ src, kind = OTHER, name = '', className = 'thumb' }: { src?: string; kind?: number | null; name?: string; className?: string }) {
   const [broken, setBroken] = useState('');
   const own = src && broken !== src ? photoUrl(src) : '';
-  const url = own || (photo ? kindPhoto : kindPlate)(kind ?? OTHER);
+  const url = own || kindPhoto(kind ?? OTHER);
   if (!url) return <span className={`${className} placeholder`}><Icon name="Sprout" size={32} /></span>;
-  return <img className={own || photo ? className : `${className} painted`} src={url} alt={name} loading="lazy" onError={() => { if (own) setBroken(src!); }} />;
+  return <img className={className} src={url} alt={name} loading="lazy" onError={() => { if (own) setBroken(src!); }} />;
 }
 export const PlantPic = ({ p, className }: { p: Plant; className?: string }) => <Pic src={p.photo} kind={p.kind} name={p.name} className={className} />;
 

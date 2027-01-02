@@ -3,51 +3,44 @@
 :root {
   color-scheme: light;
   --app-bottom-nav-height: 74px;
-  --font-sans: 'Mukta', system-ui, sans-serif;
-  --font-display: 'Tiro Devanagari Hindi', Georgia, serif;
-  /* Botanical album: pond green, mist, lotus and marigold. */
-  --pond: #0f453f;
-  --pond-deep: #09302c;
-  --pond-mid: #1c6259;
-  --marigold: #e9a22c;
-  --lotus: #c9485a;
-  --plate: 0 0 0 5px #ffffff, 0 0 0 6px #1c6259;
-  --forest: #0f453f;
-  --forest-deep: #09302c;
-  --leaf-light: #dfece5;
-  --sun: #f6cf82;
-  --sun-soft: #fdf0d3;
-  --clay: #a3462f;
-  --clay-soft: #fbe6e6;
-  --sky-soft: #dfeceb;
-  --bg-primary: #e9f1ec;
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-display: 'Fraunces', Georgia, serif;
+  --forest: #164f37;
+  --forest-deep: #0e3927;
+  --leaf-light: #e8f2e7;
+  --sun: #ffdf84;
+  --sun-soft: #fff0d9;
+  --clay: #a0522d;
+  --clay-soft: #fbe9dd;
+  --sky-soft: #eeeaf6;
+  --bg-primary: #f8f7ef;
   --bg-secondary: #ffffff;
-  --bg-tertiary: #f2f7f4;
-  --text-primary: #12302c;
-  --text-secondary: #3f5a54;
-  --text-muted: #48635d;
-  --border-color: #c9d9d0;
+  --bg-tertiary: #f3f5ea;
+  --text-primary: #1b362b;
+  --text-secondary: #4a5d52;
+  --text-muted: #5b6d63;
+  --border-color: #e5e8df;
   --on-accent: #ffffff;
   --glass-bg: #ffffff;
-  --glass-bg-hover: #f2f7f4;
+  --glass-bg-hover: #f2f4ef;
   --glass-border: 1px solid var(--border-color);
-  --glass-border-hover: 1px solid #8fb5a8;
-  --glass-border-glow: 1px solid #1c6259;
+  --glass-border-hover: 1px solid #cbdccc;
+  --glass-border-glow: 1px solid #bad4c0;
   --glass-blur: none;
   --glass-shadow: none;
-  --accent-orange: #8f4a12;
-  --accent-orange-dim: #fdf0d3;
-  --accent-orange-glow: rgba(233, 162, 44, 0.16);
-  --accent-green: #0f453f;
-  --accent-green-dim: #dfece5;
-  --accent-green-glow: rgba(28, 98, 89, 0.12);
-  --primary-green: #0f453f;
+  --accent-orange: #9c5339;
+  --accent-orange-dim: #f9ebe3;
+  --accent-orange-glow: rgba(173, 101, 74, 0.12);
+  --accent-green: #164f37;
+  --accent-green-dim: #e8f2e7;
+  --accent-green-glow: rgba(46, 112, 70, 0.12);
+  --primary-green: #164f37;
   --weather-bg: #ffffff;
-  --weather-border: #c9d9d0;
-  --weather-text: #1c6259;
-  --grad-orange: #8f4a12;
-  --grad-green: #0f453f;
-  --grad-premium: #0f453f;
+  --weather-border: #e2e5de;
+  --weather-text: #24637d;
+  --grad-orange: #9c5339;
+  --grad-green: #164f37;
+  --grad-premium: #164f37;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -56,13 +49,13 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 2px;
-  --radius-xl: 2px;
+  --radius-sm: 12px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 23px;
   --radius-full: 999px;
-  --border-strong: #8fb5a8;
-  --shadow-pop: 0 12px 32px rgba(9, 48, 44, 0.16);
+  --border-strong: #c5cfc0;
+  --shadow-pop: 0 12px 32px rgba(20, 32, 25, 0.14);
   --app-rail-width: 232px;
   --app-page-width: 1228px;
 }
@@ -133,11 +126,11 @@ input, select, textarea { font: inherit; color: var(--text-primary); }
 button { color: inherit; }
 button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 2px solid var(--accent-green); outline-offset: 2px; }
-::selection { background: #f6cf82; color: #12302c; }
+::selection { background: #d6e9d8; color: #18271e; }
 button:disabled { cursor: not-allowed; opacity: 0.6; }
 img { max-width: 100%; }
 .main-content { min-width: 0; }
-body { font-size: 16px; line-height: 1.5; caret-color: var(--primary-green); accent-color: var(--primary-green); scrollbar-color: var(--border-strong) transparent; }
+body { font-size: 15px; line-height: 1.5; caret-color: var(--primary-green); accent-color: var(--primary-green); scrollbar-color: var(--border-strong) transparent; }
 h1, h2, h3, h4 { letter-spacing: -0.015em; line-height: 1.2; }
 table { font-variant-numeric: tabular-nums; }
 
@@ -168,35 +161,36 @@ table { font-variant-numeric: tabular-nums; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
 
-/* Display voice: Tiro Devanagari Hindi for page and section titles, Mukta for everything else. */
+/* Display voice: Fraunces for page and section titles, DM Sans for everything else. */
 h1, h2, body .pna-store h1, body .pna-store h2 { font-family: var(--font-display); letter-spacing: -0.02em; }
 
-/* Painted pond banner at the top of app, text and admin pages. */
+/* Forest banner used at the top of app and admin pages. */
 .ui-banner {
   position: relative; isolation: isolate; overflow: hidden;
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
-  min-height: 220px; margin: 6px 6px 30px; padding: 34px 4.5%;
-  color: #fff; background: var(--pond); box-shadow: var(--plate);
+  min-height: 200px; margin-bottom: 24px; padding: 32px 4.5%;
+  border-radius: var(--radius-xl); background: #e8f2e7;
 }
 .ui-banner::after {
-  content: ''; position: absolute; z-index: -1; inset: 0;
-  background: linear-gradient(90deg, rgba(9, 48, 44, .94) 0, rgba(9, 48, 44, .8) 38%, rgba(9, 48, 44, 0) 72%), url('/art/pond-wide.webp') center 62% / cover no-repeat;
+  content: ''; position: absolute; z-index: -1; inset: 0 0 0 42%;
+  background: var(--banner-image, url('/art/pond.webp')) center / cover no-repeat;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 55%); mask-image: linear-gradient(90deg, transparent, #000 55%);
 }
-.ui-banner h1 { max-width: 16ch; font-size: clamp(34px, 4vw, 54px); line-height: 1.1; color: #fff; display: flex; align-items: center; gap: 12px; margin: 0; }
-.ui-banner p { color: #e3efe9; max-width: 44ch; margin-top: 10px; font-size: 17px; }
+.ui-banner h1 { max-width: 14ch; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.07; color: var(--text-primary); display: flex; align-items: center; gap: 12px; margin: 0; }
+.ui-banner p { color: var(--text-secondary); max-width: 44ch; margin-top: 10px; font-size: 16px; }
 .ui-banner .ui-banner-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-.ui-banner-actions > * { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 6px; background: var(--marigold); color: #2b1c00; border: 0; font-weight: 700; font-size: 16px; }
-@media (min-width: 691px) { .ui-banner > div:first-child { max-width: 50%; } .ui-page-hero.ui-banner > * { max-width: 50%; } .ui-page-hero.ui-banner h1 { max-width: 62%; } }
+.ui-banner-actions > * { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 12px; background: var(--primary-green); color: #fffdf7; border: 0; font-weight: 700; font-size: 15px; }
+@media (min-width: 691px) { .ui-banner > div:first-child { max-width: 46%; } .ui-page-hero.ui-banner > * { max-width: 46%; } .ui-page-hero.ui-banner h1 { max-width: 60%; } }
 @media (max-width: 690px) {
-  .ui-banner { min-height: 190px; padding: 24px 20px; align-content: flex-start; }
-  .ui-banner::after { background: linear-gradient(rgba(9, 48, 44, .9), rgba(9, 48, 44, .72)), url('/art/pond-wide.webp') 72% 62% / cover no-repeat; }
+  .ui-banner { min-height: 0; padding: 22px 20px; border-radius: 22px; }
+  .ui-banner::after { inset: 0; opacity: 0.22; -webkit-mask-image: none; mask-image: none; }
 }
 
 /* Public text pages open with one large photograph and serif headline. */
 .ui-page-hero { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: flex-end; min-height: 280px; margin-bottom: 40px; padding: 40px; }
 .ui-page-hero.ui-banner h1 { font-size: clamp(40px, 6vw, 72px); line-height: 1.02; }
 .ui-story { display: grid; gap: 40px; grid-template-columns: minmax(0, 1fr); align-items: start; }
-.ui-story > img { width: 100%; height: 480px; object-fit: cover; margin: 6px; width: calc(100% - 12px); box-shadow: var(--plate); }
+.ui-story > img { width: 100%; height: 480px; object-fit: cover; border-radius: 260px 260px var(--radius-xl) var(--radius-xl); }
 .ui-story .ui-prose > p:first-child { font: 400 24px/1.45 var(--font-display); color: var(--text-primary); }
 @media (min-width: 900px) { .ui-story { grid-template-columns: 380px minmax(0, 1fr); } }
 .ui-grid > .ui-panel:nth-child(6n+1) { background: var(--sky-soft); }
@@ -205,10 +199,10 @@ h1, h2, body .pna-store h1, body .pna-store h2 { font-family: var(--font-display
 .ui-grid > .ui-panel:nth-child(6n+5) { background: var(--bg-tertiary); }
 @media (max-width: 640px) { .ui-page-hero { min-height: 220px; padding: 24px; } }
 
-/* Book serif for page and section titles, Mukta below them. Tiro has one weight, so it is never emboldened. */
-h3, h4 { font-weight: 700 !important; letter-spacing: -.01em; }
-h1, h2 { font-family: var(--font-display) !important; font-weight: 400 !important; letter-spacing: -.015em !important; }
+/* Reference type: bold serif for page and section titles, bold sans below them. */
+h1, h2, h3, h4 { font-weight: 700 !important; letter-spacing: -.024em; }
+h1, h2 { font-family: var(--font-display) !important; }
 :lang(hi) :is(h1, h2, h3) { letter-spacing: normal; line-height: 1.35; }
-:is(button, a):where([class*="submit"], [class*="primary"], [class*="Primary"], [class*="Btn"], [class*="Cta"], .solid) { border-radius: 6px; }
-.over { font-size: 13px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #4f6b68; }
+:is(button, a):where([class*="submit"], [class*="primary"], [class*="Primary"], [class*="Btn"], [class*="Cta"], .solid) { border-radius: 12px; }
+.over { font-size: 13px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #53715c; }
 :focus-visible { outline: 3px solid #b36921; outline-offset: 3px; }

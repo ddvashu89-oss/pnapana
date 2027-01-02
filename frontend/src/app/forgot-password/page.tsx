@@ -33,7 +33,7 @@ export default function ForgotPassword() {
   return (
     <div className={styles.container}>
       <div className={styles.photoPanel}>
-        <img src="/art/courtyard-window.webp" alt="" />
+        <img src="/art/courtyard.webp" alt="" />
         <div className={styles.photoQuote}>
           <p>&quot;Growing a garden, one drop at a time.&quot;</p>
           <span>Pnapana Plant Care</span>

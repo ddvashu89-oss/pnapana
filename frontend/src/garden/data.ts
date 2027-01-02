@@ -29,10 +29,7 @@ const LIBRARY: [string, string, string, Light, Moisture, number, string, string]
 ];
 export const KINDS: Kind[] = LIBRARY.map(([name, alt, aliases, light, moisture, days, about, tip], id) => ({ id, name, alt, aliases, light, moisture, days, about, tip }));
 export const OTHER = 18;
-/** The photograph, used in games and posts. */
 export const kindPhoto = (id: number) => (id < OTHER ? `/garden/plant-${id}.webp` : '');
-/** The painted plate, used wherever a plant is shown as part of the album. */
-export const kindPlate = (id: number) => (id < OTHER ? `/garden/plate-${id}.webp` : '');
 
 export const LIGHTS: Record<Light, string> = {
   sun: "Direct sun",
