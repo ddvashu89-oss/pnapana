@@ -15,7 +15,6 @@ export default function Footer() {
       <p className={styles.tagline}>{language === 'hi' ? 'बस पनपने दो।' : 'Bas Panapne Do.'}</p>
       <nav className={styles.links} aria-label={t('footer.company')}>
         <Link href="/shop/">{t('nav.shop')}</Link>
-        <Link href="/care-guide">{language === 'hi' ? 'देखभाल गाइड' : 'Care guide'}</Link>
         <Link href="/about">{t('footer.aboutUs')}</Link>
         <Link href="/contact">{t('footer.contact')}</Link>
         <Link href="/privacy-policy">{t('footer.privacyPolicy')}</Link>

@@ -4,7 +4,6 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useLanguage } from '@/lib/i18n/LanguageContext';
 import { getApiUrl } from '@/lib/api';
-import { hasAccount } from '@/lib/session';
 import styles from './Login.module.css';
 
 export default function Login() {
@@ -18,9 +17,8 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (hasAccount()) { router.replace('/dashboard'); return; }
     if (new URLSearchParams(window.location.search).get('mode') === 'signup') setIsLogin(false);
-  }, [router]);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

@@ -15,15 +15,11 @@ export const metadata: Metadata = {
 
 import Shell from "@/garden/Shell";
 import { GardenProvider } from "@/garden/store";
-import AccountGate from "@/components/AccountGate";
 import Footer from "@/components/Footer";
 import MaintenanceGate from "@/components/MaintenanceGate";
 import PlantSetupGate from "@/components/PlantSetupGate";
 import ScratchCards from "@/components/ScratchCards";
 import { LanguageProvider } from "@/lib/i18n/LanguageContext";
-
-// Runs before the page is drawn, so signed-in people never see the website flash by.
-const OPEN_DASHBOARD = "try{if(location.pathname==='/'&&JSON.parse(localStorage.getItem('user')||'null')?.id)location.replace('/dashboard/')}catch{}";
 
 export default function RootLayout({
   children,
@@ -33,18 +29,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <script dangerouslySetInnerHTML={{ __html: OPEN_DASHBOARD }} />
         <LanguageProvider>
           <MaintenanceGate>
             <GardenProvider>
               <ScratchCards />
               <Shell />
               <main className="main-content" id="content">
-                <AccountGate>
-                  <PlantSetupGate />
-                  {children}
-                  <Footer />
-                </AccountGate>
+                <PlantSetupGate />
+                {children}
+                <Footer />
               </main>
             </GardenProvider>
           </MaintenanceGate>
